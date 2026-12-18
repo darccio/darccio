@@ -139,7 +139,13 @@
 {{end}}
 {{if $entry}}
 <article class="h-entry" lang="{{$language}}">
+    {{$metadataLast := or (index .Page "docs_project") (eq $nav "contact")}}
+    {{if $metadataLast}}
+    <div class="e-content">{{.Body}}</div>
+    <footer>
+    {{else}}
     <header>
+    {{end}}
         <p>
             {{if $publishedArticle}}{{$date := .Date}}{{if not $date.IsZero}}
             {{.E "published"}}:
@@ -153,9 +159,9 @@
             <span class="p-author h-card"><a class="p-name u-url u-uid" href="/">{{.Extra "/site/title"}}</a></span>
             · <a class="u-url u-uid" href="{{$canonical}}">{{.E "permalink"}}</a>
         </p>
-    </header>
+    {{if $metadataLast}}</footer>{{else}}</header>{{end}}
     {{with .Summary}}<p class="p-summary" hidden>{{.}}</p>{{end}}
-    <div class="e-content">{{.Body}}</div>
+    {{if not $metadataLast}}<div class="e-content">{{.Body}}</div>{{end}}
     {{with .Tags}}
     <footer>
         <p>{{$.E "tags"}}:

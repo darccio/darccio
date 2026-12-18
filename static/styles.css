@@ -752,12 +752,20 @@ main h2 {
 .contact-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: 0 var(--space-4);
     margin: 0;
     font-family: var(--font-mono);
     font-size: var(--fz-sm);
     line-height: var(--leading-mono);
     letter-spacing: var(--tracking-nav);
+}
+
+.contact-links > span {
+    flex-basis: 100%;
+    font-family: var(--font-sans);
+    font-size: var(--fz-base);
+    font-weight: var(--weight-medium);
+    letter-spacing: normal;
 }
 
 .contact-links > a {

@@ -93,6 +93,51 @@ func buildArchiveFixture(t *testing.T, generator *zas.Generator) {
 	}
 }
 
+func TestHomeLatestFollowsArchiveLanguage(t *testing.T) {
+	root := archiveGenerationFixture(t)
+	for _, path := range []string{"index.html", "en/index.html", ".zas/partials/contact.html", ".zas/partials/contact-en.html"} {
+		input, err := os.ReadFile(filepath.Join("../../../..", path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		put(t, root, path, string(input))
+	}
+	t.Chdir(root)
+	generator := zas.NewGenerator(false, true, true)
+	check := func(path, want string) {
+		t.Helper()
+		input, err := os.ReadFile(filepath.Join(root, ".zas/deploy", path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		doc, err := parseHTML(input)
+		if err != nil || bytes.Contains(input, []byte("{{")) {
+			t.Fatalf("%s: invalid or unresolved template: %v", path, err)
+		}
+		links := find(doc, func(n *htmlNode) bool { return isTag(n, "a") && hasClass(n.Parent, "home-latest") })
+		if want == "" && len(links) == 0 {
+			return
+		}
+		if len(links) != 1 || attribute(links[0], "href") != want {
+			t.Fatalf("%s: expected latest article %q", path, want)
+		}
+	}
+	buildArchiveFixture(t, generator)
+	check("index.html", "")
+	check("en/index.html", "")
+	for _, article := range []archiveFixtureArticle{
+		{"en/posts/one", "First & <only>", "en", "2025-01-01T10:00:00Z", ""},
+		{"es/posts/two", "Segundo", "es", "2026-01-01T10:00:00Z", ""},
+		{"en/posts/draft", "Draft", "en", "2027-01-01T10:00:00Z", "draft: true\n"},
+		{"projects/other", "Other", "en", "2028-01-01T10:00:00Z", ""},
+	} {
+		writeArchiveFixtureArticle(t, root, article)
+	}
+	buildArchiveFixture(t, generator)
+	check("index.html", "/es/posts/two/")
+	check("en/index.html", "/en/posts/one/")
+}
+
 func TestGeneratedArchivesFollowPublicationLifecycle(t *testing.T) {
 	root := archiveGenerationFixture(t)
 	articles := []archiveFixtureArticle{

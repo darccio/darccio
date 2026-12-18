@@ -10,8 +10,8 @@ vcard: /static/dario-castane.vcf
     <h1 class="p-name fn visually-hidden">Dario Castañé</h1>
     <a class="u-url u-uid" href="https://dario.cat/" hidden>Dario Castañé</a>
     <div class="home-intro">
-        <a class="u-url" rel="me" href="/en/"><img alt="Dario Castañé" class="u-photo photo" src="/static/avatar.webp" width="96" height="96" decoding="async"></a>
-        <p class="p-note note"><span class="p-job-title">Software engineer</span> at <span class="p-org org">Datadog</span> and maintainer of Mergo and Zas. I write about technology, politics and their impact on society.</p>
+        <img alt="Dario Castañé" class="u-photo photo" src="/static/avatar.webp" width="96" height="96" decoding="async">
+        <p class="p-note note"><span class="p-job-title">Software engineer</span> at <span class="p-org org">Datadog</span> and maintainer of <a href="/mergo/">Mergo</a> and <a href="/zas/">Zas</a>. I write about technology, politics and their impact on society.</p>
     </div>
 
     <section class="home-paths" aria-labelledby="home-paths-heading">
@@ -23,10 +23,16 @@ vcard: /static/dario-castane.vcf
             <li><a href="/en/talks/">Talks</a>: videos, interviews and presentations.</li>
             <li><a href="/en/now/">Now</a>: current projects and updates to this site.</li>
         </ul>
+        {{range .Pages "en/posts"}}
+            {{if or .Date.IsZero (ne .Language "en")}}{{continue}}{{end}}
+            <p class="home-latest">Latest article: <a href="{{html .URL}}">{{html .Title}}</a></p>
+            {{break}}
+        {{end}}
     </section>
 
     <section class="home-contact" aria-labelledby="home-contact-heading">
         <h2 id="home-contact-heading">Contact</h2>
+        <p><!--email_off--><a class="u-email email" href="mailto:cc@dario.cat">cc@dario.cat</a><!--/email_off--></p>
         <embed src="../.zas/partials/contact-en.html" type="text/html" />
     </section>
 </div>

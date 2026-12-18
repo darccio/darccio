@@ -7,9 +7,10 @@ vcard: /static/dario-castane.vcf
 -->
 <div class="h-card vcard home-card">
     <h1 class="p-name fn visually-hidden">Dario Castañé</h1>
+    <a class="u-url u-uid" rel="me" href="https://dario.cat/" hidden>Dario Castañé</a>
     <div class="home-intro">
-        <a class="u-url u-uid" rel="me" href="/"><img alt="Dario Castañé" class="u-photo photo" src="/static/avatar.webp" width="96" height="96" decoding="async"></a>
-        <p class="p-note note"><span class="p-job-title">Enginyer de programari</span> a <span class="p-org org">Datadog</span> i mantenidor de Mergo i Zas. Escric sobre tecnologia, política i el seu impacte en la societat.</p>
+        <img alt="Dario Castañé" class="u-photo photo" src="/static/avatar.webp" width="96" height="96" decoding="async">
+        <p class="p-note note"><span class="p-job-title">Enginyer de programari</span> a <span class="p-org org">Datadog</span> i mantenidor de <a href="/mergo/">Mergo</a> i <a href="/zas/">Zas</a>. Escric sobre tecnologia, política i el seu impacte en la societat.</p>
     </div>
 
     <section class="home-paths" aria-labelledby="home-paths-heading">
@@ -21,10 +22,24 @@ vcard: /static/dario-castane.vcf
             <li><a href="/talks/">Xerrades</a>: vídeos, entrevistes i presentacions.</li>
             <li><a href="/now/">Ara</a>: projectes actuals i novetats del web.</li>
         </ul>
+        {{/* Match the global ordering and article trees in archive-items.html. */}}
+        {{range $page := .Pages "."}}
+            {{if .Date.IsZero}}{{continue}}{{end}}
+            {{$article := false}}
+            {{range $.Pages "posts"}}{{if eq .URL $page.URL}}{{$article = true}}{{break}}{{end}}{{end}}
+            {{range $.Pages "en/posts"}}{{if eq .URL $page.URL}}{{$article = true}}{{break}}{{end}}{{end}}
+            {{range $.Pages "es/posts"}}{{if eq .URL $page.URL}}{{$article = true}}{{break}}{{end}}{{end}}
+            {{range $.Pages "rizoma"}}{{if eq .URL $page.URL}}{{$article = true}}{{break}}{{end}}{{end}}
+            {{if $article}}
+                <p class="home-latest">Últim escrit: <a lang="{{html .Language}}" href="{{html .URL}}">{{html .Title}}</a>{{if ne .Language "ca"}} <span class="lang-tag">{{html .Language}}</span>{{end}}</p>
+                {{break}}
+            {{end}}
+        {{end}}
     </section>
 
     <section class="home-contact" aria-labelledby="home-contact-heading">
         <h2 id="home-contact-heading">Contacte</h2>
+        <p><!--email_off--><a class="u-email email" href="mailto:cc@dario.cat">cc@dario.cat</a><!--/email_off--></p>
         <embed src=".zas/partials/contact.html" type="text/html" />
     </section>
 </div>
