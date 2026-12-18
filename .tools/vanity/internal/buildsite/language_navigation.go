@@ -41,7 +41,7 @@ func (group translationGroup) paths() map[string]string {
 // Use the published HTML inventory, rather than guessing sibling URLs or
 // trusting directory-config inheritance. Reviewed exceptions cover translated
 // articles with different slugs. The same groups supply sitemap alternates.
-func finalizeLanguageNavigation(stage, deploy string) error {
+func finalizeLanguageNavigation(stage, deploy string, documented func(string) bool) error {
 	if _, err := os.Lstat(filepath.Join(stage, ".zas/translations.yml")); os.IsNotExist(err) {
 		return nil
 	} else if err != nil {
@@ -155,6 +155,11 @@ func finalizeLanguageNavigation(stage, deploy string) error {
 	sort.Strings(paths)
 	for _, path := range paths {
 		page := byPath[path]
+		// Project guides are English-only. Their layout omits the switch rather
+		// than offering the Catalan homepage as a translation of the guide.
+		if documented != nil && documented(page.file) {
+			continue
+		}
 		body, err := readAgentContextFile(deploy, page.file)
 		if err != nil {
 			return err
@@ -298,7 +303,7 @@ func languageNavigationHTML(body []byte, current string, targets map[string]stri
 		return nil, fmt.Errorf("unsupported page language %q", current)
 	}
 	var links strings.Builder
-	for _, locale := range []struct{ code, label string }{{"ca", "Català"}, {"en", "English"}, {"es", "Castellano"}} {
+	for _, locale := range []struct{ code, label string }{{"ca", "CA · Català"}, {"en", "EN · English"}, {"es", "ES · Castellano"}} {
 		target := targets[locale.code]
 		if target == "" {
 			continue

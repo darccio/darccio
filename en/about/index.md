@@ -1,7 +1,6 @@
 <!--
 title: About me
 representative_hcard: true
-nav: home
 language: en
 description: "Dario Castañé: free software, technology, politics and community."
 image: /static/avatar.webp

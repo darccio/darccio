@@ -45,7 +45,10 @@ func languageFixture(t *testing.T) (string, string) {
 func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 	root, deploy := languageFixture(t)
 	raw, _ := os.ReadFile(filepath.Join(deploy, "xdr/index.html"))
-	if err := finalizeLanguageNavigation(root, deploy); err != nil {
+	const guide = `<html lang="en"><head><link rel="canonical" href="https://dario.cat/mergo/options/"></head><body><header>Mergo</header></body></html>`
+	put(t, deploy, "mergo/options/index.html", guide)
+	documented := func(file string) bool { return file == "mergo/options/index.html" }
+	if err := finalizeLanguageNavigation(root, deploy, documented); err != nil {
 		t.Fatal(err)
 	}
 	for _, test := range []struct {
@@ -71,7 +74,7 @@ func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 					continue
 				}
 				want := `href="` + target + `" lang="` + language + `" hreflang="` + language + `"`
-				label := map[string]string{"ca": "Català", "en": "English", "es": "Castellano"}[language]
+				label := map[string]string{"ca": "CA · Català", "en": "EN · English", "es": "ES · Castellano"}[language]
 				want += ` aria-label="` + label + `"`
 				if language == test.current {
 					want += ` aria-current="page"`
@@ -109,7 +112,7 @@ func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 			}
 		}
 	}
-	if err := finalizeLanguageNavigation(root, deploy); err != nil {
+	if err := finalizeLanguageNavigation(root, deploy, documented); err != nil {
 		t.Fatal(err)
 	}
 	repeated, _ := os.ReadFile(filepath.Join(deploy, "sitemap.xml"))
@@ -132,7 +135,7 @@ func TestLanguageNavigationRejectsInvalidManifestBeforeRewriting(t *testing.T) {
 			root, deploy := languageFixture(t)
 			before, _ := os.ReadFile(filepath.Join(deploy, "index.html"))
 			put(t, root, ".zas/translations.yml", manifest)
-			if err := finalizeLanguageNavigation(root, deploy); err == nil {
+			if err := finalizeLanguageNavigation(root, deploy, nil); err == nil {
 				t.Fatal("invalid manifest accepted")
 			}
 			after, _ := os.ReadFile(filepath.Join(deploy, "index.html"))

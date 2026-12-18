@@ -84,6 +84,12 @@ func validateEnglishNavigation(deploy string) error {
 		})) == 0 {
 			continue // Raw vanity fragments have no site navigation.
 		}
+		if page.language == "en" && isGuidePath(page.path) {
+			if len(translations[page.path]) > 1 {
+				return fmt.Errorf("%s: guide has translations but no language switch", page.file)
+			}
+			continue // validateLocaleNavigation checked the English-only header.
+		}
 		links, err := validateSiteLanguageNavigation(page.doc, page.path, page.language)
 		if err != nil {
 			return fmt.Errorf("%s: %w", page.file, err)
@@ -183,7 +189,7 @@ func validateSiteLanguageNavigation(doc *html.Node, pagePath, language string) (
 	if len(links) < 2 || len(links) > 3 || (language == "es" && len(links) != 3) {
 		return nil, fmt.Errorf("language switch must contain Catalan, English and optional Spanish")
 	}
-	for i, want := range []struct{ code, label string }{{"ca", "Català"}, {"en", "English"}, {"es", "Castellano"}}[:len(links)] {
+	for i, want := range []struct{ code, label string }{{"ca", "CA · Català"}, {"en", "EN · English"}, {"es", "ES · Castellano"}}[:len(links)] {
 		link := links[i]
 		if attribute(link, "lang") != want.code || attribute(link, "hreflang") != want.code || normalized(textContent(link)) != strings.ToUpper(want.code) {
 			return nil, fmt.Errorf("language switch needs unique ca, en, optional es links in order with visible CA, EN, ES codes")
@@ -204,6 +210,10 @@ func validateSiteLanguageNavigation(doc *html.Node, pagePath, language string) (
 		}
 	}
 	return links, nil
+}
+
+func isGuidePath(path string) bool {
+	return strings.HasPrefix(path, "/mergo/") || strings.HasPrefix(path, "/darna/") || strings.HasPrefix(path, "/zas/")
 }
 
 func validateLocaleNavigation(doc *html.Node, pagePath string) error {
@@ -242,11 +252,11 @@ func validateLocaleNavigation(doc *html.Node, pagePath string) error {
 	}
 	section := ""
 	switch {
-	case pagePath == "/en/" || pagePath == "/en/about/":
+	case pagePath == "/en/":
 		section = "/en/"
 	case strings.HasPrefix(pagePath, "/en/posts/") || pagePath == "/en/feeds/":
 		section = "/en/posts/"
-	case pagePath == "/en/projects/" || strings.HasPrefix(pagePath, "/mergo/") || strings.HasPrefix(pagePath, "/darna/") || strings.HasPrefix(pagePath, "/zas/"):
+	case pagePath == "/en/projects/" || isGuidePath(pagePath):
 		section = "/en/projects/"
 	case pagePath == "/en/talks/":
 		section = "/en/talks/"
@@ -258,12 +268,22 @@ func validateLocaleNavigation(doc *html.Node, pagePath string) error {
 		if attribute(link, "href") != want.path || normalized(textContent(link)) != want.label {
 			return fmt.Errorf("English %s link must point to %s", want.label, want.path)
 		}
-		current := attribute(link, "aria-current")
-		if (want.path == section && current != "page") || (want.path != section && current != "") {
+		current := ""
+		if want.path == section {
+			current = "page"
+			if (section == "/en/projects/" || section == "/en/posts/") && pagePath != section {
+				current = "location"
+			}
+		}
+		if attribute(link, "aria-current") != current {
 			return fmt.Errorf("English %s link has incorrect current-section state", want.label)
 		}
 	}
-	if _, err := validateSiteLanguageNavigation(doc, pagePath, "en"); err != nil {
+	if isGuidePath(pagePath) {
+		if len(find(doc, func(n *html.Node) bool { return hasClass(n, "site-language-nav") })) != 0 {
+			return fmt.Errorf("English-only documentation must not offer a language switch")
+		}
+	} else if _, err := validateSiteLanguageNavigation(doc, pagePath, "en"); err != nil {
 		return err
 	}
 	footer, err := uniqueNode(doc, func(n *html.Node) bool { return isTag(n, "footer") && isTag(n.Parent, "body") }, "site footer")

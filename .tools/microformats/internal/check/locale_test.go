@@ -21,7 +21,7 @@ const englishNavigationFixture = `<html lang="en"><body>
 
 func languageLinksFixture(current string, targets map[string]string) string {
 	var links strings.Builder
-	for _, locale := range []struct{ code, label string }{{"ca", "Català"}, {"en", "English"}, {"es", "Castellano"}} {
+	for _, locale := range []struct{ code, label string }{{"ca", "CA · Català"}, {"en", "EN · English"}, {"es", "ES · Castellano"}} {
 		if target := targets[locale.code]; target != "" {
 			fmt.Fprintf(&links, `<a href="%s" lang="%s" hreflang="%s"`, target, locale.code, locale.code)
 			if locale.code == current {
@@ -38,7 +38,15 @@ func englishPageFixture(section string, targets map[string]string) string {
 	if section != "" {
 		labels := map[string]string{"/en/": "Home", "/en/posts/": "Articles", "/en/projects/": "Projects", "/en/talks/": "Talks", "/en/contact/": "Contact"}
 		before := fmt.Sprintf(`href="%s">%s`, section, labels[section])
-		input = strings.Replace(input, before, fmt.Sprintf(`href="%s" aria-current="page">%s`, section, labels[section]), 1)
+		state := "page"
+		if section == "/en/projects/" && targets["en"] != section {
+			state = "location"
+			input = strings.Replace(input, `<nav class="site-language-nav" aria-label="Site language">`+languageLinksFixture("en", targets)+`</nav>`, "", 1)
+		}
+		if section == "/en/posts/" && targets["en"] != section {
+			state = "location"
+		}
+		input = strings.Replace(input, before, fmt.Sprintf(`href="%s" aria-current="%s">%s`, section, state, labels[section]), 1)
 	}
 	return input
 }
@@ -83,11 +91,12 @@ func TestEnglishNavigationRetainsTheLocale(t *testing.T) {
 		{"duplicate language", `lang="es" hreflang="es"`, `lang="ca" hreflang="ca"`},
 		{"incorrect visible code", `>EN</a>`, `>FR</a>`},
 		{"full name replaces compact code", `>EN</a>`, `>English</a>`},
-		{"missing accessible full name", ` aria-label="English"`, ``},
-		{"wrong accessible full name", `aria-label="English"`, `aria-label="Anglès"`},
-		{"code replaces accessible full name", `aria-label="English"`, `aria-label="EN"`},
-		{"wrong Catalan accessible full name", `aria-label="Català"`, `aria-label="Catalan"`},
-		{"wrong Spanish accessible full name", `aria-label="Castellano"`, `aria-label="Español"`},
+		{"missing accessible full name", ` aria-label="EN · English"`, ``},
+		{"missing visible code", `aria-label="EN · English"`, `aria-label="English"`},
+		{"wrong accessible full name", `aria-label="EN · English"`, `aria-label="EN · Anglès"`},
+		{"code replaces accessible full name", `aria-label="EN · English"`, `aria-label="EN"`},
+		{"wrong Catalan accessible full name", `aria-label="CA · Català"`, `aria-label="CA · Catalan"`},
+		{"wrong Spanish accessible full name", `aria-label="ES · Castellano"`, `aria-label="ES · Español"`},
 		{"language nav label", `aria-label="Site language"`, `aria-label="Idioma del web"`},
 		{"old current value", `lang="en" hreflang="en" aria-current="page"`, `lang="en" hreflang="en" aria-current="true"`},
 		{"missing current language", `lang="en" hreflang="en" aria-current="page"`, `lang="en" hreflang="en"`},
@@ -119,11 +128,12 @@ func localeDeploymentFixture(t *testing.T) string {
 		if slug != "" {
 			pagePath += slug + "/"
 		}
-		sections := map[string]string{"": "/en/", "about": "/en/", "projects": "/en/projects/", "talks": "/en/talks/", "contact": "/en/contact/", "hello": "/en/contact/", "feeds": "/en/posts/", "posts": "/en/posts/"}
+		sections := map[string]string{"": "/en/", "about": "", "projects": "/en/projects/", "talks": "/en/talks/", "contact": "/en/contact/", "hello": "/en/contact/", "feeds": "/en/posts/", "posts": "/en/posts/"}
 		put(t, deploy, strings.TrimPrefix(pagePath, "/")+"index.html", englishPageFixture(sections[slug], map[string]string{"ca": "/", "en": pagePath}))
 	}
 	put(t, deploy, "index.html", basicLanguagePageFixture("ca", map[string]string{"ca": "/", "en": "/en/"}))
 	put(t, deploy, "posts/ca/index.html", basicLanguagePageFixture("ca", map[string]string{"ca": "/posts/ca/", "en": "/en/"}))
+	put(t, deploy, "mergo/index.html", englishPageFixture("/en/projects/", map[string]string{"en": "/mergo/"}))
 	put(t, deploy, "cv/index.html", englishPageFixture("", map[string]string{"ca": "/", "en": "/cv/"}))
 	put(t, deploy, "es/posts/standalone/index.html", basicLanguagePageFixture("es", map[string]string{"ca": "/", "en": "/en/", "es": "/es/posts/standalone/"}))
 	put(t, deploy, "cocoon/index.html", `<meta name="go-import" content="dario.cat/cocoon git https://github.com/darccio/cocoon">`)
@@ -153,11 +163,13 @@ func TestLocaleNavigationChecksDeployedCounterparts(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, test := range []struct{ name, file, before, after, want string }{
+		{"guide fallback", "mergo/index.html", `</header>`, `<nav class="site-language-nav"><a href="/">CA</a></nav></header>`, "must not offer a language switch"},
+		{"parent as current page", "en/posts/translated-example/index.html", `aria-current="location"`, `aria-current="page"`, "incorrect current-section"},
 		{"dead destination", "en/about/index.html", `href="/" lang="ca"`, `href="/missing/" lang="ca"`, "no deployed page"},
 		{"destination language", "en/about/index.html", `href="/" lang="ca"`, `href="/en/now/" lang="ca"`, "uses language"},
 		{"translation replaced by home", "en/posts/translated-example/index.html", `href="/posts/example/" lang="ca"`, `href="/" lang="ca"`, "must point to /posts/example/"},
-		{"omitted Spanish translation", "en/posts/translated-example/index.html", `<a href="/es/posts/ejemplo/" lang="es" hreflang="es" aria-label="Castellano">ES</a>`, "", "omitted or invented"},
-		{"invented Spanish translation", "en/about/index.html", `</nav></header>`, `<a href="/es/posts/standalone/" lang="es" hreflang="es" aria-label="Castellano">ES</a></nav></header>`, "omitted or invented"},
+		{"omitted Spanish translation", "en/posts/translated-example/index.html", `<a href="/es/posts/ejemplo/" lang="es" hreflang="es" aria-label="ES · Castellano">ES</a>`, "", "omitted or invented"},
+		{"invented Spanish translation", "en/about/index.html", `</nav></header>`, `<a href="/es/posts/standalone/" lang="es" hreflang="es" aria-label="ES · Castellano">ES</a></nav></header>`, "omitted or invented"},
 		{"English language lost", "en/about/index.html", `<html lang="en">`, `<html lang="ca">`, "lost its English language"},
 		{"Spanish self lost", "es/posts/standalone/index.html", `href="/es/posts/standalone/"`, `href="/es/posts/"`, "current es language link"},
 	} {
