@@ -8,14 +8,12 @@ updated: 2026-10-11T17:01:37+02:00
 
 Parlo de programari, drets digitals i de com la tecnologia transforma la societat. Aquí trobaràs enregistraments, diapositives i materials de les xerrades, en català, castellà i anglès.
 
-<nav class="page-section-nav" aria-label="Seccions de la pàgina">
+<nav id="seccions" class="page-section-nav" tabindex="-1" aria-label="Seccions de la pàgina">
   <ul>
     <li><a href="#programari-i-enginyeria">Programari i enginyeria <span>(10)</span></a></li>
     <li><a href="#tecnologia-cultura-i-política">Tecnologia, cultura i política <span>(21)</span></a></li>
   </ul>
 </nav>
-
-<p>Arxiu complet a <a href="https://speakerdeck.com/dario">Speaker Deck</a> i al <a href="https://github.com/darccio/talks">repositori de xerrades</a>.</p>
 
 <p class="archive-year-key">Els anys amb asterisc (*) corresponen als materials o al vídeo, quan no consta l'any de la xerrada.</p>
 
@@ -172,6 +170,7 @@ Parlo de programari, drets digitals i de com la tecnologia transforma la societa
       </div>
     </li>
   </ul>
+  <p class="archive-return"><a href="#seccions">Torna a les seccions</a></p>
 </section>
 
 <section aria-labelledby="tecnologia-cultura-i-política">
@@ -484,4 +483,7 @@ Parlo de programari, drets digitals i de com la tecnologia transforma la societa
       </div>
     </li>
   </ul>
+  <p class="archive-return"><a href="#seccions">Torna a les seccions</a></p>
 </section>
+
+<p>Arxiu complet a <a href="https://speakerdeck.com/dario">Speaker Deck</a> i al <a href="https://github.com/darccio/talks">repositori de xerrades</a>.</p>

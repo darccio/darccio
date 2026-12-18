@@ -168,6 +168,10 @@ p, li, dd {
   overflow-wrap: anywhere;
 }
 
+.h-feed > p, .h-item > .p-summary, main > h1 + p {
+  text-wrap: pretty;
+}
+
 ul, ol {
   padding-inline-start: var(--space-5);
 }
@@ -689,6 +693,28 @@ main h2 {
   font-size: var(--fz-sm);
 }
 
+.archive-return {
+  margin-top: var(--space-4);
+  font-size: var(--fz-sm);
+  font-family: var(--font-mono);
+}
+
+.archive-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-5) 0 0;
+  font-weight: var(--weight-medium);
+}
+
+.archive-tools a {
+  font-size: var(--fz-sm);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+}
+
 .archive-year-key {
   font-family: var(--font-mono);
   font-size: var(--fz-sm);
@@ -708,6 +734,13 @@ main h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-5);
+  margin-block: var(--space-1) var(--space-5);
+}
+
+@media (max-width: 29rem) {
+  .archive-language-nav > a:first-child {
+    flex-basis: 100%;
+  }
 }
 
 .page-section-nav a, .archive-language-nav a {
@@ -886,7 +919,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 34rem) {
   /* The full date sits in the meta line: drop the year rail. */
   .archive-item { grid-template-columns: minmax(0, 1fr); }
-  .archive-item__when { display: none; }
+  /* The key describes the hidden year rail. Each resource has a dated note. */
+  .archive-item__when, .archive-year-key { display: none; }
 }
 
 @media (forced-colors: active) {

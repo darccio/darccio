@@ -11,8 +11,9 @@ archive_language: es
 <a class="u-url" href="https://dario.cat/es/posts/" hidden>Artículos en castellano</a>
 <a class="p-author h-card" href="https://dario.cat/" hidden><span class="p-name">Dario Castañé</span></a>
 <p>Artículos en castellano. También puedes consultar el archivo en todas las lenguas.</p>
-<nav class="archive-language-nav" aria-label="Idioma de los artículos">
-<a href="/posts/" lang="ca">Totes les llengües</a>
+<p class="archive-tools"><span id="article-language">Idioma de los artículos</span> <a href="/es/search/">Buscar en la web</a></p>
+<nav class="archive-language-nav" aria-labelledby="article-language">
+<a href="/posts/" lang="es" hreflang="ca">Todos los idiomas</a>
 <a href="/posts/ca/" lang="ca">Català</a>
 <a href="/en/posts/" lang="en">English</a>
 <a href="/es/posts/" lang="es" aria-current="page">Castellano</a>

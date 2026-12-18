@@ -9,14 +9,12 @@ updated: 2026-10-11T17:01:37+02:00
 
 I speak about software, digital rights and how technology transforms society. Here you can find recordings, slides and materials from talks in Catalan, Spanish and English.
 
-<nav class="page-section-nav" aria-label="Page sections">
+<nav id="sections" class="page-section-nav" tabindex="-1" aria-label="Page sections">
   <ul>
     <li><a href="#programari-i-enginyeria">Software and engineering <span>(10)</span></a></li>
     <li><a href="#tecnologia-cultura-i-política">Technology, culture and politics <span>(21)</span></a></li>
   </ul>
 </nav>
-
-<p>The complete archive is on <a href="https://speakerdeck.com/dario">Speaker Deck</a> and in the <a href="https://github.com/darccio/talks">talks repository</a>.</p>
 
 <p class="archive-year-key">Years marked with an asterisk (*) refer to the materials or video when the year of the talk is not recorded.</p>
 
@@ -173,6 +171,7 @@ I speak about software, digital rights and how technology transforms society. He
       </div>
     </li>
   </ul>
+  <p class="archive-return"><a href="#sections">Back to sections</a></p>
 </section>
 
 <section aria-labelledby="tecnologia-cultura-i-política">
@@ -485,4 +484,7 @@ I speak about software, digital rights and how technology transforms society. He
       </div>
     </li>
   </ul>
+  <p class="archive-return"><a href="#sections">Back to sections</a></p>
 </section>
+
+<p>The complete archive is on <a href="https://speakerdeck.com/dario">Speaker Deck</a> and in the <a href="https://github.com/darccio/talks">talks repository</a>.</p>

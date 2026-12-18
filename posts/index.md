@@ -10,7 +10,8 @@ language: ca
 <a class="u-url" href="https://dario.cat/posts/" hidden>Escrits</a>
 <a class="p-author h-card" href="https://dario.cat/" hidden><span class="p-name">Dario Castañé</span></a>
 <p>Escrits en català, castellà i anglès. Cada versió d’un article té el seu propi enllaç; les publicacions en altres webs estan indicades.</p>
-<nav class="archive-language-nav" aria-label="Idioma dels articles">
+<p class="archive-tools"><span id="article-language">Idioma dels articles</span> <a href="/search/">Cerca al web</a></p>
+<nav class="archive-language-nav" aria-labelledby="article-language">
 <a href="/posts/" lang="ca" aria-current="page">Totes les llengües</a>
 <a href="/posts/ca/" lang="ca">Català</a>
 <a href="/en/posts/" lang="en">English</a>

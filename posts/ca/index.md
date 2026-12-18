@@ -13,7 +13,8 @@ atproto: false
 <a class="u-url" href="https://dario.cat/posts/ca/" hidden>Escrits en català</a>
 <a class="p-author h-card" href="https://dario.cat/" hidden><span class="p-name">Dario Castañé</span></a>
 <p>Escrits en català. També pots consultar l’arxiu en totes les llengües.</p>
-<nav class="archive-language-nav" aria-label="Idioma dels articles">
+<p class="archive-tools"><span id="article-language">Idioma dels articles</span> <a href="/search/">Cerca al web</a></p>
+<nav class="archive-language-nav" aria-labelledby="article-language">
 <a href="/posts/" lang="ca">Totes les llengües</a>
 <a href="/posts/ca/" lang="ca" aria-current="page">Català</a>
 <a href="/en/posts/" lang="en">English</a>
