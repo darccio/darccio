@@ -83,15 +83,11 @@ func compile(p Project, rev Revision) (compiled, error) {
 		return c, fmt.Errorf("missing source license")
 	}
 	c.files[p.ID+"/LICENSE.txt"] = license
-	var nav strings.Builder
-	fmt.Fprintf(&nav, `<nav aria-label="%s documentation"><ul>`, html.EscapeString(p.Name))
 	links := map[string]string{p.LicenseFile: "/" + p.ID + "/LICENSE.txt"}
 	for _, page := range p.Pages {
 		h := htmlPath(p, page)
 		links[page.Source] = canonical(h)
-		fmt.Fprintf(&nav, `<li><a href="%s">%s</a></li>`, canonical(h), html.EscapeString(page.Title))
 	}
-	nav.WriteString("</ul></nav>\n")
 	var index, full strings.Builder
 	fmt.Fprintf(&index, "# %s\n\n> %s\n\n## Documentation\n", p.Name, p.Pages[0].Summary)
 	fmt.Fprintf(&full, "# %s — full documentation\n\nSource: https://github.com/%s/tree/%s/docs\n\nLicense: %s (https://dario.cat/%s/LICENSE.txt). Each section identifies its Markdown URL for resolving relative links.\n", p.Name, p.Repo, p.Commit, p.License, p.ID)
@@ -119,7 +115,23 @@ func compile(p Project, rev Revision) (compiled, error) {
 			return c, err
 		}
 		wrapper := append([]byte("<!--\n"), config...)
-		wrapper = append(wrapper, []byte("-->\n"+nav.String())...)
+		wrapper = append(wrapper, "-->\n"...)
+		if len(p.Pages) > 1 {
+			var nav strings.Builder
+			fmt.Fprintf(&nav, `<nav class="docs-nav" aria-label="%s documentation"><ul>`, html.EscapeString(p.Name))
+			for _, guide := range p.Pages {
+				current := ""
+				if guide.Source == page.Source {
+					current = ` aria-current="page"`
+				}
+				fmt.Fprintf(&nav, `<li><a href="%s"%s>%s</a>`, links[guide.Source], current, html.EscapeString(guide.Title))
+				if current != "" && p.ID == "mergo" && page.Source == "docs/index.md" && bytes.Contains(rendered, []byte(`<h2 id="install">`)) {
+					nav.WriteString(` · <a href="#install">Install</a>`)
+				}
+				nav.WriteString(`</li>`)
+			}
+			wrapper = append(wrapper, nav.String()+"</ul></nav>\n"...)
+		}
 		wrapper = append(wrapper, rendered...)
 		provenance := fmt.Sprintf("\n<p>Source: <a href=\"https://github.com/%s/blob/%s/%s\">%s at %s</a>. <a href=\"/%s/LICENSE.txt\">%s license</a>. <a href=\"/%s/llms.txt\">Documentation index</a> · <a href=\"/%s/llms-full.txt\">Full documentation</a>.</p>\n", p.Repo, p.Commit, page.Source, html.EscapeString(p.Name), p.Commit[:12], p.ID, p.License, p.ID, p.ID)
 		wrapper = append(wrapper, []byte(provenance)...)
@@ -192,7 +204,11 @@ func render(md []byte, source string, links map[string]string) ([]byte, error) {
 	if err := engine.Renderer().Render(&body, md, doc); err != nil {
 		return nil, err
 	}
-	return bytes.Replace(body.Bytes(), []byte("<h1"), []byte("<h1 class=\"p-name\""), 1), nil
+	// Cloudflare mistakes versioned Go modules for email addresses. Scope the
+	// opt-out to Goldmark's code elements; keep prose and Markdown unchanged.
+	rendered := bytes.ReplaceAll(body.Bytes(), []byte("<code"), []byte("<!--email_off--><code"))
+	rendered = bytes.ReplaceAll(rendered, []byte("</code>"), []byte("</code><!--/email_off-->"))
+	return bytes.Replace(rendered, []byte("<h1"), []byte("<h1 class=\"p-name\""), 1), nil
 }
 func (a *Assembly) Owns(name string) bool { _, ok := a.Twins[name]; return ok }
 func (a *Assembly) Finalize(root, deploy string) error {

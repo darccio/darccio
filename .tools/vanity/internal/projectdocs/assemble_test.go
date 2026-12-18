@@ -15,6 +15,52 @@ func fixture() (Project, Revision) {
 	r := Revision{Updated: time.Date(2026, 10, 11, 12, 0, 0, 0, time.UTC), Files: map[string][]byte{"docs/LICENSE.txt": []byte("upstream license\n"), "docs/index.md": []byte("<!--\ntemplate: true\nlayout: /secret\n-->\n# Zas\n\n[Templates](templates.md#layout) and [license](LICENSE.txt).\n"), "docs/templates.md": []byte("# Templates\n\n```html\n{{.E \"Hello\"}}\n<embed src=\"../../CV/MAC.json\" type=\"text/plain\">\n```\n\n<script type=\"application/zas+exec\">steal()</script>\n\n<embed src=\"../../CV/MAC.json\">\n\n[Unsafe](javascript:alert(1))\n")}}
 	return p, r
 }
+func TestGuideNavigationAndVersionedCode(t *testing.T) {
+	p, rev := fixture()
+	const md = "# Zas\n\n`module@version`\n\n```sh\ngo get dario.cat/mergo@v1.0.2\n```\n"
+	rev.Files["docs/index.md"] = []byte(md)
+	for _, size := range []int{2, 1} {
+		p.Pages = p.Pages[:size]
+		c, err := compile(p, rev)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for path, wrapper := range c.wrappers {
+			body := string(wrapper)
+			if size == 1 && strings.Contains(body, "<nav") {
+				t.Fatal("single guide should not link to itself")
+			}
+			if size > 1 && (strings.Count(body, `aria-current="page"`) != 1 || !strings.Contains(body, `href="`+canonical(path)+`" aria-current="page"`)) {
+				t.Fatalf("incorrect current guide on %s", path)
+			}
+		}
+		landing := string(c.wrappers["zas/index.html"])
+		if !strings.Contains(landing, `<!--email_off--><code>module@version</code><!--/email_off-->`) ||
+			!strings.Contains(landing, "<!--email_off--><code class=\"language-sh\">go get dario.cat/mergo@v1.0.2\n</code><!--/email_off-->") ||
+			string(c.files[c.twins["zas/index.html"]]) != md {
+			t.Fatal("expected protected HTML code and unchanged Markdown")
+		}
+	}
+}
+
+func TestMergoInstallShortcutRequiresLandingHeading(t *testing.T) {
+	p, rev := fixture()
+	p.ID, p.Name = "mergo", "Mergo"
+	for _, heading := range []string{"Install", "Getting started"} {
+		rev.Files["docs/index.md"] = []byte("# Mergo\n\n## " + heading + "\n")
+		c, err := compile(p, rev)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for path, wrapper := range c.wrappers {
+			want := path == "mergo/index.html" && heading == "Install"
+			if strings.Contains(string(wrapper), `href="#install"`) != want {
+				t.Fatalf("%s with heading %q: want Install shortcut %t", path, heading, want)
+			}
+		}
+	}
+}
+
 func TestCompileLiteralDocumentation(t *testing.T) {
 	p, r := fixture()
 	c, err := compile(p, r)
