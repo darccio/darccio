@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T10:32:53.759091+00:00",
+  "title": "Design System: dario.cat",
+  "extensions": {
+    "colorMeta": {
+      "plum-ink": {
+        "role": "primary",
+        "displayName": "Plum Ink",
+        "canonical": "#983198",
+        "tonalRamp": [
+          "oklch(15% 0.05106 327.86)",
+          "oklch(26% 0.10029 327.86)",
+          "oklch(38% 0.14587 327.86)",
+          "oklch(49% 0.18234 327.86)",
+          "oklch(61% 0.18234 327.86)",
+          "oklch(72% 0.13676 327.86)",
+          "oklch(84% 0.07841 327.86)",
+          "oklch(95% 0.02370 327.86)"
+        ]
+      },
+      "plum-hover": {
+        "role": "primary",
+        "displayName": "Plum Hover",
+        "canonical": "#a843ac",
+        "tonalRamp": [
+          "oklch(15% 0.05141 326.16)",
+          "oklch(26% 0.10098 326.16)",
+          "oklch(38% 0.14689 326.16)",
+          "oklch(49% 0.18361 326.16)",
+          "oklch(61% 0.18361 326.16)",
+          "oklch(72% 0.13771 326.16)",
+          "oklch(84% 0.07895 326.16)",
+          "oklch(95% 0.02387 326.16)"
+        ]
+      },
+      "plum-active": {
+        "role": "primary",
+        "displayName": "Plum Active",
+        "canonical": "#76257a",
+        "tonalRamp": [
+          "oklch(15% 0.04315 325.90)",
+          "oklch(26% 0.08476 325.90)",
+          "oklch(38% 0.12329 325.90)",
+          "oklch(49% 0.15411 325.90)",
+          "oklch(61% 0.15411 325.90)",
+          "oklch(72% 0.11558 325.90)",
+          "oklch(84% 0.06627 325.90)",
+          "oklch(95% 0.02003 325.90)"
+        ]
+      },
+      "plum-link-dark": {
+        "role": "primary",
+        "displayName": "Plum Link Dark",
+        "canonical": "#bd63c0",
+        "tonalRamp": [
+          "oklch(15% 0.04602 326.09)",
+          "oklch(26% 0.09040 326.09)",
+          "oklch(38% 0.13149 326.09)",
+          "oklch(49% 0.16436 326.09)",
+          "oklch(61% 0.16436 326.09)",
+          "oklch(72% 0.12327 326.09)",
+          "oklch(84% 0.07067 326.09)",
+          "oklch(95% 0.02137 326.09)"
+        ]
+      },
+      "plum-hover-dark": {
+        "role": "primary",
+        "displayName": "Plum Hover Dark",
+        "canonical": "#cf8ad0",
+        "tonalRamp": [
+          "oklch(15% 0.03482 326.28)",
+          "oklch(26% 0.06839 326.28)",
+          "oklch(38% 0.09948 326.28)",
+          "oklch(49% 0.12435 326.28)",
+          "oklch(61% 0.12435 326.28)",
+          "oklch(72% 0.09326 326.28)",
+          "oklch(84% 0.05347 326.28)",
+          "oklch(95% 0.01617 326.28)"
+        ]
+      },
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#fbfaf7",
+        "tonalRamp": [
+          "oklch(15% 0.00115 91.45)",
+          "oklch(26% 0.00226 91.45)",
+          "oklch(38% 0.00329 91.45)",
+          "oklch(49% 0.00411 91.45)",
+          "oklch(61% 0.00411 91.45)",
+          "oklch(72% 0.00308 91.45)",
+          "oklch(84% 0.00177 91.45)",
+          "oklch(95% 0.00053 91.45)"
+        ]
+      },
+      "printing-ink": {
+        "role": "neutral",
+        "displayName": "Printing Ink",
+        "canonical": "#211d22",
+        "tonalRamp": [
+          "oklch(15% 0.00312 319.46)",
+          "oklch(26% 0.00612 319.46)",
+          "oklch(38% 0.00890 319.46)",
+          "oklch(49% 0.01113 319.46)",
+          "oklch(61% 0.01113 319.46)",
+          "oklch(72% 0.00835 319.46)",
+          "oklch(84% 0.00479 319.46)",
+          "oklch(95% 0.00145 319.46)"
+        ]
+      },
+      "midnight-plum": {
+        "role": "neutral",
+        "displayName": "Midnight Plum",
+        "canonical": "#0f0b12",
+        "tonalRamp": [
+          "oklch(15% 0.00445 310.41)",
+          "oklch(26% 0.00875 310.41)",
+          "oklch(38% 0.01272 310.41)",
+          "oklch(49% 0.01590 310.41)",
+          "oklch(61% 0.01590 310.41)",
+          "oklch(72% 0.01193 310.41)",
+          "oklch(84% 0.00684 310.41)",
+          "oklch(95% 0.00207 310.41)"
+        ]
+      },
+      "moonlit-paper": {
+        "role": "neutral",
+        "displayName": "Moonlit Paper",
+        "canonical": "#ece7ec",
+        "tonalRamp": [
+          "oklch(15% 0.00239 325.64)",
+          "oklch(26% 0.00470 325.64)",
+          "oklch(38% 0.00683 325.64)",
+          "oklch(49% 0.00854 325.64)",
+          "oklch(61% 0.00854 325.64)",
+          "oklch(72% 0.00640 325.64)",
+          "oklch(84% 0.00367 325.64)",
+          "oklch(95% 0.00111 325.64)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.00000 162.14)",
+          "oklch(26% 0.00000 162.14)",
+          "oklch(38% 0.00000 162.14)",
+          "oklch(49% 0.00000 162.14)",
+          "oklch(61% 0.00000 162.14)",
+          "oklch(72% 0.00000 162.14)",
+          "oklch(84% 0.00000 162.14)",
+          "oklch(95% 0.00000 162.14)"
+        ]
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Sunken",
+        "canonical": "#f4f1ec",
+        "tonalRamp": [
+          "oklch(15% 0.00207 80.72)",
+          "oklch(26% 0.00407 80.72)",
+          "oklch(38% 0.00592 80.72)",
+          "oklch(49% 0.00740 80.72)",
+          "oklch(61% 0.00740 80.72)",
+          "oklch(72% 0.00555 80.72)",
+          "oklch(84% 0.00318 80.72)",
+          "oklch(95% 0.00096 80.72)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#6a6271",
+        "tonalRamp": [
+          "oklch(15% 0.00708 309.29)",
+          "oklch(26% 0.01391 309.29)",
+          "oklch(38% 0.02024 309.29)",
+          "oklch(49% 0.02529 309.29)",
+          "oklch(61% 0.02529 309.29)",
+          "oklch(72% 0.01897 309.29)",
+          "oklch(84% 0.01088 309.29)",
+          "oklch(95% 0.00329 309.29)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary",
+        "canonical": "#5d5560",
+        "tonalRamp": [
+          "oklch(15% 0.00566 316.87)",
+          "oklch(26% 0.01112 316.87)",
+          "oklch(38% 0.01617 316.87)",
+          "oklch(49% 0.02021 316.87)",
+          "oklch(61% 0.02021 316.87)",
+          "oklch(72% 0.01516 316.87)",
+          "oklch(84% 0.00869 316.87)",
+          "oklch(95% 0.00263 316.87)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e6e1e4",
+        "tonalRamp": [
+          "oklch(15% 0.00188 340.40)",
+          "oklch(26% 0.00370 340.40)",
+          "oklch(38% 0.00538 340.40)",
+          "oklch(49% 0.00672 340.40)",
+          "oklch(61% 0.00672 340.40)",
+          "oklch(72% 0.00504 340.40)",
+          "oklch(84% 0.00289 340.40)",
+          "oklch(95% 0.00087 340.40)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface Dark",
+        "canonical": "#17121d",
+        "tonalRamp": [
+          "oklch(15% 0.00644 305.10)",
+          "oklch(26% 0.01265 305.10)",
+          "oklch(38% 0.01840 305.10)",
+          "oklch(49% 0.02300 305.10)",
+          "oklch(61% 0.02300 305.10)",
+          "oklch(72% 0.01725 305.10)",
+          "oklch(84% 0.00989 305.10)",
+          "oklch(95% 0.00299 305.10)"
+        ]
+      },
+      "sunken-dark": {
+        "role": "neutral",
+        "displayName": "Sunken Dark",
+        "canonical": "#0a0710",
+        "tonalRamp": [
+          "oklch(15% 0.00579 300.08)",
+          "oklch(26% 0.01138 300.08)",
+          "oklch(38% 0.01655 300.08)",
+          "oklch(49% 0.02068 300.08)",
+          "oklch(61% 0.02068 300.08)",
+          "oklch(72% 0.01551 300.08)",
+          "oklch(84% 0.00889 300.08)",
+          "oklch(95% 0.00269 300.08)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Dark",
+        "canonical": "#a79fac",
+        "tonalRamp": [
+          "oklch(15% 0.00578 312.74)",
+          "oklch(26% 0.01136 312.74)",
+          "oklch(38% 0.01652 312.74)",
+          "oklch(49% 0.02065 312.74)",
+          "oklch(61% 0.02065 312.74)",
+          "oklch(72% 0.01549 312.74)",
+          "oklch(84% 0.00888 312.74)",
+          "oklch(95% 0.00268 312.74)"
+        ]
+      },
+      "secondary-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Dark",
+        "canonical": "#c9c3cd",
+        "tonalRamp": [
+          "oklch(15% 0.00427 312.22)",
+          "oklch(26% 0.00839 312.22)",
+          "oklch(38% 0.01220 312.22)",
+          "oklch(49% 0.01525 312.22)",
+          "oklch(61% 0.01525 312.22)",
+          "oklch(72% 0.01144 312.22)",
+          "oklch(84% 0.00656 312.22)",
+          "oklch(95% 0.00198 312.22)"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Dark",
+        "canonical": "#2a2431",
+        "tonalRamp": [
+          "oklch(15% 0.00702 305.76)",
+          "oklch(26% 0.01379 305.76)",
+          "oklch(38% 0.02006 305.76)",
+          "oklch(49% 0.02508 305.76)",
+          "oklch(61% 0.02508 305.76)",
+          "oklch(72% 0.01881 305.76)",
+          "oklch(84% 0.01078 305.76)",
+          "oklch(95% 0.00326 305.76)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headings"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and masthead"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subheadings"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running prose"
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, navigation and credits"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Language tags"
+      }
+    },
+    "shadows": [
+      {
+        "name": "navigation-bleed",
+        "value": "0 0 0 100vmax var(--accent)",
+        "purpose": "Clipped full-width band, not elevation."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "compact-navigation-and-archive",
+        "value": "34rem"
+      },
+      {
+        "name": "stack-portraits",
+        "value": "24rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "The active section reverses to white on plum.",
+      "html": "<div class=\"ds-demo\" lang=\"ca\"><nav class=\"ds-primary-navigation\" aria-label=\"Navegació principal\"><a aria-current=\"page\" href=\"/\">Inici</a><a href=\"/posts/\">Escrits</a><a href=\"/projects/\">Projectes</a><a href=\"/talks/\">Xerrades</a><a href=\"/contact/\">Contacte</a></nav></div>",
+      "css": ".ds-demo{--accent:#983198;--accent-active:#76257a;--bg:#fbfaf7;--focus-offset:2px;--focus-ring:#983198;--focus-width:2px;--font-mono:\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace;--font-sans:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--fz-base:clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);--fz-sm:0.8125rem;--ink-900:#211d22;--leading-mono:1.5;--link:#983198;--link-active:#76257a;--link-hover:#a843ac;--radius-xs:3px;--rule-accent:#983198;--rule-weight:2px;--space-2:0.5rem;--space-5:1.5rem;--target-comfortable:44px;--text:#211d22;--tracking-nav:0.04em;--warm-000:#ffffff;--weight-medium:500;}@media(prefers-color-scheme:dark){.ds-demo{--accent:#983198;--accent-active:#76257a;--bg:#0f0b12;--focus-ring:#cf8ad0;--link:#bd63c0;--link-active:#cf8ad0;--link-hover:#cf8ad0;--rule-accent:#983198;--text:#ece7ec;}}.ds-demo {box-sizing:border-box;font:400 var(--fz-base)/1.6 var(--font-sans);background:var(--bg);color:var(--text)} .ds-demo a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; overflow-wrap: anywhere; } .ds-demo a:hover { color: var(--link-hover); } .ds-demo a:active { color: var(--link-active); } .ds-demo :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } .ds-primary-navigation { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); font-family: var(--font-mono); font-size: var(--fz-sm); line-height: var(--leading-mono); letter-spacing: var(--tracking-nav); text-transform: uppercase; } .ds-primary-navigation { justify-content: space-between; padding-block: var(--space-2); } .ds-primary-navigation > a { display: inline-flex; align-items: center; min-height: var(--target-comfortable); } .ds-primary-navigation > a { border-radius: var(--radius-xs); padding-inline: var(--space-2); color: var(--warm-000); } .ds-primary-navigation > a[aria-current=\"page\"] { color: var(--text); font-weight: var(--weight-medium); text-decoration-color: var(--rule-accent); text-decoration-thickness: var(--rule-weight); } .ds-primary-navigation > a:hover,.ds-primary-navigation > a:active { background: var(--accent-active); color: var(--warm-000); } .ds-primary-navigation > a[aria-current=\"page\"] { background: var(--warm-000); color: var(--ink-900); } .ds-primary-navigation > a:focus-visible { outline-color: var(--warm-000); outline-offset: calc(-1 * var(--focus-width)); } .ds-primary-navigation > a[aria-current=\"page\"]:focus-visible { outline-color: var(--ink-900); } .ds-primary-navigation{background:var(--accent)}@media(max-width:34rem){.ds-primary-navigation{gap:0 .25rem;letter-spacing:0}.ds-primary-navigation > a{padding-inline:.125rem}}"
+    },
+    {
+      "name": "Filled action",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "A standalone action link.",
+      "html": "<div class=\"ds-demo\" lang=\"ca\"><a class=\"ds-button\" href=\"/contact/\">Contacte</a></div>",
+      "css": ".ds-demo{--accent:#983198;--accent-active:#76257a;--bg:#fbfaf7;--focus-offset:2px;--focus-ring:#983198;--focus-width:2px;--font-mono:\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace;--font-sans:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--fz-base:clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);--fz-sm:0.8125rem;--radius-sm:5px;--space-2:0.5rem;--space-4:1rem;--target-comfortable:44px;--text:#211d22;--warm-000:#ffffff;}@media(prefers-color-scheme:dark){.ds-demo{--accent:#983198;--accent-active:#76257a;--bg:#0f0b12;--focus-ring:#cf8ad0;--text:#ece7ec;}}.ds-demo {box-sizing:border-box;font:400 var(--fz-base)/1.6 var(--font-sans);background:var(--bg);color:var(--text)} .ds-demo :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } .ds-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-comfortable); margin-inline-end: var(--space-2); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); background: var(--accent); color: var(--warm-000); font-family: var(--font-mono); font-size: var(--fz-sm); text-align: center; text-decoration: none; } .ds-button:hover, .ds-button:active { background: var(--accent-active); color: var(--warm-000); } .ds-button:last-child { margin-inline-end: 0; } .ds-button{text-underline-offset:.18em}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Search field with visible label.",
+      "html": "<div class=\"ds-demo\" lang=\"ca\"><div class=\"ds-search-form\"><label for=\"ds-q\">Cerca</label><input id=\"ds-q\" type=\"search\"></div></div>",
+      "css": ".ds-demo{--bg:#fbfaf7;--border-control:#8f8792;--border-width:1px;--focus-offset:2px;--focus-ring:#983198;--focus-width:2px;--font-sans:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--fz-base:clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);--radius-xs:3px;--space-2:0.5rem;--space-3:0.75rem;--surface:#ffffff;--target-comfortable:44px;--text:#211d22;--weight-medium:500;}@media(prefers-color-scheme:dark){.ds-demo{--bg:#0f0b12;--border-control:#6d6575;--focus-ring:#cf8ad0;--surface:#17121d;--text:#ece7ec;}}.ds-demo {box-sizing:border-box;font:400 var(--fz-base)/1.6 var(--font-sans);background:var(--bg);color:var(--text)} .ds-demo :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } .ds-search-form label { display: block; margin-bottom: var(--space-2); font-weight: var(--weight-medium); } .ds-search-form input { min-height: var(--target-comfortable); border: var(--border-width) solid var(--border-control); border-radius: var(--radius-xs); padding: var(--space-2) var(--space-3); font: inherit; } .ds-search-form input { flex: 1 1 16rem; min-width: 0; width: 100%; color: var(--text); background: var(--surface); } .ds-search-form input{box-sizing:border-box}"
+    },
+    {
+      "name": "Search Submit",
+      "kind": "button",
+      "refersTo": "search-submit",
+      "description": "Outlined submit control for search.",
+      "html": "<div class=\"ds-demo\" lang=\"ca\"><div class=\"ds-search-form\"><button type=\"button\">Cerca</button></div></div>",
+      "css": ".ds-demo{--bg:#fbfaf7;--border-control:#8f8792;--border-width:1px;--focus-offset:2px;--focus-ring:#983198;--focus-width:2px;--font-sans:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--fz-base:clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);--link:#983198;--link-hover:#a843ac;--radius-xs:3px;--space-2:0.5rem;--space-3:0.75rem;--surface:#ffffff;--surface-sunken:#f4f1ec;--target-comfortable:44px;--text:#211d22;--weight-medium:500;}@media(prefers-color-scheme:dark){.ds-demo{--bg:#0f0b12;--border-control:#6d6575;--focus-ring:#cf8ad0;--link:#bd63c0;--link-hover:#cf8ad0;--surface:#17121d;--surface-sunken:#0a0710;--text:#ece7ec;}}.ds-demo {box-sizing:border-box;font:400 var(--fz-base)/1.6 var(--font-sans);background:var(--bg);color:var(--text)} .ds-demo :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } .ds-search-form label { display: block; margin-bottom: var(--space-2); font-weight: var(--weight-medium); } .ds-search-form button { min-height: var(--target-comfortable); border: var(--border-width) solid var(--border-control); border-radius: var(--radius-xs); padding: var(--space-2) var(--space-3); font: inherit; } .ds-search-form button { color: var(--link); background: var(--surface); cursor: pointer; } .ds-search-form button{box-sizing:border-box}.ds-search-form button:hover { color: var(--link-hover); background: var(--surface-sunken); } .ds-search-form button:active{color:var(--link)}.ds-search-form button:hover:active{color:var(--link-hover)}"
+    },
+    {
+      "name": "Language tag",
+      "kind": "chip",
+      "refersTo": "language-tag",
+      "description": "Noninteractive archive language marker.",
+      "html": "<div class=\"ds-demo\" lang=\"ca\"><span class=\"ds-lang-tag\">CA</span></div>",
+      "css": ".ds-demo{--bg:#fbfaf7;--border-strong:#e8e2da;--border-width:1px;--focus-offset:2px;--focus-ring:#983198;--focus-width:2px;--font-mono:\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace;--font-sans:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--fz-base:clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);--fz-xs:0.75rem;--radius-xs:3px;--text:#211d22;--text-muted:#6a6271;--tracking-label:0.12em;--weight-medium:500;}@media(prefers-color-scheme:dark){.ds-demo{--bg:#0f0b12;--border-strong:#3b3443;--focus-ring:#cf8ad0;--text:#ece7ec;--text-muted:#a79fac;}}.ds-demo {box-sizing:border-box;font:400 var(--fz-base)/1.6 var(--font-sans);background:var(--bg);color:var(--text)} .ds-demo :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } .ds-lang-tag { display: inline-block; margin-left: 0.5ch; padding: 2px 6px; vertical-align: 0.2em; font-family: var(--font-mono); font-size: var(--fz-xs); font-weight: var(--weight-medium); line-height: 1.2; letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; color: var(--text-muted); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-xs); } @media(forced-colors:active){.ds-lang-tag{border-color:CanvasText}}"
+    },
+    {
+      "name": "Archive row",
+      "kind": "custom",
+      "refersTo": "archive-item",
+      "description": "A dated entry with a redundant year rail.",
+      "html": "<div class=\"ds-demo\" lang=\"ca\"><div class=\"ds-archive-item\"><span class=\"ds-archive-item__when\" aria-hidden=\"true\">2020</span><div><h2 class=\"ds-archive-item__title\"><a href=\"https://www.elsaltodiario.com/opinion/queer-marxismo-transfobia-contra-compartimentacion\" lang=\"es\">Contra la compartimentación</a> <span class=\"ds-lang-tag\" aria-hidden=\"true\">ES</span><span class=\"ds-visually-hidden\"> (en castellà)</span></h2><p class=\"ds-archive-item__meta\">2020 · article extern a El Salto.</p></div></div></div>",
+      "css": ".ds-demo{--bg:#fbfaf7;--border:#e6e1e4;--border-strong:#e8e2da;--border-width:1px;--focus-offset:2px;--focus-ring:#983198;--focus-width:2px;--font-mono:\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace;--font-sans:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--font-serif:\"Newsreader\", Georgia, \"Times New Roman\", serif;--fz-base:clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);--fz-lg:clamp(1.25rem, 1.15rem + 0.5vw, 1.4375rem);--fz-sm:0.8125rem;--fz-xs:0.75rem;--leading-mono:1.5;--leading-snug:1.3;--link:#983198;--link-active:#76257a;--link-hover:#a843ac;--radius-xs:3px;--space-1:0.25rem;--space-3:0.75rem;--space-5:1.5rem;--text:#211d22;--text-muted:#6a6271;--tracking-label:0.12em;--tracking-normal:0;--weight-medium:500;}@media(prefers-color-scheme:dark){.ds-demo{--bg:#0f0b12;--border:#2a2431;--border-strong:#3b3443;--focus-ring:#cf8ad0;--link:#bd63c0;--link-active:#cf8ad0;--link-hover:#cf8ad0;--text:#ece7ec;--text-muted:#a79fac;}}.ds-demo {box-sizing:border-box;font:400 var(--fz-base)/1.6 var(--font-sans);background:var(--bg);color:var(--text)} .ds-demo a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; overflow-wrap: anywhere; } .ds-demo a:hover { color: var(--link-hover); } .ds-demo a:active { color: var(--link-active); } .ds-demo :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } .ds-archive-item { display: grid; grid-template-columns: 4.5ch minmax(0, 1fr); column-gap: var(--space-5); padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border); } .ds-archive-item__when { font-family: var(--font-mono); font-size: var(--fz-sm); line-height: 1.9; color: var(--text-muted); font-variant-numeric: tabular-nums; } .ds-archive-item__title { font-size: var(--fz-lg); line-height: var(--leading-snug); font-weight: var(--weight-medium); letter-spacing: var(--tracking-normal); margin: 0; text-wrap: pretty; } .ds-archive-item__meta { margin: 0; font-family: var(--font-mono); font-size: var(--fz-sm); line-height: var(--leading-mono); color: var(--text-muted); } .ds-archive-item__title + .ds-archive-item__meta { margin-top: var(--space-1); } .ds-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; } .ds-lang-tag { display: inline-block; margin-left: 0.5ch; padding: 2px 6px; vertical-align: 0.2em; font-family: var(--font-mono); font-size: var(--fz-xs); font-weight: var(--weight-medium); line-height: 1.2; letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; color: var(--text-muted); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-xs); } @media(forced-colors:active){.ds-lang-tag{border-color:CanvasText}}.ds-archive-item{border-top:var(--border-width) solid var(--border)}.ds-archive-item__title{font-family:var(--font-serif)}@media(max-width:34rem){.ds-archive-item{grid-template-columns:minmax(0,1fr)}.ds-archive-item__when{display:none}}"
+    },
+    {
+      "name": "Code block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Preserve copyable source while wrapping long lines.",
+      "html": "<div class=\"ds-demo\" lang=\"ca\"><pre class=\"ds-code\"><code>make -f .zas/Makefile test</code></pre></div>",
+      "css": ".ds-demo{--bg:#fbfaf7;--border:#e6e1e4;--border-width:1px;--focus-offset:2px;--focus-ring:#983198;--focus-width:2px;--font-mono:\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace;--font-sans:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--fz-base:clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);--leading-mono:1.5;--radius-sm:5px;--space-4:1rem;--space-5:1.5rem;--surface-sunken:#f4f1ec;--text:#211d22;}@media(prefers-color-scheme:dark){.ds-demo{--bg:#0f0b12;--border:#2a2431;--focus-ring:#cf8ad0;--surface-sunken:#0a0710;--text:#ece7ec;}}.ds-demo {box-sizing:border-box;font:400 var(--fz-base)/1.6 var(--font-sans);background:var(--bg);color:var(--text)} .ds-demo :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } .ds-code, .ds-code code { font-family: var(--font-mono); font-size: 0.875em; line-height: var(--leading-mono); overflow-wrap: anywhere; } .ds-code { overflow: auto; margin: var(--space-5) 0; border: var(--border-width) solid var(--border); border-radius: var(--radius-sm); padding: var(--space-4); background: var(--surface-sunken); color: var(--text); white-space: pre-wrap; } .ds-code code { border: 0; padding: 0; background: none; font-size: 1em; } "
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineer’s Press",
+    "overview": "A personal almanac printed with an engineer’s precision. Newsreader gives Dario’s name and article titles a recognizable voice. IBM Plex keeps paragraphs easy to read and lines up dates for scanning across years of work.\n\nThe full-width plum band marks the site from a distance. Below it, the page stays quiet: a portrait, a title, a date and a few fine rules can distinguish a personal introduction from an archive or a technical guide. The same column holds all three.",
+    "keyCharacteristics": [
+      "Warm, understated editorial typography.",
+      "A continuous plum navigation band aligned to the reading column.",
+      "Flat, document-native components with visible links and precise metadata."
+    ],
+    "rules": [
+      {
+        "name": "The Fixed Ink Rule.",
+        "body": "Keep the band and filled buttons Plum Ink in both themes. Use `--link`, not `--accent`, for links on the page.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do align the masthead, navigation text and article to the same 42rem column.",
+      "Do keep the 2px keyboard focus indicator visible against its immediate background.",
+      "Do keep the portrait, serif name and plum band as personal identifiers."
+    ],
+    "donts": [
+      "Don't turn the archive into a grid of raised marketing cards or decorate it with gradients.",
+      "Don't replace the author’s voice with terminal gimmicks or strip out identifying details for minimalism.",
+      "Don't animate reading controls or ornament the page in ways that compete with the text."
+    ]
+  }
+}

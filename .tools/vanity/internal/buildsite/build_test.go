@@ -70,7 +70,7 @@ printf '<html><head></head><body>built</body></html>' > .zas/deploy/index.html
 
 func TestStagingPreservesRawBytesGitHistoryAndPublicSources(t *testing.T) {
 	root := sourceTree(t)
-	for _, file := range []string{".aws/credentials", ".codex/auth.json", ".agents/private.txt", ".tools/private.txt", ".env", ".github/workflows/private.yml", "node_modules/private.txt", "docs/site-plan/tasks/T02.md", "docs/HANDOFF-FACTS.md", "docs/DOMAIN-OPERATIONS.md"} {
+	for _, file := range []string{".aws/credentials", ".codex/auth.json", ".agents/private.txt", ".tools/private.txt", ".env", ".github/workflows/private.yml", "node_modules/private.txt", "PRODUCT.md", "DESIGN.md", "docs/site-plan/tasks/T02.md", "docs/HANDOFF-FACTS.md", "docs/DOMAIN-OPERATIONS.md"} {
 		put(t, root, file, "must not be staged or deployed")
 	}
 	put(t, root, ".well-known/public.json", "{}")
@@ -93,6 +93,8 @@ test ! -e .tools
 test ! -e .env
 test ! -e .github
 test ! -e node_modules
+test ! -e PRODUCT.md
+test ! -e DESIGN.md
 test ! -e docs/site-plan
 test ! -e docs/HANDOFF-FACTS.md
 test ! -e docs/DOMAIN-OPERATIONS.md

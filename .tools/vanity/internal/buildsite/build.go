@@ -184,7 +184,7 @@ func gitEnvironment(env []string, dir, workTree string) []string {
 
 func allowedSource(path string) bool {
 	path = filepath.ToSlash(path)
-	if path == "docs/HANDOFF-FACTS.md" || path == "docs/DOMAIN-OPERATIONS.md" || path == "docs/site-plan" || strings.HasPrefix(path, "docs/site-plan/") {
+	if path == "PRODUCT.md" || path == "DESIGN.md" || path == "docs/HANDOFF-FACTS.md" || path == "docs/DOMAIN-OPERATIONS.md" || path == "docs/site-plan" || strings.HasPrefix(path, "docs/site-plan/") {
 		return false
 	}
 	if path == ".zas/deploy" || strings.HasPrefix(path, ".zas/deploy/") {
