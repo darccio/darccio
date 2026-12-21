@@ -40,7 +40,7 @@ func TestSiteSearchBuildsReviewedPublicCatalogueWithoutBodies(t *testing.T) {
 	put(t, stage, "nearest/.zas.yml", "publish: false\n")
 	// These paths must be omitted before their absent, invalid or symlinked
 	// content can be read. No CV content is needed to enforce the exclusion.
-	for _, path := range []string{"/CV/MAC.html", "/cv/", "/en/cv/", "/private/page/", "/docs/site-plan/T23.html", "/README.html", "/en/search/", "/.secret/", "/stale/"} {
+	for _, path := range []string{"/CV/MAC.html", "/cv/", "/en/cv/", "/private/page/", "/docs/site-plan/T23.html", "/README.html", "/404.html", "/en/search/", "/.secret/", "/stale/"} {
 		entries = append(entries, siteSearchEntry{URL: path, Title: "DO_NOT_INDEX " + path, Summary: "DO_NOT_INDEX", Language: "ca"})
 	}
 	if err := os.Symlink(filepath.Join(t.TempDir(), "never-read"), filepath.Join(stage, "CV")); err != nil {

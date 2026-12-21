@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -165,10 +166,14 @@ func finalizeSitemap(ctx context.Context, root, stage, deploy string, docs ...ma
 		}
 	}
 	for file := range pages {
-		if entries[file] == nil && !raw[file] {
+		if entries[file] == nil && !raw[file] && file != "404.html" {
 			return fmt.Errorf("native sitemap omitted deployed HTML page %s", file)
 		}
 	}
+	// Cloudflare Pages uses this file for missing URLs, not a destination.
+	sitemap.URLs = slices.DeleteFunc(sitemap.URLs, func(entry siteSitemapURL) bool {
+		return references[entry.Location].file == "404.html"
+	})
 	// Check the existing translation groups after canonical resolution. A bad
 	// reference must fail before the staged output can replace production.
 	byCanonical := make(map[string]*siteSitemapURL)

@@ -57,6 +57,8 @@ func sitemapFixture(t *testing.T) (root, deploy string) {
 
 func TestSitemapFinalizationPreservesMetadataAndAddsRawPages(t *testing.T) {
 	root, deploy := sitemapFixture(t)
+	put(t, deploy, "404.html", `<html lang="ca"><head><link rel="canonical" href="https://dario.cat/404.html"></head><body>Not found</body></html>`)
+	put(t, deploy, "sitemap.xml", strings.Replace(nativeSitemapFixture, "</urlset>", `<url><loc>https://dario.cat/404.html</loc></url></urlset>`, 1))
 	for _, args := range [][]string{
 		{"add", "mergo/index.html"},
 		{"-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.test", "commit", "-q", "-m", "fixture"},
@@ -110,6 +112,9 @@ func TestSitemapFinalizationPreservesMetadataAndAddsRawPages(t *testing.T) {
 				t.Errorf("alternate not canonical: %#v", link)
 			}
 		}
+	}
+	if slices.Contains(locations, "https://dario.cat/404.html") {
+		t.Fatal("error page included in sitemap")
 	}
 	if !slices.IsSorted(locations) || !slices.Contains(locations, "https://dario.cat/contact.html") || !slices.Contains(locations, "https://dario.cat/myindex.html") {
 		t.Fatalf("location order or standalone HTML URLs changed: %v", locations)

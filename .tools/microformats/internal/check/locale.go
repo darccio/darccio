@@ -84,6 +84,12 @@ func validateEnglishNavigation(deploy string) error {
 		})) == 0 {
 			continue // Raw vanity fragments have no site navigation.
 		}
+		if page.path == "/404.html" {
+			if len(find(page.doc, func(n *html.Node) bool { return hasClass(n, "site-language-nav") })) != 0 {
+				return fmt.Errorf("%s: multilingual error page must not offer a language switch", page.file)
+			}
+			continue
+		}
 		if page.language == "en" && isGuidePath(page.path) {
 			if len(translations[page.path]) > 1 {
 				return fmt.Errorf("%s: guide has translations but no language switch", page.file)

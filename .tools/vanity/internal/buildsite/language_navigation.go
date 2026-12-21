@@ -155,9 +155,8 @@ func finalizeLanguageNavigation(stage, deploy string, documented func(string) bo
 	sort.Strings(paths)
 	for _, path := range paths {
 		page := byPath[path]
-		// Project guides are English-only. Their layout omits the switch rather
-		// than offering the Catalan homepage as a translation of the guide.
-		if documented != nil && documented(page.file) {
+		// The multilingual error page and English-only guides have no switch.
+		if page.file == "404.html" || (documented != nil && documented(page.file)) {
 			continue
 		}
 		body, err := readAgentContextFile(deploy, page.file)

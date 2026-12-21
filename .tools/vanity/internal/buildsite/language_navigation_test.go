@@ -45,6 +45,7 @@ func languageFixture(t *testing.T) (string, string) {
 func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 	root, deploy := languageFixture(t)
 	raw, _ := os.ReadFile(filepath.Join(deploy, "xdr/index.html"))
+	put(t, deploy, "404.html", `<html lang="ca"><head><link rel="canonical" href="https://dario.cat/404.html"></head><body><main>404</main></body></html>`)
 	const guide = `<html lang="en"><head><link rel="canonical" href="https://dario.cat/mergo/options/"></head><body><header>Mergo</header></body></html>`
 	put(t, deploy, "mergo/options/index.html", guide)
 	documented := func(file string) bool { return file == "mergo/options/index.html" }

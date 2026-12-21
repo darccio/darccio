@@ -189,7 +189,7 @@ func siteSearchPublicEntry(stage, deploy string, base *url.URL, entry *siteSearc
 			return false, nil
 		}
 	}
-	if !allowedSource(relative) || relative == "docs" || strings.HasPrefix(relative, "docs/") || strings.HasPrefix(relative, "static/") || strings.HasPrefix(relative, "assets/") {
+	if relative == "404.html" || !allowedSource(relative) || relative == "docs" || strings.HasPrefix(relative, "docs/") || strings.HasPrefix(relative, "static/") || strings.HasPrefix(relative, "assets/") {
 		return false, nil
 	}
 	file := relative
