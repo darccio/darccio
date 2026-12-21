@@ -423,7 +423,7 @@ body > header {
 .primary-navigation, .site-language-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-5);
+  gap: 0 var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--fz-sm);
   line-height: var(--leading-mono);
