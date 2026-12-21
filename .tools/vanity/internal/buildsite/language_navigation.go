@@ -164,6 +164,11 @@ func finalizeLanguageNavigation(stage, deploy string, documented func(string) bo
 			return err
 		}
 		targets := map[string]string{"ca": "/", "en": "/en/"}
+		// English documentation outside /en/ has no Catalan counterpart.
+		// Do not present the homepage as a translation.
+		if page.language == "en" && (path == "/README.html" || strings.HasPrefix(path, "/lyd/")) {
+			targets = make(map[string]string)
+		}
 		for language, target := range translations[path] {
 			targets[language] = target
 		}
@@ -230,6 +235,7 @@ func finalizeLanguageNavigation(stage, deploy string, documented func(string) bo
 func languageNavigationHTML(body []byte, current string, targets map[string]string) ([]byte, error) {
 	z := html.NewTokenizer(bytes.NewReader(body))
 	offset, start, end, depth, found := 0, -1, -1, 0, 0
+	var navStart, navEnd int
 	inBody, inHeader, inTemplate := false, false, 0
 	for {
 		kind := z.Next()
@@ -266,7 +272,7 @@ func languageNavigationHTML(body []byte, current string, targets map[string]stri
 						classSeen = true
 						if navigationClass(attr.Val, "site-language-nav") {
 							found++
-							start, depth = offset, 1
+							navStart, start, depth = position, offset, 1
 						}
 					}
 				}
@@ -283,15 +289,15 @@ func languageNavigationHTML(body []byte, current string, targets map[string]stri
 				if depth > 0 {
 					depth--
 					if depth == 0 {
-						end = position
+						end, navEnd = position, offset
 					}
 				}
 			}
 		}
 	}
 	if found == 0 {
-		if current == "" {
-			return body, nil // Undocumented import fragments have no header.
+		if current == "" || len(targets) == 1 {
+			return body, nil // Raw fragments or an already omitted switch.
 		}
 		return nil, errors.New("missing header language navigation")
 	}
@@ -300,6 +306,9 @@ func languageNavigationHTML(body []byte, current string, targets map[string]stri
 	}
 	if current != "ca" && current != "en" && current != "es" {
 		return nil, fmt.Errorf("unsupported page language %q", current)
+	}
+	if len(targets) == 1 && targets[current] != "" {
+		return append(bytes.Clone(body[:navStart]), body[navEnd:]...), nil
 	}
 	var links strings.Builder
 	for _, locale := range []struct{ code, label string }{{"ca", "CA · Català"}, {"en", "EN · English"}, {"es", "ES · Castellano"}} {

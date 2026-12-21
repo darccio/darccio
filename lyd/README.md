@@ -1,3 +1,6 @@
+<!--
+language: en
+-->
 # Lýd - Blueprint for liquid organizations
 
 > lýð- _/ˈliːð-/_ from Icelandic, "people" (or related with). lýður: public, popular; lýðræði: democracy.

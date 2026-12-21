@@ -1,3 +1,6 @@
+<!--
+language: en
+-->
 # Nexus
 
 > Groups based on shared characteristics. A workgroup, territorial unit, knowledge subject, etc.

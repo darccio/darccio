@@ -423,6 +423,8 @@ body > header {
 .primary-navigation > a, .site-language-nav > a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: var(--target-comfortable);
   min-height: var(--target-comfortable);
 }
 
@@ -474,8 +476,6 @@ body > header {
 }
 
 .site-language-nav > a {
-  justify-content: center;
-  min-width: var(--target-comfortable);
   padding-inline: var(--space-2);
   color: var(--text-muted);
   text-decoration: none;
@@ -665,7 +665,6 @@ body > footer {
   }
 
   .primary-navigation > a {
-    justify-content: center;
     flex-basis: calc((100% - 2 * var(--space-3)) / 3);
     min-width: min(10ch, 100%);
     max-width: 100%;

@@ -1,10 +1,13 @@
+<!--
+language: en
+-->
 # Lýd - Blueprint for liquid organizations
 
 > lýð- _/ˈliːð-/_ from Icelandic, "people" (or related with). lýður: public, popular; lýðræði: democracy.
 
 Lýd is not a brand new software. Lýd is an open idea, a modifiable blueprint. It describes what is needed to build a working liquid organization (liqorg). Even under weak cohesion circumstances.
 
-If you use Lýd as guideline, please, explain to [me](/lyd/) which tools and practices you adopt and develop.
+If you use Lýd as guideline, please, explain to [me](/en/contact/) which tools and practices you adopt and develop.
 
 Lýd doesn't exist in a intellectual void. It stands on the shoulders of giants as [Rick Falkvinge's Swarmwise](http://falkvinge.net/2013/03/01/swarmwise-the-tactical-manual-to-changing-the-world-chapter-two/), [James S. Fishkin's deliberative democracy](http://en.wikipedia.org/wiki/Deliberative_democracy), [Alvin Toffler's adhocracy](http://en.wikipedia.org/wiki/Adhocracy), [Stephen R. Shalom's parpolity](http://en.wikipedia.org/wiki/Participatory_politics), etc.
 

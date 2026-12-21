@@ -90,7 +90,7 @@ func validateEnglishNavigation(deploy string) error {
 			}
 			continue
 		}
-		if page.language == "en" && isGuidePath(page.path) {
+		if page.language == "en" && englishOnlyDocumentation(page.path) {
 			if len(translations[page.path]) > 1 {
 				return fmt.Errorf("%s: guide has translations but no language switch", page.file)
 			}
@@ -222,6 +222,10 @@ func isGuidePath(path string) bool {
 	return strings.HasPrefix(path, "/mergo/") || strings.HasPrefix(path, "/darna/") || strings.HasPrefix(path, "/zas/")
 }
 
+func englishOnlyDocumentation(path string) bool {
+	return isGuidePath(path) || path == "/README.html" || strings.HasPrefix(path, "/lyd/")
+}
+
 func validateLocaleNavigation(doc *html.Node, pagePath string) error {
 	page, err := uniqueNode(doc, func(n *html.Node) bool { return isTag(n, "html") }, "HTML root")
 	if err != nil {
@@ -277,7 +281,7 @@ func validateLocaleNavigation(doc *html.Node, pagePath string) error {
 		current := ""
 		if want.path == section {
 			current = "page"
-			if (section == "/en/projects/" || section == "/en/posts/") && pagePath != section {
+			if pagePath != section {
 				current = "location"
 			}
 		}
@@ -285,7 +289,7 @@ func validateLocaleNavigation(doc *html.Node, pagePath string) error {
 			return fmt.Errorf("English %s link has incorrect current-section state", want.label)
 		}
 	}
-	if isGuidePath(pagePath) {
+	if englishOnlyDocumentation(pagePath) {
 		if len(find(doc, func(n *html.Node) bool { return hasClass(n, "site-language-nav") })) != 0 {
 			return fmt.Errorf("English-only documentation must not offer a language switch")
 		}

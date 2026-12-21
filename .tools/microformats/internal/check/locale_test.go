@@ -43,7 +43,7 @@ func englishPageFixture(section string, targets map[string]string) string {
 			state = "location"
 			input = strings.Replace(input, `<nav class="site-language-nav" aria-label="Site language">`+languageLinksFixture("en", targets)+`</nav>`, "", 1)
 		}
-		if section == "/en/posts/" && targets["en"] != section {
+		if (section == "/en/posts/" || section == "/en/contact/") && targets["en"] != section {
 			state = "location"
 		}
 		input = strings.Replace(input, before, fmt.Sprintf(`href="%s" aria-current="%s">%s`, section, state, labels[section]), 1)
@@ -60,6 +60,7 @@ func TestEnglishNavigationRetainsTheLocale(t *testing.T) {
 		{"/en/posts/example/", "/en/posts/", map[string]string{"ca": "/", "en": "/en/posts/example/"}},
 		{"/en/feeds/", "/en/posts/", map[string]string{"ca": "/feeds/", "en": "/en/feeds/"}},
 		{"/en/", "/en/", map[string]string{"ca": "/", "en": "/en/"}},
+		{"/en/hello/", "/en/contact/", map[string]string{"ca": "/hello/", "en": "/en/hello/"}},
 		{"/en/now/", "", map[string]string{"ca": "/now/", "en": "/en/now/"}},
 		{"/en/talks/", "/en/talks/", map[string]string{"ca": "/talks/", "en": "/en/talks/"}},
 		{"/cv/", "", map[string]string{"ca": "/", "en": "/cv/"}},

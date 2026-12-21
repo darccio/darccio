@@ -1,3 +1,6 @@
+<!--
+language: en
+-->
 # Bon dia, I'm Dario! 👋
 
 Catalan, pirate, gopher, bofher, trollslayer, tsundokusha, speaker, senior open source library software engineer - Go @DataDog 

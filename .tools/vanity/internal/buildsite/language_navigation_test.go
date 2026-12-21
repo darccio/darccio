@@ -48,9 +48,13 @@ func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 	put(t, deploy, "404.html", `<html lang="ca"><head><link rel="canonical" href="https://dario.cat/404.html"></head><body><main>404</main></body></html>`)
 	const guide = `<html lang="en"><head><link rel="canonical" href="https://dario.cat/mergo/options/"></head><body><header>Mergo</header></body></html>`
 	put(t, deploy, "mergo/options/index.html", guide)
+	put(t, deploy, "lyd/index.html", `<html lang="en"><head><link rel="canonical" href="https://dario.cat/lyd/"></head><body><header>`+languageMenuFixture+`</header><main>Blueprint</main></body></html>`)
 	documented := func(file string) bool { return file == "mergo/options/index.html" }
 	if err := finalizeLanguageNavigation(root, deploy, documented); err != nil {
 		t.Fatal(err)
+	}
+	if body, err := os.ReadFile(filepath.Join(deploy, "lyd/index.html")); err != nil || !bytes.Contains(body, []byte(`<header></header><main>Blueprint</main>`)) {
+		t.Fatalf("English-only blueprint should omit the language switch: %s (%v)", body, err)
 	}
 	for _, test := range []struct {
 		file, current, catalan, english, spanish string

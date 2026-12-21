@@ -130,7 +130,7 @@
         <a href="{{$postsURL}}"{{if eq $nav "posts"}} aria-current="{{if eq $canonical (printf "%s%s" .Site.BaseURL $postsURL)}}page{{else}}location{{end}}"{{end}}>{{.E "nav-posts"}}</a>
         <a href="{{$localeRoot}}/projects/"{{if index .Page "docs_project"}} aria-current="location"{{else if eq $nav "projects"}} aria-current="page"{{end}}>{{.E "nav-projects"}}</a>
         <a href="{{$localeRoot}}/talks/"{{if eq $nav "talks"}} aria-current="page"{{end}}>{{.E "nav-talks"}}</a>
-        <a href="{{$localeRoot}}/contact/"{{if eq $nav "contact"}} aria-current="page"{{end}}>{{.E "nav-contact"}}</a>
+        <a href="{{$localeRoot}}/contact/"{{if eq $nav "contact"}} aria-current="{{if eq $canonical (printf "%s%s/contact/" .Site.BaseURL $localeRoot)}}page{{else}}location{{end}}"{{end}}>{{.E "nav-contact"}}</a>
     </nav>
     </div>
 </header>

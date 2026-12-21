@@ -1,3 +1,6 @@
+<!--
+language: en
+-->
 # Delegation
 
 > from liquid democracy, leadership based in trust and non-blocking decision making.
