@@ -136,6 +136,51 @@ test("dollar replacement sequences stay literal inside the escaped query input",
   }
 });
 
+test("joined emoji and non-joining script characters survive search and matching", async () => {
+  for (const query of ["👩‍💻", "👨‍👩‍👧‍👦", "می\u200cروم"]) {
+    const origin = fixture({ index: [{ ...entries[0], title: query }] });
+    const response = await origin.fetch("/search/?q=" + encodeURIComponent(query), { Accept: "text/html" });
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes(`name="q" value="${query}"`));
+    assert.deepEqual(resultURLs(html), [entries[0].url]);
+  }
+});
+
+test("HTML validation errors keep an editable, escaped query and a local recovery link", async () => {
+  for (const [path, message] of [["/search/", "Revisa la cerca"], ["/en/search/", "Review your search"], ["/es/search/", "Revisa la búsqueda"]]) {
+    const origin = fixture();
+    const response = await origin.fetch(path + "?q=" + encodeURIComponent('Mergo\u202e"<&$&'), { Accept: "text/html,*/*;q=0.8" });
+    assert.equal(response.status, 400);
+    assert.equal(response.headers.get("Content-Type"), "text/html; charset=utf-8");
+    assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+    assert.equal(response.headers.get("X-Robots-Tag"), "noindex");
+    assert.equal(new URL(origin.calls[0].url).search, "");
+    const html = await response.text();
+    assert.ok(html.includes(message));
+    assert.ok(html.includes(`href="${path}"`));
+    assert.ok(html.includes('value="Mergo&quot;&lt;&amp;$&amp;"'));
+    assert.match(html, /aria-invalid="true" aria-errormessage="search-error"/);
+    assert.match(html, /id="search-error" role="alert"/);
+    assert.doesNotMatch(html, /\u202e|Static result|search-result__title/);
+  }
+});
+
+test("invalid HTML queries offer the first safe bounded value without running a search", async () => {
+  for (const [query, value] of [["Mergo&q=other", "Mergo"], ["%FFGo%00", "Go"], ["😀".repeat(161), "😀".repeat(160)]]) {
+    const path = "/en/search/?q=" + query;
+    const headers = { Accept: "text/html" };
+    const response = await fixture().fetch(path, headers);
+    assert.equal(response.status, 400);
+    const html = await response.text();
+    assert.ok(html.includes(`value="${value}"`));
+    assert.deepEqual(resultURLs(html), []);
+    const head = await fixture().fetch(path, headers, "HEAD");
+    assert.equal(head.status, 400);
+    assert.equal(head.body, null);
+  }
+});
+
 test("duplicate, oversized, control, bidi-formatting and broken-encoding queries receive localized 400", async () => {
   for (const query of ["q=one&q=two", "q=" + "x".repeat(161), "q=one%0Atwo", "q=a%00b", "q=a%E2%80%AEb", "q=%FF"]) {
     const origin = fixture();

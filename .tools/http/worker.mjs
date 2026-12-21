@@ -194,6 +194,10 @@ const SEARCH_COPY = {
     found: (count, query) => `${count} ${count === 1 ? "resultat" : "resultats"} per «${query}».`,
     none: (query) => `No s’han trobat resultats per «${query}».`,
     invalid: "Escriu una sola consulta de fins a 160 caràcters, sense caràcters de control.",
+    duplicate: "Envia una sola cerca. Revisa la primera consulta i torna-ho a provar.",
+    tooLong: "La cerca és massa llarga. Revisa els primers 160 caràcters i torna-ho a provar.",
+    unsupported: "Hem tret els caràcters no admesos. Revisa la cerca i torna-ho a provar.",
+    browse: "Explora tot el catàleg",
     languages: { ca: "en català", en: "en anglès", es: "en castellà" },
   },
   en: {
@@ -201,6 +205,10 @@ const SEARCH_COPY = {
     found: (count, query) => `${count} ${count === 1 ? "result" : "results"} for “${query}”.`,
     none: (query) => `No results found for “${query}”.`,
     invalid: "Enter one query of up to 160 characters, without control characters.",
+    duplicate: "Submit one search at a time. Review the first query and try again.",
+    tooLong: "Your search is too long. Review the first 160 characters and try again.",
+    unsupported: "Unsupported characters were removed. Review your search and try again.",
+    browse: "Browse the full catalogue",
     languages: { ca: "in Catalan", en: "in English", es: "in Spanish" },
   },
   es: {
@@ -208,6 +216,10 @@ const SEARCH_COPY = {
     found: (count, query) => `${count} ${count === 1 ? "resultado" : "resultados"} para «${query}».`,
     none: (query) => `No se han encontrado resultados para «${query}».`,
     invalid: "Introduce una sola consulta de hasta 160 caracteres, sin caracteres de control.",
+    duplicate: "Envía una sola búsqueda. Revisa la primera consulta y vuelve a intentarlo.",
+    tooLong: "La búsqueda es demasiado larga. Revisa los primeros 160 caracteres y vuelve a intentarlo.",
+    unsupported: "Hemos quitado los caracteres no admitidos. Revisa la búsqueda y vuelve a intentarlo.",
+    browse: "Explora todo el catálogo",
     languages: { ca: "en catalán", en: "en inglés", es: "en castellano" },
   },
 };
@@ -275,10 +287,16 @@ async function search(request, env, routes, index, language) {
   const url = new URL(request.url);
   const values = url.searchParams.getAll("q");
   const copy = SEARCH_COPY[language];
-  if (values.length !== 1 || Array.from(values[0]).length > 160 || /[\p{Cc}\p{Cf}\uFFFD]/u.test(values[0])) {
+  const qualities = acceptQualities(request.headers.get("Accept"));
+  // Preserve joiners in emoji sequences and written languages, but not bidi
+  // overrides, other formatting controls or malformed UTF-8 replacements.
+  const characters = Array.from(values[0]);
+  const editable = characters.slice(0, 160).join("").replace(/(?!\p{Join_Control})[\p{Cc}\p{Cf}\uFFFD]/gu, "");
+  const error = values.length !== 1 ? copy.duplicate : characters.length > 160 ? copy.tooLong :
+    editable !== values[0] ? copy.unsupported : null;
+  if (error && qualities.html <= qualities.markdown) {
     return searchResponse(copy.invalid + "\n", request, 400, "text/plain");
   }
-  const qualities = acceptQualities(request.headers.get("Accept"));
   if (qualities.html === 0 && qualities.markdown === 0) {
     return searchResponse("No acceptable representation is available.\n", request, 406, "text/plain");
   }
@@ -309,16 +327,22 @@ async function search(request, env, routes, index, language) {
   } catch {
     return searchResponse("Search is unavailable.\n", request, 502, "text/plain", original);
   }
-  const query = values[0].trim();
-  const results = searchResults(index, query);
-  const status = query ? (results.length ? copy.found(results.length, query) : copy.none(query)) : copy.all(results.length);
-  html = replaceRegion(html, "RESULTS", `<ul class="search-results">${searchRows(results, copy, language)}</ul>`);
-  if (html !== null) html = replaceRegion(html, "STATUS", `<p class="search-status" role="status">${escapeHTML(status)}</p>`);
+  const query = editable.trim();
+  const results = error ? [] : searchResults(index, query);
+  const status = error || (query ? (results.length ? copy.found(results.length, query) : copy.none(query)) : copy.all(results.length));
+  html = replaceRegion(html, "RESULTS", error
+    ? `<p><a href="${url.pathname}">${copy.browse}</a></p>`
+    : `<ul class="search-results">${searchRows(results, copy, language)}</ul>`);
+  if (html !== null) html = replaceRegion(html, "STATUS", error
+    ? `<p class="search-status" id="search-error" role="alert"><strong>${escapeHTML(error)}</strong></p>`
+    : `<p class="search-status" role="status">${escapeHTML(status)}</p>`);
   const input = 'name="q" value="" data-search-query';
   if (html === null || html.indexOf(input) < 0 || html.indexOf(input) !== html.lastIndexOf(input)) {
     return searchResponse("Search is unavailable.\n", request, 502, "text/plain", original);
   }
-  html = html.replace(input, () => `name="q" value="${escapeHTML(query)}" data-search-query`);
+  const invalid = error ? 'aria-invalid="true" aria-errormessage="search-error" ' : "";
+  html = html.replace(input, () => `name="q" value="${escapeHTML(query)}" ${invalid}data-search-query`);
+  if (error) return searchResponse(html, request, 400, "text/html", original);
   if (qualities.markdown > qualities.html) {
     const markdown = `# ${copy.title}\n\n${escapeMarkdown(status)}\n\n` + results.map((entry) =>
       `## [${escapeMarkdown(entry.title)}](<${entry.url}>) (${copy.languages[entry.language]})\n\n${escapeMarkdown(entry.summary)}\n`).join("\n");
