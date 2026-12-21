@@ -36,7 +36,7 @@ Podem afirmar, amb dades a la mà, que la crisi climàtica és responsabilitat d
 
 En qualsevol cas, és exactament el mateix.
 
-### I quines són les conseqüències?
+## I quines són les conseqüències?
 
 Us porto alguns titulars destacats d'aquest resum d'[un article amb les troballes clau més importants de l'informe](https://www.sciencealert.com/the-key-findings-you-must-know-from-the-6th-ipcc-climate-change-report?utm_source=feedburner&utm_medium=feed&utm_campaign=Feed%3A+sciencealert-latestnews+%28ScienceAlert-Latest%29)
 
@@ -59,7 +59,7 @@ No diu res nou, però diu tot el que s'ha estat ignorant activament o diferint a
 
 [Veure el GIF «This is fine»](https://c.tenor.com/x7-a2vbz6YoAAAAd/this-is-not-fine-everything-is-fine.gif)
 
-### Què hi podem fer? 🌱
+## Què hi podem fer? 🌱
 
 Per saber què fer, crec que hem de partir d'una base. El mateix dia vaig fer [un enfilall](https://twitter.com/darccio/status/1424822193029099523) que resumeix prou bé quina és per mi:
 
