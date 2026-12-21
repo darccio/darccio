@@ -23,18 +23,18 @@ colors:
   hairline-dark: "#2a2431"
 typography:
   display:
-    fontFamily: '"Newsreader", Georgia, "Times New Roman", serif'
+    fontFamily: '"Newsreader", "Newsreader Fallback", "Times New Roman", Georgia, serif'
     fontSize: "clamp(2.5rem, 1.9rem + 3vw, 4rem)"
     fontWeight: 600
     lineHeight: 1.12
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: '"Newsreader", Georgia, "Times New Roman", serif'
+    fontFamily: '"Newsreader", "Newsreader Fallback", "Times New Roman", Georgia, serif'
     fontSize: "clamp(1.5rem, 1.3rem + 1vw, 1.875rem)"
     fontWeight: 600
     lineHeight: 1.12
   title:
-    fontFamily: '"Newsreader", Georgia, "Times New Roman", serif'
+    fontFamily: '"Newsreader", "Newsreader Fallback", "Times New Roman", Georgia, serif'
     fontSize: "clamp(1.25rem, 1.15rem + 0.5vw, 1.4375rem)"
     fontWeight: 600
     lineHeight: 1.12

@@ -86,7 +86,7 @@
   --rule-weight: 2px;
   --focus-width: 2px;
   --focus-offset: 2px;
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-serif: "Newsreader", "Newsreader Fallback", "Times New Roman", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 :root[data-theme="light"] { color-scheme: light; }

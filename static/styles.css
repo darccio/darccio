@@ -78,6 +78,15 @@
   src: url("/static/fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2");
 }
 
+/* Georgia Bold is wider than Newsreader 600. Match the temporary face
+   so the masthead and titles keep their line count while fonts load. */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  font-weight: 600;
+  size-adjust: 87%;
+}
+
 :root {
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --border-hairline: var(--border-width) solid var(--border);
