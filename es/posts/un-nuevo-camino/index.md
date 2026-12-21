@@ -11,7 +11,10 @@ language: es
 
 <h1 class="p-name">Un nuevo camino</h1>
 
-<p><img src="/static/images/horitzo.jpg" alt="Montañas en el horizonte bajo un cielo azul." width="1200" height="628" decoding="async"></p>
+<p><picture>
+  <source type="image/webp" srcset="/static/images/horitzo-600.webp 600w, /static/images/horitzo.webp 1200w" sizes="(max-width: 25rem) calc(100vw - 2.5rem), min(90vw, 42rem)">
+  <img src="/static/images/horitzo.jpg" alt="Montañas en el horizonte bajo un cielo azul." width="1200" height="628" decoding="async">
+</picture></p>
 
 Hoy, coincidiendo con el aniversario de las elecciones del 28 de noviembre de 2010 y después de cumplir con compromisos adquiridos, anuncio que hace unas semanas abandoné mi militancia en Pirates de Catalunya. Esta fecha es relevante porque estas elecciones fueron las primeras en las que Pirates concurrió, poco después de su oficialización, y marcaron mi primera experiencia electoral.
 

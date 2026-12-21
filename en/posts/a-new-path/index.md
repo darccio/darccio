@@ -11,7 +11,10 @@ language: en
 
 <h1 class="p-name">A New Path</h1>
 
-<p><img src="/static/images/horitzo.jpg" alt="Mountains on the horizon under a blue sky." width="1200" height="628" decoding="async"></p>
+<p><picture>
+  <source type="image/webp" srcset="/static/images/horitzo-600.webp 600w, /static/images/horitzo.webp 1200w" sizes="(max-width: 25rem) calc(100vw - 2.5rem), min(90vw, 42rem)">
+  <img src="/static/images/horitzo.jpg" alt="Mountains on the horizon under a blue sky." width="1200" height="628" decoding="async">
+</picture></p>
 
 Today, coinciding with the anniversary of the November 28, 2010 elections and after fulfilling acquired commitments, I announce that a few weeks ago I left Pirates de Catalunya. This date is significant because these elections were the first in which Pirates participated, shortly after its official formation, and marked my first electoral experience.
 

@@ -109,4 +109,7 @@ It's not only possible to replace existing Ruby code. Now we can reuse RSpec/Min
 
 Performance-wise this approach is not ideal. We are adding a layer of indirection. This probably adds some overhead to the calls. This is something we need to measure if applied to high-traffic services.
 
-<img src="/static/images/gopher-portal.png" alt="Image generated with DALL-E and the prompt 'A digital illustration of a blue gopher staring to a wobbly shimmering Rick and Morty style portal. Eerie feeling, trending in artstation.'" width="100%">
+<picture>
+  <source type="image/webp" srcset="/static/images/gopher-portal-512.webp 512w, /static/images/gopher-portal.webp 1024w" sizes="(max-width: 25rem) calc(100vw - 2.5rem), min(90vw, 42rem)">
+  <img src="/static/images/gopher-portal.png" alt="Image generated with DALL-E and the prompt 'A digital illustration of a blue gopher staring to a wobbly shimmering Rick and Morty style portal. Eerie feeling, trending in artstation.'" width="1024" height="1024" loading="lazy" decoding="async">
+</picture>

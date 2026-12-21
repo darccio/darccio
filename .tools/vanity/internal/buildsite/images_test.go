@@ -17,7 +17,8 @@ func TestLocalImageURLsResolveAgainstTheDeployedPage(t *testing.T) {
 <meta property="og:image" content="https://dario.cat/static/images/cover%20%26%20sky.jpg">
 </head><body>
 <img src="/static/images/cover%20%26%20sky.jpg?size=large">
-<img src="photo.png"><img src="../../static/images/cover%20%26%20sky.jpg">
+<picture><source srcset="photo.png 512w, https://remote.example/photo.png 1024w"><img src="photo.png"></picture>
+<img srcset="data:image/png;base64,AA== 1x, photo.png 2x" src="../../static/images/cover%20%26%20sky.jpg">
 <img src="//dario.cat/static/images/cover%20%26%20sky.jpg">
 <img src="http://dario.cat/static/images/cover%20%26%20sky.jpg">
 <img src="https://dario.cat:443/static/images/cover%20%26%20sky.jpg">
@@ -40,6 +41,8 @@ func TestLocalImageURLsResolveAgainstTheDeployedPage(t *testing.T) {
 func TestLocalImagesRejectMissingFilesAndHomepageFallbacks(t *testing.T) {
 	for _, source := range []string{
 		`<img src="/images/missing.png">`,
+		`<picture><source srcset="/images/valid.png 512w, /images/missing.webp 1024w"><img src="/images/valid.png"></picture>`,
+		`<img src="/images/valid.png" srcset="/images/valid.png, /images/missing.webp 2x">`,
 		`<meta property="og:image" content="https://dario.cat/images/missing.png">`,
 		`<img src="https://dario.cat/images/missing.png">`,
 		`<img src="http://dario.cat/images/missing.png">`,

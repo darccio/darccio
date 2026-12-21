@@ -45,6 +45,11 @@ func checkLocalImages(deploy string) error {
 						attrs[attr.Key] = attr.Val
 					}
 				}
+				if node.Data == "img" || (node.Data == "source" && node.Parent.Data == "picture") {
+					if err := checkImageCandidates(deploy, page, attrs["srcset"]); err != nil {
+						return fmt.Errorf("%s: %w", relative, err)
+					}
+				}
 				var src string
 				switch node.Data {
 				case "img":
@@ -69,6 +74,30 @@ func checkLocalImages(deploy string) error {
 		}
 		return visit(doc)
 	})
+}
+
+// URL tokens can contain commas (notably data: URLs). Only trailing commas
+// or commas after a width/density descriptor separate candidates.
+func checkImageCandidates(deploy string, page *url.URL, candidates string) error {
+	const space = " \t\n\r\f"
+	for candidates != "" {
+		candidates = strings.TrimLeft(candidates, space+",")
+		end := strings.IndexAny(candidates, space)
+		if end < 0 {
+			end = len(candidates)
+		}
+		token := candidates[:end]
+		candidates = candidates[end:]
+		if !strings.HasSuffix(token, ",") {
+			_, candidates, _ = strings.Cut(candidates, ",")
+		}
+		if src := strings.TrimRight(token, ","); src != "" {
+			if err := checkLocalImage(deploy, page, src); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 func checkLocalImage(deploy string, page *url.URL, src string) error {
