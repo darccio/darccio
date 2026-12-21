@@ -4,19 +4,39 @@ publish: false
 
 # Site implementation plan
 
-Organize the October 2026 review into 33 independently reviewable tasks across this site and Zas. Protect Go import resolution first, build the metadata foundations next, and publish Standard.site records last. Every task has a dedicated subagent review, dependencies, commit boundaries, acceptance checks and rollback instructions.
+**1 in progress · 4 queued · 33 delivered.** Reconciled through production revision `e545880`. The [task index](#task-index) retains the original T00–T32 milestones and their acceptance and rollback instructions. Historical review notes are not current status.
 
 [Decisions](DECISIONS.md) records D1–D17. [Audit facts](../HANDOFF-FACTS.md) contains timestamped live and repository evidence. [Progress](PROGRESS.md) records actual commits, PRs and remaining work; a completed review does not mean an implemented task.
+
+## Open work
+
+| Task | Status | Next step |
+| --- | --- | --- |
+| [T36 · Page-by-page UI review](tasks/T36.md) | In progress | Reconcile the route register with deployed fixes. Check footnotes, backlinks and rendering artifacts; record exclusions. |
+| [T37 · Hosting independence](tasks/T37.md) | Queued | Inventory production HTTP, search and deployment behavior before comparing hosts. DNS changes are separate. |
+| [T33 · Historical articles](tasks/T33.md) | Queued | Inventory original URLs, archives, rights and provenance before importing anything. |
+| [T34 · Social posts and threads](tasks/T34.md) | Queued after T33 | Reuse the recovery process for Facebook, Twitter and Bluesky. Keep raw exports private. |
+| [T35 · Hemeroteca](tasks/T35.md) | Queued independently | Expand `/references/` with verified coverage, interviews and profiles about Dario. |
+
+## Recurring maintenance
+
+- **T01–T02:** Review domain renewal, DNSSEC and monitoring. Check all seven Go imports after deployment.
+- **T09–T10:** Refresh `/now/` with owner-supplied updates. Renew `security.txt` before its declared expiry.
+- **T24:** Review documentation source pins and rebuild triggers.
+- **T29–T32:** Run weekly schema dry-runs, review credentials and account settings, check publishing consistency and validate pinned Zas upgrades.
 
 ## Repository boundaries
 
 Site content, templates, hosting integration and site-specific tools belong here. Generic dates, listing, feeds and Markdown generation belong in Zas behind additive APIs or opt-in settings. Start independent Zas branches from current upstream master; stack a dependent PR on its prerequisite when shared code needs integration. Include tests and docs with their implementation, validate staging with darna, and open a focused PR for each item or independent part. Merge dependencies before enabling them here, then pin a tested release or commit in both the Makefile and CI. Do not pin @latest for production.
 
-The report also asks for source-owned Mergo and darna docs and workflows. The owner subsequently authorized their source PRs. T24 and T25 source/site changes are merged and verified; the remaining Mergo identity correction is a separate PR. Keep receipts distinct from unmerged changes.
+Mergo and darna documentation and workflows remain source-owned. Planning and operational Markdown files carry publish: false and must remain absent from generated output. Do not put Go template delimiters in those files: excluded pages are still parsed during generation.
 
-Your existing untracked docs/go-vanity-url.md is excluded from this work and from staging. Planning and operational Markdown files carry publish: false and must remain absent from generated output. Do not put Go template delimiters in those files: excluded pages are still parsed during generation.
+<details>
+<summary>Historical context · original audit and delivery gates</summary>
 
-## Corrected audit assumptions
+## Original audit baseline
+
+The following observations describe October 2026 **before implementation**, not current defects. The site now serves a real 404, uses a Pages Worker for negotiation and search, and builds with pinned Zas v0.0.10.
 
 - Unknown live resource URLs return a homepage fallback with 200 text/html. Feeds, well-known files and agent surfaces must pass content, MIME and path-specific checks, not just status checks.
 - Seven raw vanity routes exist: mergo, darna, cocoon, errors, xdr, awaken and x. Their exact go-import values are the fixture; no go-source tags currently exist. lyd is prose. Preserve the imdario/mergo repository URL unless a separate reviewed change deliberately updates it.
@@ -25,7 +45,7 @@ Your existing untracked docs/go-vanity-url.md is excluded from this work and fro
 - The posts already contain date_created. There are 33 public candidates and one draft; three candidates need time/offset precision handling. The report’s February Synology date is illustrative; the source contains an August timestamp.
 - A duplicate en key in .zas/i18n.yml prevents a clean build with current Zas. Correct it in a separate prerequisite commit before enforcing build checks. Current upstream also rejects head-only vanity fragments before copying. Use isolated generator input excluding those fragments, restore exact bytes, then validate assembled output before promotion.
 
-## Execution order and gates
+## Original delivery gates
 
 The roadmap remains production first. Independent generator work can proceed while account settings are handled, but changes to the live site require an assembled-output vanity check. T00 is the entry point; T01 has independently verifiable account settings and monitoring work. T02 supplies the shared local and live checker used by monitoring and eventual deployment.
 
@@ -35,7 +55,7 @@ The roadmap remains production first. Independent generator work can proceed whi
 | 1 Foundations | T04–T10 | Sourced dates and language defaults; additive helpers merged; canonical/OG/contact/nav/security/sitemap checks pass |
 | 2 RSS | T11–T13 | Deterministic RSS validates; discovery and real HTTP types/cache headers pass |
 | 3 Microformats | T14–T18 | Representative h-card, actual post h-entry and archives parse; supported talk/project/slash types validated |
-| 4 Agent surfaces | T19–T23 | JSON-LD, Markdown twins and context links agree; q-aware negotiation and AI policy pass; optional search selected or deferred |
+| 4 Agent surfaces | T19–T23 | JSON-LD, Markdown twins and context links agree; q-aware negotiation and AI policy pass; ordinary GET search and experimental WebMCP annotations deployed |
 | 5 OSS docs | T24–T25 | Pinned source docs render without plugins, exact vanity metadata remains, project context links are real |
 | 6 Standard.site | T26–T30 | Publication verified; approved records match offline state; second run has zero writes; publish failure cannot block deploy |
 | Wrap | T31–T32 | Cross-format tests and live definition of done pass; tested Zas release pinned and maintenance documented |
@@ -56,9 +76,12 @@ flowchart LR
   P --> V[Cross format validation and release]
 ```
 
+</details>
+
 ## Task index
 
-Dependencies below include the report’s original ordering and repository-specific additions from each review. The detailed task pages explain optional dependencies and independent parts such as registrar work in T01 and generator-only work in T11.
+<details>
+<summary>Delivered milestones T00–T32 · dependencies and evidence</summary>
 
 | Task | Work | Repository | Depends on | Current status |
 | --- | --- | --- | --- | --- |
@@ -67,25 +90,25 @@ Dependencies below include the report’s original ordering and repository-speci
 | [T02](tasks/T02.md) | Protect vanity imports with regression checks | site | T00 | Guarded build and exact-SHA post-deploy workflow deployed and live-verified |
 | [T03](tasks/T03.md) | Correct project identity links | zas+mergo | — | Zas PR #111 and Mergo PR #323 merged |
 | [T04](tasks/T04.md) | Add explicit publication metadata to posts | site | T00, T02 | Complete; PR #23 merged/deployed and all public dates verified |
-| [T05](tasks/T05.md) | Expose dates and metadata in Zas templates | zas | — | Zas PR #112 merged; site pins tested merged revision |
-| [T06](tasks/T06.md) | List pages in Zas templates | zas | T05 | Optional and deferred |
+| [T05](tasks/T05.md) | Expose dates and metadata in Zas templates | zas | — | Zas PR #112 merged and adopted |
+| [T06](tasks/T06.md) | List pages in Zas templates | site+zas | T05 | Zas v0.0.10 adopted in #40; generated archives deployed in #42 |
 | [T07](tasks/T07.md) | Correct canonical and Open Graph metadata | site | T05, T04 | Deployed; canonical/OG/language checks pass |
 | [T08](tasks/T08.md) | Publish contact details and self-host the avatar | site | — | Avatar/licence/contact deployed; readable cc@dario.cat edge checks pass |
-| [T09](tasks/T09.md) | Add navigation and core slash pages | site | T07 | Core and six supplementary pages deployed; defaults pending |
+| [T09](tasks/T09.md) | Add navigation and core slash pages | site | T07 | Core and supplementary pages deployed, including bilingual defaults in #36 |
 | [T10](tasks/T10.md) | Publish crawler policy and security contact | site+zas | T00, T08, T04, T05, T07 | Policy/security/sitemap deployed; live resource and coverage checks pass |
 | [T11](tasks/T11.md) | Generate native RSS 2.0 feeds | zas | T05 | [Zas PR #114](https://github.com/darccio/zas/pull/114) merged; enabled/deployed; all three live feeds validated |
 | [T12](tasks/T12.md) | Expose feeds in the layout and slash index | site | T09, T11, T04 | Strict RSS, discovery and subscription page deployed and live-verified |
 | [T13](tasks/T13.md) | Serve correct feed and well-known headers | site | T00, T11, T12 | Static Pages response rules deployed; live MIME/cache/policy checks pass |
 | [T14](tasks/T14.md) | Complete representative identity microformats | site | T08, T09 | Deployed; live representative parser and existing Mastodon verification pass |
-| [T15](tasks/T15.md) | Wrap posts in h-entry markup | site | T04, T05, T07, T14 | Deployed; 33 entries validated; narrow historical-email follow-up committed |
-| [T16](tasks/T16.md) | Add h-feed archives and language labels | site | T04 | Deployed; complete 33/9/12 archives pass live checks |
-| [T17](tasks/T17.md) | Mark up talks and other supported page types | site | T09, T14 | Talk/slash/project units deployed; owner-authorized English CV refresh/render ready for review |
+| [T15](tasks/T15.md) | Wrap posts in h-entry markup | site | T04, T05, T07, T14 | Entry markup deployed; historical email protected in d21a476 |
+| [T16](tasks/T16.md) | Add h-feed archives and language labels | site | T04 | Multilingual archives deployed and validated |
+| [T17](tasks/T17.md) | Mark up talks and other supported page types | site | T09, T14 | Talk/slash/project markup deployed; authorized English CV shipped in #27 |
 | [T18](tasks/T18.md) | Validate microformats in CI | site | T14, T15, T16, T02, T04 | Deployed; offline fixtures, staged Pages validation and CI pass |
 | [T19](tasks/T19.md) | Emit shared JSON-LD metadata | site+zas | T05, T14, T15, T07, T08, T24 | Person/posts and manifest-driven project schema deployed |
 | [T20](tasks/T20.md) | Publish per-language agent context files | site | T09, T21 | [Site PR #5](https://github.com/darccio/darccio/pull/5) merged; production resources and headers verified |
 | [T21](tasks/T21.md) | Generate Markdown twins in Zas | zas | T05 | [Zas PR #113](https://github.com/darccio/zas/pull/113) merged; rendered twins deployed and live-verified |
 | [T22](tasks/T22.md) | Negotiate Markdown at the actual site host | site | T00, T21, T13, T02, T10 | Site PR #7 merged; live negotiation/import/header checks pass |
-| [T23](tasks/T23.md) | Add optional declarative search tooling | site | T06 | Optional and deferred |
+| [T23](tasks/T23.md) | Add multilingual search and WebMCP forms | site | T06 | #43 deployed; Unicode and error recovery verified at e545880 |
 | [T24](tasks/T24.md) | Pull and host OSS docs safely | site+zas | T02, T21, T10 | Pipeline and source dispatch deployed; token-backed receiver retry passed |
 | [T25](tasks/T25.md) | Write and test Mergo guides | site+mergo | T24 | Source/site PRs merged; five Mergo guides production-verified |
 | [T26](tasks/T26.md) | Bootstrap Standard.site publication | site | T00, T13, T10 | Publication and exact live backlink verified after PR #12 merge |
@@ -94,15 +117,13 @@ Dependencies below include the report’s original ordering and repository-speci
 | [T29](tasks/T29.md) | Separate publishing from site deployment | site | T27, T28, T00 | Complete; real post-deploy publication, URI PR and backlink-only skip verified |
 | [T30](tasks/T30.md) | Backfill approved posts | site | T29, T27, T28 | Complete; PR #24 approvals, PR #25 production links, reader samples and zero-write rerun verified |
 | [T31](tasks/T31.md) | Verify agreement across publishing formats | site | T11, T15, T19, T27 | Mandatory offline consistency gate deployed and passing |
-| [T32](tasks/T32.md) | Document and release the finished features | site+zas | T05, T11, T21, T29, T02, T31 | Docs merged; Zas v0.0.9 released and pinned; guarded builds and production adoption verified |
+| [T32](tasks/T32.md) | Document and release the finished features | site+zas | T05, T11, T21, T29, T02, T31 | Docs and v0.0.9 release delivered; v0.0.10 subsequently adopted in #40 |
 
-## Secondary work and maintenance
+</details>
 
-T09 includes the Tier 2 slash-page backlog as separate content commits: /elsewhere, /uses, /defaults, /changelog, /blogroll, /sponsor and /languages. T17 covers richer talks markup and the proposed /cv/ render, with the existing CV processing restriction resolved first. Use real public dates/venues/roles and owner-supplied current activity or tooling. /hello/ can alias /contact/ while existing /contact.html remains reachable.
+## Scope limits
 
-Keep optional T06 listing, T23 WebMCP search, Pagefind and any justified client JavaScript deferred until explicitly selected. Skip Webmentions, novelty pages, parallel feed formats and a speculative WebMCP manifest. Revisit a Catalan-only feed only on demand. Preserve funding.json, public machine-readable CV and existing feed/archive/post/import URLs.
-
-Maintenance belongs with the feature that introduces it: T01 domain and monitor reviews; T09 dated /now reminders; T10 security.txt expiry renewal; T24 docs rebuild triggers and source revisions; T29 weekly schema dry-run plus periodic secret/account checks. T32 documents these routines and final live checks.
+Keep ordinary browsing and search usable without JavaScript. Pagefind and additional client scripts require separate justification. Skip Webmentions, novelty pages, parallel feed formats and a speculative WebMCP manifest. Revisit a Catalan-only feed only on demand. Preserve funding.json, existing feed/archive/post/import URLs and CV processing restrictions.
 
 ## Rules for implementation
 

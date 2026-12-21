@@ -1,8 +1,4 @@
-- Content hidden link
-- Navigation hidden link
-- Navigation footer
-    - http://design-patterns.tink.uk/aria-current/
-- Error page
-- HTML minification
-- Schema.org: https://stackoverflow.com/questions/25215436/should-a-personal-website-have-the-root-page-marked-up-as-a-schema-org-person
-- Sitemap: https://varvy.com/sitemaps.html
+Unscheduled ideas (roadmap: docs/site-plan/README.md)
+
+- Evaluate a skip-to-navigation link alongside the existing skip-to-content link.
+- Measure the benefit of HTML minification before enabling it.

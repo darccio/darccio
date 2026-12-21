@@ -4,6 +4,19 @@ publish: false
 
 # Site implementation progress
 
+## Current delivery record through `e545880`
+
+See the [roadmap](README.md#open-work) for active tasks and maintenance. T00–T32 have shipped. T36 remains open; T33, T34, T35 and T37 are queued. The dated notes below describe their own revisions, not today's backlog.
+
+- **T06, T09, T23:** Bilingual defaults shipped in `cb6afe2` (#36). Zas v0.0.10 was adopted in `6b17a20` (#40), followed by generated archives in `202146e` (#42). Multilingual GET search and experimental WebMCP forms merged in `8d50fd1` (#43). Ordinary search does not require JavaScript.
+- **T36 · `8d50fd1..15195bc`:** Product and design guidance, navigation, documentation, archives, project links, recent writing and contact changes shipped. Production checks included 13 routes and no-JavaScript installation instructions.
+- **T36 · `15195bc..23e9018`:** Multilingual 404 recovery, language and navigation corrections, font stability and responsive media addressed ten audit findings. The follow-up audit covered 98 pages in light and dark modes and identified three additional issues.
+- **T36 · `23e9018..e545880`:** Search validation and localized recovery (`76c5729`), article semantics (`2deff82`) and Spanish navigation wrapping (`e545880`) passed targeted production checks on [deployment 6f408aaa](https://6f408aaa.da-rio-hn.pages.dev/). All seven Go imports passed. The draft remained out of RSS. This was not a new full audit score.
+
+The T36 audits excluded CV material. Detailed Impeccable reports remain local and ignored. The route and finding register, footnote review and outstanding verification limits are tracked in [T36](tasks/T36.md). No hosting migration has started.
+
+## Historical notes and receipts
+
 T06’s upstream helper is merged and released as Zas v0.0.10. PR #38 is merged;
 [PR #40](https://github.com/darccio/darccio/pull/40) adopts that release in the
 publisher and both Go-based checkers. Archive migration remains a separate unit.
