@@ -28,7 +28,7 @@ Per saber què fer, cal conèixer els fets. El dia 9 d'agost es va fer la presen
 En la llista anterior he afegit un asterisc perquè cal aclarir què estem fent que ho causa. Un gràfic fet per la BBC amb dades de l'informe ens assenyala l'inici de la causa: la revolució industrial que va donar pas al capitalisme.
 
 <figure>
-<img src="https://pbs.twimg.com/media/E8VpnwhXoAMNuye?format=jpg&name=small">
+<img src="https://pbs.twimg.com/media/E8VpnwhXoAMNuye?format=jpg&amp;name=small" width="680" height="478" loading="lazy" decoding="async" alt="Gràfic de l’IPCC: les simulacions només reprodueixen l’augment observat de la temperatura global quan inclouen la influència humana.">
 <figcaption>Font: <a href="https://twitter.com/adriaral/status/1424660996715597824">@adriaral</a></figcaption>
 </figure>
 
@@ -57,7 +57,7 @@ Personalment, l'informe de l'IPCC em té en flames. I a qualsevol persona l'haur
 
 No diu res nou, però diu tot el que s'ha estat ignorant activament o diferint amb una mica de «rentat de cara verd».
 
-![](https://c.tenor.com/x7-a2vbz6YoAAAAd/this-is-not-fine-everything-is-fine.gif)
+[Veure el GIF «This is fine»](https://c.tenor.com/x7-a2vbz6YoAAAAd/this-is-not-fine-everything-is-fine.gif)
 
 ### Què hi podem fer? 🌱
 
@@ -85,7 +85,7 @@ Hem de decréixer, però això no vol dir perdre condicions materials. Haurem de
 
 Lligat amb tot l'anterior, cada cop m'agrada més [aquest símbol](https://ca.wikipedia.org/wiki/Drei_Pfeile) com icona del que penso, resignificant-lo com la lluita contra el capitalisme, el feixisme i la fallida climàtica. Crec que recuperar-lo és portar al segle XXI uns valors necessaris per salvar el planeta i garantir el nostre futur i el de les següents generacions.
 
-![](https://i.imgur.com/i4HKQy2.png)
+<p><img src="https://i.imgur.com/i4HKQy2.png" alt="" width="768" height="768" loading="lazy" decoding="async"></p>
 
 Ho fem per nosaltres. Ho fem pels qui vindran.
 

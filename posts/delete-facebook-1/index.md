@@ -24,4 +24,4 @@ Finalment, un breu incís. Això m'està portant a pensar sobre com resoldre el 
 
 <u>Crec sincerament que hi ha solucions i arquitectures ja existents per construir un protocol de xarxa social que permeti la llibertat i privacitat necessàries.</u>
 
-![#DeleteFacebook](/static/images/delete-facebook-1.png)
+<p><img src="/static/images/delete-facebook-1.png" alt="#DeleteFacebook" width="640" height="640" loading="lazy" decoding="async"></p>

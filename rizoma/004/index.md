@@ -38,7 +38,7 @@ Química, investigadora i divulgadora científica, s'ha passat per El Sentido de
 
 ## Xarxes socials o tele brossa al nostre gust?
 
-![](https://i.imgur.com/qa4PwXY.png)
+<p><img src="https://i.imgur.com/qa4PwXY.png" alt="" width="593" height="477" loading="lazy" decoding="async"></p>
 
 Crec que les xarxes socials van néixer amb una concepció del consum d'informació més pròpia del menjar brossa. Seguint la idea del "slow food", potser també hem d'optar per les "slow networks". Els butlletins com aquest poden ser una manera de canviar-ho.
 

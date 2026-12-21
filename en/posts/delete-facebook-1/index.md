@@ -24,4 +24,4 @@ Finally, a brief comment. This is leading me to think about how to solve the pro
 
 <u>I sincerely believe that there are already existing solutions and architectures to build a social network protocol to achieve the necessary freedom and privacy.</u>
 
-![#DeleteFacebook](/static/images/delete-facebook-1.png)
+<p><img src="/static/images/delete-facebook-1.png" alt="#DeleteFacebook" width="640" height="640" loading="lazy" decoding="async"></p>

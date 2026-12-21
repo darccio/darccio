@@ -24,4 +24,4 @@ Finalmente, un breve inciso. Esto me está llevando a pensar acerca de cómo res
 
 <u>Creo sinceramente que hay soluciones y arquitecturas ya existentes para construir un protocolo de red social que permita la libertad y privacidad necesarias.</u>
 
-![#DeleteFacebook](/static/images/delete-facebook-1.png)
+<p><img src="/static/images/delete-facebook-1.png" alt="#DeleteFacebook" width="640" height="640" loading="lazy" decoding="async"></p>

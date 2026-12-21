@@ -29,7 +29,7 @@ La necessitat de desenvolupar-nos i viure en la nostra llengua està portant a l
 
 En la meva opinió, si ens hi esforcem, provocarem la revifada.
 
-[![](https://llengua.gencat.cat/web/.content/imatges/temes/imatges_campanyes/arxius/dona_corda.jpg_330072530.jpg)](https://www.youtube.com/watch?v=0FUXG9wsyKA)
+<p><a href="https://www.youtube.com/watch?v=0FUXG9wsyKA"><img src="https://llengua.gencat.cat/web/.content/imatges/temes/imatges_campanyes/arxius/dona_corda.jpg_330072530.jpg" alt="Veure el vídeo de la campanya «Dóna corda al català»" width="246" height="241" loading="lazy" decoding="async"></a></p>
 
 Avui no m'allargaré més, així que us deixo projectes interessants en català i al voltant seu.
 

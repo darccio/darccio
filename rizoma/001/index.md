@@ -22,7 +22,7 @@ Amb una freqüència per determinar, en el millor dels casos cada dues setmanes,
 
 Aquest gràfic de [Miguel Ángel Reinoso](https://twitter.com/mianrey/status/1422980643558932485/photo/1) és motiu per l'optimisme; les defuncions per COVID-19 es redueixen a mesura que augmenta la vacunació i malgrat que els contagis han arribat a màxims crítics durant la cinquena onada:
 
-![](https://pbs.twimg.com/media/E79xWk-XMAAUYs7?format=jpg&name=small)
+<p><img src="https://pbs.twimg.com/media/E79xWk-XMAAUYs7?format=jpg&amp;name=small" alt="" width="680" height="524" loading="lazy" decoding="async"></p>
 
 ## Llibertat per compartir: recollida de signatures ✍️
 
@@ -46,7 +46,7 @@ Aquest desenvolupament s'haurà de seguir de prop!
 
 Els 8 homes més rics del món tenen més diners que la meitat del món. I ens diuen que no podem permetre'ns salvar el planeta.
 
-![Larry Ellison, Bill Gates, Carlos Slim, Jeff Bezos, Mark Zuckerberg, Amancio Ortega, Bernard Arnault i Warren Buffet](/static/images/rizoma-001-tax-the-rich.jpg)
+<p><img src="/static/images/rizoma-001-tax-the-rich.jpg" alt="Larry Ellison, Bill Gates, Carlos Slim, Jeff Bezos, Mark Zuckerberg, Amancio Ortega, Bernard Arnault i Warren Buffet" width="680" height="570" loading="lazy" decoding="async"></p>
 
 Via [@arcitecta](https://twitter.com/arcitecta/status/1419965479825911810/photo/1).
 
@@ -54,7 +54,7 @@ Via [@arcitecta](https://twitter.com/arcitecta/status/1419965479825911810/photo/
 
 Com avui és la cloenda dels Jocs Olímpics de Tòquio, et comparteixo una petita joia de Barcelona: la [plaça de Cobi](https://www.google.com/maps/place/Pla%C3%A7a+de+Cobi/@41.3892314,2.1987396,15z/data=!4m2!3m1!1s0x0:0x6ab315258ea69fda?sa=X&ved=2ahUKEwiug47w35_yAhV8REEAHXdIAGkQ_BIwE3oECEIQBQ). Un record de les nostres Olimpíades del 92.
 
-![Estàtua de Cobi](https://pbs.twimg.com/media/E7D7e4tXIA46ULx?format=jpg&name=small)
+*La fotografia de l’estàtua de Cobi ja no està disponible.*
 
 Si t'ha agradat i acabes de descobrir Rizoma, subscriu-t'hi [aquí](https://rizoma.dario.cat).
 

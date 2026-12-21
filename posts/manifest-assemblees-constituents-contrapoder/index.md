@@ -25,6 +25,6 @@ Les assemblees seran nexes de confluència de totes les catalanes, sense importa
 **Construirem un nou Estat des de baix.** El futur està en les nostres mans i els nostres cors.
 
 <figure>
-    <img src="acampadabcn-12-marcello-vicidomini.jpg">
+    <img src="acampadabcn-12-marcello-vicidomini.jpg" width="640" height="427" loading="lazy" decoding="async" alt="Una multitud amb les mans alçades durant una protesta a Barcelona.">
     <figcaption>"<a href="https://www.flickr.com/photos/mvicidomini/5767295499/">Up hands Barcelona protests</a>" per <a href="https://www.flickr.com/photos/mvicidomini/">Marcello Vicidomini</a> sota llicència <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
 </figure>

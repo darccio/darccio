@@ -198,6 +198,27 @@ iframe {
   max-width: 100%;
 }
 
+.e-content figure {
+  margin: var(--space-5) 0;
+}
+
+.e-content figure > img, .e-content figure > iframe {
+  display: block;
+}
+
+.e-content figure > iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.e-content figcaption {
+  margin-top: var(--space-2);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
 table {
   width: 100%;
   margin: 0 0 var(--space-5);
