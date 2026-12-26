@@ -4,7 +4,7 @@ projects:
       name: Mergo
       repo: darccio/mergo
       ref: docs/t25-mergo-guides
-      commit: ccf2f00fc8e7947a28b772a4c23e04e50b91d90c
+      commit: fe669ca8d76e8b5b04a8efa087ef55ab17315b0f
       language: en
       license: BSD-3-Clause
       license_file: docs/LICENSE.txt
