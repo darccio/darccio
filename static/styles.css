@@ -572,7 +572,8 @@ body > header {
   }
 
   .site-logo {
-    gap: var(--space-3);
+    /* Make room for the surname when text is enlarged on narrow screens. */
+    gap: min(var(--space-3), 4vw);
     font-size: var(--fz-lg);
   }
 
