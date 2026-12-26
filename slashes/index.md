@@ -31,6 +31,7 @@ Un índex curt per trobar el contingut del web. Les dates indiquen l'última rev
 <li class="h-entry" lang="ca"><a class="p-name u-url" href="/about/">Sobre mi</a>: trajectòria i biografia. Revisat el <time class="dt-updated" datetime="2026-10-12">12 d'octubre de 2026</time>.</li>
 <li class="h-entry" lang="ca"><a class="p-name u-url" href="/feeds/">Subscripcions</a>: RSS dels articles, butlletí i novetats dels projectes. Revisat l'<time class="dt-updated" datetime="2026-10-11">11 d'octubre de 2026</time>.</li>
 <li><a href="/talks/">Xerrades</a>: vídeos, entrevistes i presentacions.</li>
+<li><a href="/references/">Hemeroteca</a>: notícies, entrevistes i referències sobre mi.</li>
 </ul>
 
 </section>

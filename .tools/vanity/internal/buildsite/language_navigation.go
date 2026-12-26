@@ -164,9 +164,9 @@ func finalizeLanguageNavigation(stage, deploy string, documented func(string) bo
 			return err
 		}
 		targets := map[string]string{"ca": "/", "en": "/en/"}
-		// Articles (including drafts) and English-only documentation must
+		// Articles, the press archive and English-only documentation must
 		// never present a homepage as a translation.
-		if page.article || (page.language == "en" && (path == "/README.html" || strings.HasPrefix(path, "/lyd/"))) {
+		if page.article || path == "/references/" || (page.language == "en" && (path == "/README.html" || strings.HasPrefix(path, "/lyd/"))) {
 			targets = make(map[string]string)
 		}
 		for language, target := range translations[path] {

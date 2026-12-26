@@ -51,6 +51,7 @@ func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 		}
 		put(t, deploy, path+"index.html", `<html lang="`+language+`"><head><meta property="og:type" content="article"><link rel="canonical" href="https://dario.cat/`+path+`"></head><body><header>`+languageMenuFixture+`</header></body></html>`)
 	}
+	put(t, deploy, "references/index.html", `<html lang="ca"><head><link rel="canonical" href="https://dario.cat/references/"></head><body><header>`+languageMenuFixture+`</header><main>Hemeroteca</main></body></html>`)
 	raw, _ := os.ReadFile(filepath.Join(deploy, "xdr/index.html"))
 	put(t, deploy, "404.html", `<html lang="ca"><head><link rel="canonical" href="https://dario.cat/404.html"></head><body><main>404</main></body></html>`)
 	const guide = `<html lang="en"><head><link rel="canonical" href="https://dario.cat/mergo/options/"></head><body><header>Mergo</header></body></html>`
@@ -60,9 +61,9 @@ func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 	if err := finalizeLanguageNavigation(root, deploy, documented); err != nil {
 		t.Fatal(err)
 	}
-	for _, file := range []string{"es/posts/standalone/index.html", "rizoma/001/index.html"} {
+	for _, file := range []string{"es/posts/standalone/index.html", "rizoma/001/index.html", "references/index.html"} {
 		if body, err := os.ReadFile(filepath.Join(deploy, file)); err != nil || bytes.Contains(body, []byte("site-language-nav")) {
-			t.Fatalf("%s: unexpected article switch: %s (%v)", file, body, err)
+			t.Fatalf("%s: unexpected language switch: %s (%v)", file, body, err)
 		}
 	}
 	if body, err := os.ReadFile(filepath.Join(deploy, "lyd/index.html")); err != nil || !bytes.Contains(body, []byte(`<header></header><main>Blueprint</main>`)) {

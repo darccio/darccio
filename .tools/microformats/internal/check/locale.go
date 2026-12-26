@@ -96,10 +96,10 @@ func validateEnglishNavigation(deploy string) error {
 			}
 			continue // validateLocaleNavigation checked the English-only header.
 		}
-		article := isArticlePage(page.doc)
-		if article && len(translations[page.path]) == 0 {
+		translationsOnly := isArticlePage(page.doc) || page.path == "/references/"
+		if translationsOnly && len(translations[page.path]) == 0 {
 			if len(find(page.doc, func(n *html.Node) bool { return hasClass(n, "site-language-nav") })) != 0 {
-				return fmt.Errorf("%s: untranslated article must not offer a language switch", page.file)
+				return fmt.Errorf("%s: untranslated page must not offer a language switch", page.file)
 			}
 			continue
 		}
@@ -119,7 +119,7 @@ func validateEnglishNavigation(deploy string) error {
 			}
 		}
 		expected := map[string]string{"ca": "/", "en": "/en/"}
-		if article {
+		if translationsOnly {
 			expected = make(map[string]string)
 		}
 		for language, target := range translations[page.path] {
