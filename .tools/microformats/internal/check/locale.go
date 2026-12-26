@@ -96,7 +96,7 @@ func validateEnglishNavigation(deploy string) error {
 			}
 			continue // validateLocaleNavigation checked the English-only header.
 		}
-		translationsOnly := isArticlePage(page.doc) || page.path == "/references/"
+		translationsOnly := isArticlePage(page.doc) || page.path == "/references/" || page.path == "/rizoma/"
 		if translationsOnly && len(translations[page.path]) == 0 {
 			if len(find(page.doc, func(n *html.Node) bool { return hasClass(n, "site-language-nav") })) != 0 {
 				return fmt.Errorf("%s: untranslated page must not offer a language switch", page.file)

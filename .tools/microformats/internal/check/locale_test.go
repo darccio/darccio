@@ -159,6 +159,7 @@ func localeDeploymentFixture(t *testing.T) string {
 	put(t, deploy, "mergo/index.html", englishPageFixture("/en/projects/", map[string]string{"en": "/mergo/"}))
 	put(t, deploy, "cv/index.html", englishPageFixture("", map[string]string{"ca": "/", "en": "/cv/"}))
 	put(t, deploy, "references/index.html", `<html lang="ca"><body><header><a class="site-logo" href="/">Dario Castañé</a></header></body></html>`)
+	put(t, deploy, "rizoma/index.html", `<html lang="ca"><body><header><a class="site-logo" href="/">Dario Castañé</a></header></body></html>`)
 	put(t, deploy, "es/posts/standalone/index.html", `<html lang="es"><head><meta property="og:type" content="article"></head><body><header><a class="site-logo" href="/">Dario Castañé</a></header></body></html>`)
 	put(t, deploy, "cocoon/index.html", `<meta name="go-import" content="dario.cat/cocoon git https://github.com/darccio/cocoon">`)
 	targets := map[string]string{"ca": "/posts/example/", "en": "/en/posts/translated-example/", "es": "/es/posts/ejemplo/"}
@@ -211,6 +212,7 @@ func TestLocaleNavigationChecksDeployedCounterparts(t *testing.T) {
 		{"invented Spanish translation", "en/about/index.html", `</nav></header>`, `<a href="/es/posts/standalone/" lang="es" hreflang="es" aria-label="ES · Castellano">ES</a></nav></header>`, "omitted or invented"},
 		{"English language lost", "en/about/index.html", `<html lang="en">`, `<html lang="ca">`, "lost its English language"},
 		{"press archive fallback", "references/index.html", `</header>`, `<nav class="site-language-nav"><a href="/en/">EN</a></nav></header>`, "must not offer a language switch"},
+		{"Rizoma archive fallback", "rizoma/index.html", `</header>`, `<nav class="site-language-nav"><a href="/en/">EN</a></nav></header>`, "must not offer a language switch"},
 		{"article fallback", "es/posts/standalone/index.html", `</header>`, `<nav class="site-language-nav"><a href="/">CA</a></nav></header>`, "must not offer a language switch"},
 		{"Spanish self lost", "es/posts/ejemplo/index.html", `href="/es/posts/ejemplo/"`, `href="/es/posts/"`, "current es language link"},
 	} {

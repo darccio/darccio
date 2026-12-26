@@ -19,15 +19,15 @@ Els feeds inclouen el text complet dels articles i fins a 50 entrades. També po
 
 ## Rizoma
 
-[Rizoma](https://rizoma.dario.cat/) és el meu butlletí en català. Les noves edicions es publiquen a Substack i tenen [una subscripció RSS pròpia](https://rizoma.dario.cat/feed).
+[Rizoma](https://rizoma.dario.cat/) és el meu butlletí en català, publicat a Substack. Té [una subscripció RSS pròpia](https://rizoma.dario.cat/feed).
 
-Les quatre edicions de 2021 continuen a [l'arxiu d'aquest web](/posts/) i s'inclouen al RSS general. Les noves edicions de Substack tenen la seva subscripció pròpia i no es dupliquen en aquest feed.
+En aquest web també hi trobaràs [les quatre edicions de 2021](/rizoma/) i l'article [Un nou camí](/posts/un-nou-cami/). Les dues subscripcions són independents: publicar al butlletí no implica publicar automàticament en aquest web.
 
 ## Versions dels projectes
 
 GitHub publica les noves versions en format Atom, compatible amb els lectors de feeds.
 
-- [Mergo: versions a GitHub](https://github.com/darccio/mergo/releases) · [feed Atom](https://github.com/darccio/mergo/releases.atom).
-- [Zas: versions a GitHub](https://github.com/darccio/zas/releases) · [feed Atom](https://github.com/darccio/zas/releases.atom).
+- [Mergo: versions a GitHub](https://github.com/darccio/mergo/releases) · [feed Atom<span class="visually-hidden"> de Mergo</span>](https://github.com/darccio/mergo/releases.atom).
+- [Zas: versions a GitHub](https://github.com/darccio/zas/releases) · [feed Atom<span class="visually-hidden"> de Zas</span>](https://github.com/darccio/zas/releases.atom).
 
 Pots consultar també [els projectes](/projects/).
