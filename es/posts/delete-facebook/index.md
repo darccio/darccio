@@ -13,8 +13,8 @@ language: es
 
 Tras la polémica de Cambridge Analytica, he decidido dejar de alimentar a la bestia, Facebook.
 
-Además he decidido que será un proceso que documentaré, ya que no es simplemente dejar de usar o cerrar a las bravas mi cuenta.
+Además, he decidido documentar el proceso, porque no se trata simplemente de dejar de usar mi cuenta o de cerrarla a las bravas.
 
-Es un proceso más bien complejo: tengo muchas webs donde uso Facebook como login, hay personas con las que mantengo contacto por aquí exclusivamente, etc. Así que no sólo lo explicaré para que otros puedan hacerlo, sino que os haré partícipes del mismo.
+Es un proceso más bien complejo: uso Facebook para iniciar sesión en muchas webs y hay personas con las que solo mantengo el contacto por aquí. Así que no solo explicaré cómo lo hago para que otros puedan hacerlo también, sino que os haré partícipes del proceso.
 
-¿Y tú, piensas dejar Facebook? Si es sí, ¿a dónde migras? Si es no, ¿por qué y cómo prefieres que mantengamos el contacto?
+Y tú, ¿piensas dejar Facebook? Si es así, ¿adónde migras? Si no, ¿por qué? ¿Cómo prefieres que mantengamos el contacto?

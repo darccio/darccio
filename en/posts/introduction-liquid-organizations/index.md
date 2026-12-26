@@ -10,53 +10,53 @@ tags: [ "liquid organizations", "liquid democracy", "lyd" ]
 
 <h1 class="p-name">Introduction to liquid organizations</h1>
 
-Several years ago I decided to work after a big goal: to develop a participatory and organizational system for [Pirates de Catalunya](https://pirates.cat/en/). Its name, [Lýd](/lyd).
+Several years ago, I set myself an ambitious goal: to develop a way for members to participate in decisions and organize their work in [Pirates de Catalunya](https://pirates.cat/en/). Its name? [Lýd](/lyd).
 
-I had a one year permanent on-line assembly experience, physical assemblies, two electoral campaigns, many tips and ideas from my colleagues. Also I had acquired and shared knowledge in conversation with people of around the world.
+By then I’d spent a year taking part in a permanent online assembly. I’d also been to in-person assemblies, worked on two election campaigns and gathered plenty of advice and ideas from my colleagues. I’d shared what I knew and learned from people around the world.
 
-I started the analysis, which lasted one year and a half, with two additional campaigns, hundred of work hours and more exchange of ideas with other collective’s colleagues. A time of compilation, writing and fine tuning of an idea to unleash the true power of any horizontal collective.
+I spent the next year and a half on the analysis. That meant two more campaigns, hundreds of hours of work and many more conversations with people in other collectives. I brought those ideas together, wrote them down and refined a proposal to help any horizontal collective realise its full potential.
 
-Until today, July 1st 2013. After several versions, analyzing the outcomes and looking after the most clear and concise one, I release the [analysis](/lyd) as online documentation, available to any collective. I ask you to enhance and improve it.
+That brings me to today, July 1, 2013. After comparing several versions and looking for the clearest, most concise way to explain the model, I’m publishing [the analysis](/lyd) online for any collective to use. I’d like you to help improve it.
 
-With this I set liquid organizations’ bases. But, what they are?
+This lays the foundations for liquid organizations. But what are they?
 
 <figure>
     <img src="/static/images/2591366230_6ec445b68f_c.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Whiteboard sketch of a social network with notes about privacy and user control.">
-    <figcaption>"<a href="https://secure.flickr.com/photos/74105777@N00/2591366230/">Whose social graph is it?</a>" by <a href="https://secure.flickr.com/photos/adactio/">Jeremy Keith</a> licensed under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+    <figcaption>"<a href="https://www.flickr.com/photos/74105777@N00/2591366230/">Whose social graph is it?</a>" by <a href="https://www.flickr.com/photos/adactio/">Jeremy Keith</a> licensed under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
 </figure>
 
 ## Liquid organizations
 
-They are horizontal organizations without fixed hierarchy, based on trust through delegation. All their members have equal weight and they organize themselves in workgroups or organic groups from shared traits (city, region, etc).
+They’re horizontal organizations with no fixed hierarchy. Members trust one another and express that trust through delegation. Everyone has equal weight. People form working groups or come together around something they share, such as a city or region.
 
-It is based in three keystones: nexus (groups), flows and delegation. In this post I’m going to focus in two of them, leaving apart [nexus](/lyd/nexus). They are fully explained in the analysis.
+The model rests on three foundations: nexus (groups), flows and delegation. I’ll focus on the last two here and leave [nexus](/lyd/nexus) for another time. The analysis covers all three in detail.
 
 ## Delegation
 
-Without delegation, horizontal structures with crowded nexus don’t scale. They may work slow until stagnation. Delegation is key to allow a minimal structure without it getting petrified.
+Without delegation, horizontal structures struggle to scale. As more people join a group, decisions can slow to a standstill. Delegation gives us enough structure to keep moving without letting that structure set in stone.
 
-Being it voluntary and revocable at any moment, we delegate because we trust. In Lýd is expected as free of terms or formalism. This allows to bring resilience to organizations as they are able to handle any unexpected situation.
+We delegate because we trust one another. In Lýd, delegation is voluntary. You can revoke it at any time, without waiting for a term to expire or going through a formal procedure. That flexibility helps the organization respond to unexpected situations.
 
-Lýd is targeted to decentralized organizations with actionable targets. It can be used in debate-oriented groups, because of flow concept, but its main objective is to allow a swift, auditable and locking-free decisionmaking. It is a full extent [liquid democracy](http://en.wikipedia.org/wiki/Delegative_democracy)'s application.
+I designed Lýd for decentralized organizations with concrete goals. Flows also make it useful for groups focused on debate, but the main aim is to make decisions quickly, keep a record that anyone can audit and avoid deadlock. It’s [liquid democracy](https://en.wikipedia.org/wiki/Delegative_democracy) put into practice throughout the organization.
 
-E.g. when a group is created, in my opinion it should, as first action, hold a delegation “voting”, based on voluntary delegates’ merits. These delegations can change any time, even during a voting.
+For example, I think a new group should start with a delegation “vote”. Members choose whom to trust based on the merits of those who volunteer to be delegates. They can change their delegations at any time, even while a vote is in progress.
 
-First delegation “voting” eases member’s mutual acquaintance, as well as starting to work immediately. It doesn’t prevent new members becoming delegates, because there are no deadlines or restrictions.
+That first “vote” helps members get to know one another and lets the group start work immediately. New members can still become delegates. There are no deadlines or restrictions.
 
-Before going to the next point, I want to point out while a member belongs to an organization, she trusts other groups where she doesn’t participate directly. This trusting is the ultimate implicit delegation and this already exists in current organizations. Lýd just make it explicit inside nexus.
+Before moving on, I want to point out a form of delegation we already practice. When someone joins an organization, she trusts groups she doesn’t participate in directly. That trust is itself a form of implicit delegation. Lýd simply makes it explicit within the nexus.
 
 ## Flows
 
-In Lýd everything is a flow, from a conversation to a task or something bigger, a project. Everything revolves around dialogue and debate. These are required to get the best result from cocreation.
+In Lýd, everything is a flow, from a conversation or a task to an entire project. Dialogue and debate are at the heart of it all. We need both to get the best out of creating something together.
 
-But only this is not sufficient. We need also to get working together the appropriate group. Using nexus, flows are organized according to our needs and they allow opinion’s exchange in easy to handle and focused groups.
+But that’s not enough. We also need to bring the right people together. Groups let us organize flows around our needs so we can exchange ideas in focused, manageable groups.
 
-Flows come with tools to manage usual situations like off-topics, low-content messages (e.g. +1 messages), etc.
+Flows include tools for dealing with common problems such as off-topic discussions and messages that add little to the conversation, like “+1”.
 
-All these tools must be available to anyone except those that destroy content, to guarantee a truly horizontal and lock-free communication.
+To keep communication horizontal and open, everyone must have access to these tools, except for tools that destroy content.
 
 ## Conclusion
 
-Lýd reaches a balance between different kind of members. It also allows organizations to self-regulate and to get maximum participation, directly or not, without restrictions or arbitrary rules.
+Lýd strikes a balance between the needs of different members. It lets organizations govern themselves and gives everyone the chance to participate, directly or through others, without arbitrary restrictions.
 
-With this I close my first post about liquid organizations (also known as liqorgs). As different groups use it and others criticize and suggest improvements, I will improve the model. This will impact on the development of a tool to assist implementation and extension, about what I’ll keep you up to date too in next posts.
+That’s it for my first post about liquid organizations (or liqorgs). I’ll refine the model as groups try it out and others offer criticism and suggestions. That feedback will also shape the tool I’m developing to help people put the model into practice and extend it. I’ll keep you posted.

@@ -24,6 +24,6 @@ He assumit múltiples responsabilitats que m'han fet créixer més del que no im
 
 Res d'això no hauria estat possible sense vosaltres, els centenars de persones amb qui he tingut el privilegi de compartir aquest viatge. Us agraeixo de tot cor a cadascuna de vosaltres la confiança, dedicació i hores que heu posat en cada instant.
 
-Ara, tanco aquesta etapa i n'inicio una de nova. Ho faig perquè he decidit entomar nous reptes personals i professionals. Continuaré fent política d'una altra manera, principalment des dels meus [canals](https://bsky.app/profile/dario.cat) [personals](https://mastodont.cat/@dario).
+Ara, tanco aquesta etapa i n'inicio una de nova. Ho faig perquè he decidit entomar nous reptes personals i professionals. Continuaré fent política d'una altra manera, principalment des dels meus canals personals a [Bluesky](https://bsky.app/profile/dario.cat) i [Mastodon](https://mastodont.cat/@dario).
 
 Pirates, continueu la bona feina i la lluita pels nostres [ideals compartits](https://lektu.com/l/pirates-de-catalunya/guia-de-navegants-per-un-mon-millor/17120). Espero retrobar-nos en aquest nou camí que emprenc. Arreveure!

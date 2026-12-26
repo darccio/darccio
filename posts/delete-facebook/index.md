@@ -13,8 +13,8 @@ language: ca
 
 Després de la polèmica de Cambridge Analytica, he decidit deixar d'alimentar la bèstia, Facebook.
 
-A més he decidit que serà un procés que documentaré, ja que no és simplement deixar d'usar o tancar a les braves meu compte.
+A més he decidit que serà un procés que documentaré, ja que no és simplement deixar d'usar o tancar a les braves el meu compte.
 
-És un procés més aviat complex: tinc moltes webs on ús Facebook com login, hi ha persones amb les que mantinc contacte per aquí exclusivament, etc. Així que no només ho explicaré perquè altres puguin fer-ho, sinó que us faré partícips del mateix.
+És un procés més aviat complex: tinc moltes webs on uso Facebook per iniciar sessió, hi ha persones amb les que mantinc contacte per aquí exclusivament, etc. Així que no només ho explicaré perquè altres puguin fer-ho, sinó que us faré partícips del mateix.
 
 I tu, penses deixar Facebook? Si és sí, a on migres? Si és no, per què i com prefereixes que mantinguem el contacte?

@@ -10,9 +10,9 @@ language: en
 
 <h1 class="p-name">What Internet told me: Geekvana, is it possible?</h1>
 
-Time ago I wrote down a quick plain text file with the main "rules" about achieving the "geekvana", an inner peace state, which I learnt reading posts and posts through years.
+A while ago, I jotted down a few “rules” for reaching geekvana, a state of inner peace. I picked them up over the years from reading blog post after blog post.
 
-Now I am declutting my computer and I want to share my own steps:
+Now that I’m decluttering my computer, I thought I’d share my list:
 
 * simplicity
 * dump everything on
@@ -20,14 +20,14 @@ Now I am declutting my computer and I want to share my own steps:
 * sleep
 * declutter
 * use reminders
-* proactive
+* be proactive
 * focus
 * don’t multitask (thinking about your next task or anything that worries you counts)
 * be aware of time
   * less time (restrict yourself)
 * allow interruptions (just handle them gently)
 * pile tasks
-  * pick one at random (upon priorities)
+  * pick one at random, taking priorities into account
 * automate everything (whenever possible)
 
-If you want a better explanation about, ask me, but I recommend you reading first [Leo Babauta's The Power of Less](https://zenhabits.net/leos-book-the-power-of-less-video-and-website/), an awesome book.
+If you’d like me to explain any of these, just ask. But first I’d recommend reading [Leo Babauta’s The Power of Less](https://zenhabits.net/leos-book-the-power-of-less-video-and-website/). It’s an awesome book.

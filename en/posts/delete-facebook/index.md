@@ -11,10 +11,10 @@ language: en
 
 <h1 class="p-name">Delete Facebook #0</h1>
 
-After the controversy of Cambridge Analytica, I have decided to stop feeding the beast, Facebook.
+After the Cambridge Analytica controversy, I’ve decided to stop feeding the beast: Facebook.
 
-I also decided that I'm going to document my process, since it is not simply stop using it or abruptly closing my account.
+I’ve also decided to document the process, because it’s not as simple as walking away or closing my account overnight.
 
-Actually, I found it a rather complex process: I have many websites where I use Facebook as a login, there are people with whom I keep contact here exclusively, etc. So I'm not just gonna explain it so that others can do it, but I'll make you part of it.
+It turns out to be pretty complicated. I use Facebook to log in to a lot of websites, and there are people I only keep in touch with there. So I’m not just going to explain how to do it so others can follow along. I want to make you part of the process.
 
-And you, are you going to leave Facebook? If yes, where are you going? If it's no, why and how would you rather to keep in contact with me?
+What about you? Are you going to leave Facebook? If so, where will you go? If not, why, and how would you prefer to stay in touch with me?
