@@ -12,7 +12,7 @@ Audited on 2026-10-11 after the owner supplied YouTube, Speaker Deck and GitHub 
 - GitHub source tree: `8939c9f8f4272f0310bbf978801ce9cfefe2fc60` in https://github.com/darccio/talks. Two public submodules were also inspected for presentation titles.
 - The supplied YouTube playlist ID `PLCEcD-jTS2kEMNfHIPbKvpoidLXZCXb` is unavailable: its playlist URL returns 404, and yt-dlp resolves only the linked video. The owner answered with 12 individual recording links. All are included among the 14 independently verified recordings; playlist membership is not claimed.
 - Thirty-one catalogue entries combine matching resources and preserve distinct appearances. The three original recording links remain. The Mobile Week event is correctly dated 2020-02-13, although its recording was uploaded in 2021.
-- T17 now annotates the ten entries with a verified exact event day and physical or online location. The other 21 entries remain plain; this does not authorise CV processing.
+- T17 annotated ten entries with a verified exact event day and physical or online location. T36 confirmed esLibre as the eleventh. The other 20 entries remain plain; this does not authorise CV processing.
 
 ## Speaker Deck inventory
 
@@ -20,7 +20,7 @@ Published below means deck publication, not the date of the talk. A missing even
 
 | Presentation | Language | Deck published | Proven event date/precision | Event or venue |
 | --- | --- | --- | --- | --- |
-| [Libertad para Compartir](https://speakerdeck.com/dario/libertad-para-compartir) | es | 2021-06-25 | Not established | Congreso esLibre 2021 |
+| [Libertad para Compartir](https://speakerdeck.com/dario/libertad-para-compartir) | es | 2021-06-25 | 2021-06-25 | Congreso esLibre 2021 |
 | [Introduction to cloud computing](https://speakerdeck.com/dario/introduction-to-cloud-computing) | en | 2020-04-16 | Not established | Not established |
 | [Autodefensa digital](https://speakerdeck.com/dario/autodefensa-digital) | ca | 2019-11-09 | Not established | Not established |
 | [Tecnologies disruptives](https://speakerdeck.com/dario/tecnologies-disruptives) | ca | 2019-09-25 | 2019-09 (month only) | IGD Tech & Drinks |
@@ -47,7 +47,7 @@ Dates are explicit in presentation source; an associated video does not independ
 | [Genéricos: ¿A dónde vamos desde aquí?](https://github.com/darccio/talks/blob/main/go/generics/index.slide) | es | 2023-01-20 | Not established |
 | [Toss a Linter to your Go source code](https://github.com/darccio/talks/blob/main/go/linters/presentation.md) | en | 2020-03-06 | Tech Talks, Loyal Guru |
 | [Oops - I broke Docker](https://github.com/darccio/talks/blob/main/go/mergo/index.slide) | en | 2021-09-24 | Not established |
-| [Orchestrion: lightning demo](https://github.com/darccio/talks/blob/main/go/orchestrion/slides.md) | en | Not established | GoLab 2024 / APM Ecosystems Virtual IC Summit25Q1 |
+| [Orchestrion: lightning demo](https://github.com/darccio/talks/blob/bf688554f3e28a89769d2d7659e0050badb93d1a/go/orchestrion/slides.md) | en | 2024-11-12 | GoLab 2024 |
 | [Machine Learning quickly explained](https://github.com/darccio/talks/blob/main/ml/quickly-explained/presentation.md) | en | 2020-10-02 | Tech Talks, Loyal Guru |
 | [Sidekiq 101](https://github.com/darccio/talks/blob/main/ruby/sidekiq/presentation.md) | en | 2021-06-10 | Tech Talks, Loyal Guru |
 
@@ -70,7 +70,7 @@ Dates are explicit in presentation source; an associated video does not independ
 | [Charla "Gobierno abierto, transparencia y participación" en 1ª Jornada Municipalista de El Arenal](https://www.youtube.com/watch?v=O6K7Lby1cPI) | 2016-05-19 | Not established | New talk; organizer description identifies Dario, the invitation and locality; event day unknown. |
 | [Municipi i tecnologia. On som i futurs possibles](https://www.youtube.com/watch?v=QU4UebYxay4) | 2016-02-20 | Not established | Title exactly matches existing Catalan Speaker Deck presentation; pair the recording without relabeling the deck Spanish. The recording was live and YouTube metadata gives release_date 2016-02-20, but no organizer programme independently fetched. |
 
-The esLibre 2021 [Commons recording](https://commons.wikimedia.org/wiki/File:EsLibre_2021_P31_-_Dario_Casta%C3%B1%C3%A9_-_Libertad_para_compartir.webm) remains with its matching Spanish short deck. Its exact event day is not asserted.
+The esLibre 2021 [Commons recording](https://commons.wikimedia.org/wiki/File:EsLibre_2021_P31_-_Dario_Casta%C3%B1%C3%A9_-_Libertad_para_compartir.webm) remains with its matching Spanish short deck. The [organiser’s programme](https://eslib.re/2021/programa/) places Dario Castañé and “Libertad para compartir” in track 4 on Friday 25 June. It links to [the same recording](https://w.wiki/4Jro) and [the nine-page PDF](https://eslib.re/2021/presentaciones/libertad-para-compartir.pdf). The [2021 conference page](https://eslib.re/2021/) confirms the online format.
 
 ## Pairing and exclusions
 
@@ -81,7 +81,7 @@ The esLibre 2021 [Commons recording](https://commons.wikimedia.org/wiki/File:EsL
 - The organiser’s Microserveis recording identifies Dario’s Contenidors segment and pairs with the 2018-09-12 deck; its 2018-09-18 upload is separate. Techno Politics and Municipi recordings pair with their respective same-title decks. Municipio’s live release metadata says 2016-02-20, but the catalogue omits an exact event day without programme confirmation and retains the verified Catalan deck language despite conflicting automatic recording metadata.
 - Gobierno abierto is a distinct Spanish talk in El Arenal, Ávila; no exact event date is established.
 - The 2019 Tecnologies disruptives deck and 2020 Mobile Week presentation remain separate. Only the 2019 event month is verified in the deck; its publication day is not used as the event day.
-- Orchestrion’s official GoLab video confirms 2024-11-12. The linked source is now adapted for APM Ecosystems Virtual IC Summit 25Q1; do not assign that adapted deck the GoLab date as an independent event.
+- Orchestrion’s official GoLab video confirms 2024-11-12. The [six-page PDF](https://raw.githubusercontent.com/darccio/talks/bf688554f3e28a89769d2d7659e0050badb93d1a/go/orchestrion/slides.pdf) and Markdown are pinned to the GoLab revision. The later [APM Ecosystems Virtual IC Summit 25Q1 adaptation](https://github.com/darccio/talks/blob/94bff2afa7f80bfe54bb1e603460ece9d3b4ca14/go/orchestrion/slides.md) is not evidence of another appearance.
 - YouTube declares Spanish for Generics and English for Mergo/Orchestrion. RCR explicitly labels CAT. Other video titles/descriptions suggest language but do not prove spoken language; the public catalogue omits recording-only language labels in those cases.
 - Exclude engineering/index.md (research notes), theme/build files, incidental assets and generated output; these do not establish additional talks.
 
@@ -102,6 +102,7 @@ Every `dt-start` below uses day precision. Available programme clock times are n
 | Genéricos: ¿A dónde vamos desde aquí? | 2023-01-20 | en línia | [Recording](https://www.youtube.com/watch?v=_7paSqvhLbo); [organiser programme](https://www.meetup.com/gobridge/events/290224727/) |
 | Creació i conseqüències de la creació d'una llibreria que és al cor del Cloud | 2020-06-03 | en línia | [Organiser's Open Mic recording and description](https://www.youtube.com/watch?v=i0UOYHs0eDI); owner identifies the second talk |
 | Contenidors i microserveis | 2018-09-12 | inQuiet, Igualada | [Deck description](https://speakerdeck.com/dario/contenidors-i-microserveis); organiser recording identifies Dario's containers segment |
+| Libertad para compartir — esLibre 2021 | 2021-06-25 | en línia | [Official programme](https://eslib.re/2021/programa/); [online edition](https://eslib.re/2021/) |
 | Debat virtual de #PolíTICa | 2021-01-21 | en línia | [Organiser recording and description](https://www.youtube.com/watch?v=x6C_mwsypz8) |
 | Tecnologies disruptives i el seu impacte social | 2020-02-13 | Adoberia Bella | [Recording](https://www.youtube.com/watch?v=jVE-9WYNkoo); [organiser programme](https://www.ticanoia.cat/agenda-tic-de-lanoia/darreres-activitats/xerrada-tecnologies-disruptives-i-el-seu-impacte-social.html) |
 | Eixamplem Programa | 2018-07-28 | Igualada | [Deck text](https://speakerdeck.com/dario/eixamplem-programa-aportacions-des-de-lideari-pirata-per-a-candidatures-municipalistes) |

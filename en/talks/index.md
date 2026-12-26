@@ -45,7 +45,8 @@ I speak about software, digital rights and how technology transforms society. He
           <p class="archive-item__meta">GoLab · <span class="p-location" lang="ca">Florència</span> · <time class="dt-start" datetime="2024-11-12">12/11/2024</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="video" href="https://www.youtube.com/watch?v=nItWDQnYQCQ">Video<span class="visually-hidden">: <span lang="en">Orchestrion: Automatic compile-time instrumentation of Go code</span></span></a></li>
-            <li><a data-kind="materials" href="https://github.com/darccio/talks/blob/main/go/orchestrion/slides.md">Materials<span class="visually-hidden">: <span lang="en">Orchestrion: Automatic compile-time instrumentation of Go code</span></span></a></li>
+            <li><a data-kind="slides" href="https://raw.githubusercontent.com/darccio/talks/bf688554f3e28a89769d2d7659e0050badb93d1a/go/orchestrion/slides.pdf">Slides (PDF)<span class="visually-hidden">: <span lang="en">Orchestrion: Automatic compile-time instrumentation of Go code</span></span></a></li>
+            <li><a data-kind="materials" href="https://github.com/darccio/talks/blob/bf688554f3e28a89769d2d7659e0050badb93d1a/go/orchestrion/slides.md">Materials<span class="visually-hidden">: <span lang="en">Orchestrion: Automatic compile-time instrumentation of Go code</span></span></a></li>
           </ul>
         </div>
         <p class="archive-item__note">At the lightning talks.</p>
@@ -206,17 +207,18 @@ I speak about software, digital rights and how technology transforms society. He
         <p class="archive-item__note">With Josep Jover. Video published in 2022.</p>
       </div>
     </li>
-    <li class="archive-item">
+    <li class="archive-item h-event">
       <span class="archive-item__when" aria-hidden="true">2021</span>
       <div class="archive-item__body">
-        <h3 class="archive-item__title"><span class="archive-item__name" lang="es">Libertad para compartir — esLibre 2021</span>
+        <h3 class="archive-item__title"><span class="archive-item__name p-name" lang="es">Libertad para compartir — esLibre 2021</span>
           <span class="lang-tag" aria-hidden="true">es</span>
           <span class="visually-hidden" lang="en"> (in Spanish)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta"><span lang="es">Congreso esLibre</span> · 2021</p>
+          <p class="archive-item__meta"><span lang="es">Congreso esLibre</span> · <span class="p-location">Online</span> · <time class="dt-start" datetime="2021-06-25">25 Jun 2021</time></p>
           <ul class="archive-item__links">
-            <li><a data-kind="video" href="https://commons.wikimedia.org/wiki/File:EsLibre_2021_P31_-_Dario_Casta%C3%B1%C3%A9_-_Libertad_para_compartir.webm">Video<span class="visually-hidden">: <span lang="es">Libertad para compartir — esLibre 2021</span></span></a></li>
+            <li><a class="u-url" data-kind="video" href="https://commons.wikimedia.org/wiki/File:EsLibre_2021_P31_-_Dario_Casta%C3%B1%C3%A9_-_Libertad_para_compartir.webm">Video<span class="visually-hidden">: <span lang="es">Libertad para compartir — esLibre 2021</span></span></a></li>
             <li><a data-kind="slides" href="https://speakerdeck.com/dario/libertad-para-compartir">Slides<span class="visually-hidden">: <span lang="es">Libertad para compartir — esLibre 2021</span></span></a></li>
+            <li><a data-kind="slides" href="https://eslib.re/2021/presentaciones/libertad-para-compartir.pdf">Slides (PDF)<span class="visually-hidden">: <span lang="es">Libertad para compartir — esLibre 2021</span></span></a></li>
             <li><a data-kind="materials" href="https://github.com/darccio/talks/blob/main/digital-rights/freedom-to-share-eci/short-presentation.md">Materials<span class="visually-hidden">: <span lang="es">Libertad para compartir — esLibre 2021</span></span></a></li>
           </ul>
         </div>
