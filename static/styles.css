@@ -812,6 +812,10 @@ main h2 {
   }
 }
 
+.page-section-nav a {
+  column-gap: 1ch;
+}
+
 .page-section-nav a, .archive-language-nav a {
   display: inline-flex;
   align-items: center;
@@ -960,6 +964,14 @@ h1, h2, h3, h4 { overflow-wrap: break-word; hyphens: auto; }
   gap: 0.5ch;
   min-height: var(--target-min);
 }
+
+@media (max-width: 34rem), (any-pointer: coarse) {
+  .archive-item__links a[data-kind] {
+    min-height: var(--target-comfortable);
+    min-width: var(--target-comfortable);
+  }
+}
+
 .archive-item__links a[data-kind]::before {
   content: "";
   width: 14px;

@@ -42,7 +42,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">en</span>
           <span class="visually-hidden" lang="en"> (in English)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">GoLab · <span class="p-location" lang="ca">Florència</span> · <time class="dt-start" datetime="2024-11-12">12/11/2024</time></p>
+          <p class="archive-item__meta">GoLab · <span class="p-location">Florence</span> · <time class="dt-start" datetime="2024-11-12">12 Nov 2024</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="video" href="https://www.youtube.com/watch?v=nItWDQnYQCQ">Video<span class="visually-hidden">: <span lang="en">Orchestrion: Automatic compile-time instrumentation of Go code</span></span></a></li>
             <li><a data-kind="slides" href="https://raw.githubusercontent.com/darccio/talks/bf688554f3e28a89769d2d7659e0050badb93d1a/go/orchestrion/slides.pdf">Slides (PDF)<span class="visually-hidden">: <span lang="en">Orchestrion: Automatic compile-time instrumentation of Go code</span></span></a></li>
@@ -59,7 +59,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">es</span>
           <span class="visually-hidden" lang="en"> (in Spanish)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">GoDevNet / GoBridge · <span class="p-location" lang="ca">en línia</span> · <time class="dt-start" datetime="2023-01-20">20/01/2023</time></p>
+          <p class="archive-item__meta">GoDevNet / GoBridge · <span class="p-location">Online</span> · <time class="dt-start" datetime="2023-01-20">20 Jan 2023</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="video" href="https://www.youtube.com/watch?v=_7paSqvhLbo">Video<span class="visually-hidden">: <span lang="es">Genéricos: ¿A dónde vamos desde aquí?</span></span></a></li>
             <li><a data-kind="materials" href="https://github.com/darccio/talks/blob/main/go/generics/index.slide">Materials<span class="visually-hidden">: <span lang="es">Genéricos: ¿A dónde vamos desde aquí?</span></span></a></li>
@@ -90,7 +90,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">en</span>
           <span class="visually-hidden" lang="en"> (in English)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Tech Talks, Loyal Guru · <time datetime="2021-06-10">10/06/2021</time></p>
+          <p class="archive-item__meta">Tech Talks, Loyal Guru · <time datetime="2021-06-10">10 Jun 2021</time></p>
           <ul class="archive-item__links">
             <li><a data-kind="materials" href="https://github.com/darccio/talks/blob/main/ruby/sidekiq/presentation.md">Materials<span class="visually-hidden">: <span lang="en">Sidekiq 101</span></span></a></li>
           </ul>
@@ -104,7 +104,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">en</span>
           <span class="visually-hidden" lang="en"> (in English)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Tech Talks, Loyal Guru · <time datetime="2020-10-02">02/10/2020</time></p>
+          <p class="archive-item__meta">Tech Talks, Loyal Guru · <time datetime="2020-10-02">2 Oct 2020</time></p>
           <ul class="archive-item__links">
             <li><a data-kind="materials" href="https://github.com/darccio/talks/blob/main/ml/quickly-explained/presentation.md">Materials<span class="visually-hidden">: <span lang="en">Machine Learning quickly explained</span></span></a></li>
           </ul>
@@ -118,7 +118,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">ca</span>
           <span class="visually-hidden" lang="en"> (in Catalan)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Open Mic, IGD Tech &amp; Drinks · <span class="p-location" lang="ca">en línia</span> · <time class="dt-start" datetime="2020-06-03">03/06/2020</time></p>
+          <p class="archive-item__meta">Open Mic, IGD Tech &amp; Drinks · <span class="p-location">Online</span> · <time class="dt-start" datetime="2020-06-03">3 Jun 2020</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="video" href="https://www.youtube.com/watch?v=i0UOYHs0eDI">Video<span class="visually-hidden">: <span lang="ca">Creació i conseqüències de la creació d'una llibreria que és al cor del Cloud</span></span></a></li>
           </ul>
@@ -133,7 +133,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">en</span>
           <span class="visually-hidden" lang="en"> (in English)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Tech Talks, Loyal Guru · <time datetime="2020-03-06">06/03/2020</time></p>
+          <p class="archive-item__meta">Tech Talks, Loyal Guru · <time datetime="2020-03-06">6 Mar 2020</time></p>
           <ul class="archive-item__links">
             <li><a data-kind="materials" href="https://github.com/darccio/talks/blob/main/go/linters/presentation.md">Materials<span class="visually-hidden">: <span lang="en">Toss a Linter to your Go source code</span></span></a></li>
           </ul>
@@ -162,7 +162,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">ca</span>
           <span class="visually-hidden" lang="en"> (in Catalan)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">IGD Tech &amp; Drinks · <span class="p-location" lang="ca">inQuiet, Igualada</span> · <time class="dt-start" datetime="2018-09-12">12/09/2018</time></p>
+          <p class="archive-item__meta">IGD Tech &amp; Drinks · <span class="p-location" lang="ca">inQuiet, Igualada</span> · <time class="dt-start" datetime="2018-09-12">12 Sep 2018</time></p>
           <ul class="archive-item__links">
             <li><a data-kind="video" href="https://www.youtube.com/watch?v=7ue3XhtvImA">Video<span class="visually-hidden">: <span lang="ca">Contenidors i microserveis</span></span></a></li>
             <li><a class="u-url" data-kind="slides" href="https://speakerdeck.com/dario/contenidors-i-microserveis">Slides<span class="visually-hidden">: <span lang="ca">Contenidors i microserveis</span></span></a></li>
@@ -246,7 +246,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">ca</span>
           <span class="visually-hidden" lang="en"> (in Catalan)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Telecos.cat · <span class="p-location" lang="ca">en línia</span> · <time class="dt-start" datetime="2021-01-21">21/01/2021</time></p>
+          <p class="archive-item__meta">Telecos.cat · <span class="p-location">Online</span> · <time class="dt-start" datetime="2021-01-21">21 Jan 2021</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="video" href="https://www.youtube.com/watch?v=x6C_mwsypz8">Video<span class="visually-hidden">: <span lang="ca">Debat virtual de #PolíTICa</span></span></a></li>
           </ul>
@@ -261,7 +261,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">ca</span>
           <span class="visually-hidden" lang="en"> (in Catalan)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Interview on RCR Barcelona · <time datetime="2020-09-25">25/09/2020</time></p>
+          <p class="archive-item__meta">Interview on RCR Barcelona · <time datetime="2020-09-25">25 Sep 2020</time></p>
           <ul class="archive-item__links">
             <li><a data-kind="video" href="https://www.youtube.com/watch?v=-kX9VH_TaTc">Video<span class="visually-hidden">: <span lang="ca">Programari lliure a <span lang="es">Buscando Alternativas</span></span></span></a></li>
           </ul>
@@ -275,7 +275,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">ca</span>
           <span class="visually-hidden" lang="en"> (in Catalan)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Mobile Week Igualada · <span class="p-location" lang="ca">Adoberia Bella</span> · <time class="dt-start" datetime="2020-02-13">13/02/2020</time></p>
+          <p class="archive-item__meta">Mobile Week Igualada · <span class="p-location" lang="ca">Adoberia Bella</span> · <time class="dt-start" datetime="2020-02-13">13 Feb 2020</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="video" href="https://www.youtube.com/watch?v=jVE-9WYNkoo">Video<span class="visually-hidden">: <span lang="ca">Tecnologies disruptives i el seu impacte social</span></span></a></li>
             <li><a data-kind="materials" href="https://github.com/darccio/tecnologiesdisruptives2019/blob/master/presentation.md">Materials<span class="visually-hidden">: <span lang="ca">Tecnologies disruptives i el seu impacte social</span></span></a></li>
@@ -334,7 +334,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">es</span>
           <span class="visually-hidden" lang="en"> (in Spanish)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Festival Cyberpunk · <time datetime="2019-02-16">16/02/2019</time></p>
+          <p class="archive-item__meta">Festival Cyberpunk · <time datetime="2019-02-16">16 Feb 2019</time></p>
           <ul class="archive-item__links">
             <li><a data-kind="slides" href="https://speakerdeck.com/dario/espiadas-y-vendidas">Slides<span class="visually-hidden">: <span lang="es">Espiadas y vendidas</span></span></a></li>
           </ul>
@@ -363,7 +363,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">ca</span>
           <span class="visually-hidden" lang="en"> (in Catalan)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta"><span lang="ca">Eixamplem Municipis</span> · <span class="p-location" lang="ca">Igualada</span> · <time class="dt-start" datetime="2018-07-28">28/07/2018</time></p>
+          <p class="archive-item__meta"><span lang="ca">Eixamplem Municipis</span> · <span class="p-location" lang="ca">Igualada</span> · <time class="dt-start" datetime="2018-07-28">28 Jul 2018</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="slides" href="https://speakerdeck.com/dario/eixamplem-programa-aportacions-des-de-lideari-pirata-per-a-candidatures-municipalistes">Slides<span class="visually-hidden">: <span lang="ca">Eixamplem Programa: aportacions des de l'ideari pirata per a candidatures municipalistes</span></span></a></li>
           </ul>
@@ -377,7 +377,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">es</span>
           <span class="visually-hidden" lang="en"> (in Spanish)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta">Selected talks from BCNspiracy · <span class="p-location" lang="ca">Vil·la Urània</span> · <time class="dt-start" datetime="2018-06-15">15/06/2018</time></p>
+          <p class="archive-item__meta">Selected talks from BCNspiracy · <span class="p-location" lang="ca">Vil·la Urània</span> · <time class="dt-start" datetime="2018-06-15">15 Jun 2018</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="slides" href="https://speakerdeck.com/dario/blockchain-y-ciencia-amigas-para-siempre">Slides<span class="visually-hidden">: <span lang="es">Blockchain y ciencia: ¿amigas para siempre?</span></span></a></li>
           </ul>
@@ -391,7 +391,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">ca</span>
           <span class="visually-hidden" lang="en"> (in Catalan)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta"><span lang="ca">Coop de Cap</span> · <span class="p-location" lang="ca">Ateneu Igualadí, Igualada</span> · <time class="dt-start" datetime="2017-05-27">27/05/2017</time></p>
+          <p class="archive-item__meta"><span lang="ca">Coop de Cap</span> · <span class="p-location" lang="ca">Ateneu Igualadí, Igualada</span> · <time class="dt-start" datetime="2017-05-27">27 May 2017</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="slides" href="https://speakerdeck.com/dario/com-sobreviure-en-lera-post-snowden-aprenent-a-navegar-de-forma-segura">Slides<span class="visually-hidden">: <span lang="ca">Com sobreviure en l'era post-Snowden? Aprenent a navegar de forma segura</span></span></a></li>
           </ul>
@@ -478,7 +478,7 @@ I speak about software, digital rights and how technology transforms society. He
           <span class="lang-tag" aria-hidden="true">es</span>
           <span class="visually-hidden" lang="en"> (in Spanish)</span></h3>
         <div class="archive-item__line">
-          <p class="archive-item__meta"><span class="p-location" lang="ca">Casal de Joves de Masquefa</span> · <time class="dt-start" datetime="2012-06-30">30/06/2012</time></p>
+          <p class="archive-item__meta"><span class="p-location" lang="ca">Casal de Joves de Masquefa</span> · <time class="dt-start" datetime="2012-06-30">30 Jun 2012</time></p>
           <ul class="archive-item__links">
             <li><a class="u-url" data-kind="slides" href="https://speakerdeck.com/dario/revolucion-creative-commons-liberando-cultura-con-alternativas-al-copyright">Slides<span class="visually-hidden">: <span lang="es">Revolución Creative Commons: liberando cultura con alternativas al copyright</span></span></a></li>
           </ul>
