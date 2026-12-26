@@ -285,6 +285,27 @@ pre, pre.highlight {
     white-space: pre;
     max-width: 100%;
   }
+
+  /* WebKit can overflow this module path when it tries to hyphenate it. */
+  #migrate-to-dariocatmergo {
+    hyphens: none;
+  }
+
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block-end: var(--space-5);
+  }
+
+  .table-scroll table {
+    min-width: 34rem;
+    margin: 0;
+  }
+
+  .table-scroll :is(th, td, code) {
+    overflow-wrap: normal;
+    hyphens: none;
+  }
 }
 
 pre code {
@@ -456,6 +477,17 @@ body > header {
   box-shadow: 0 0 0 100vmax var(--accent);
   clip-path: inset(0 -100vmax);
   pointer-events: none;
+}
+
+@media (max-width: 34rem), (any-pointer: coarse) {
+  .docs-nav a {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    min-height: var(--target-comfortable);
+    min-width: var(--target-comfortable);
+    max-width: 100%;
+  }
 }
 
 .primary-navigation > a, .site-language-nav > a {
