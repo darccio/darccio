@@ -1,5 +1,6 @@
 <!--
 language: en
+description: "How people in Lýd form a nexus around shared interests, work or a place, and how groups cooperate."
 lyd_chapter: nexus
 -->
 # Nexus

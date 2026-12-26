@@ -1,3 +1,7 @@
+<!--
+description: "Notícies i comunicats sobre mi, inclòs el de Pirates de Catalunya sobre la meva elecció a la junta de la Internacional Pirata."
+-->
+
 # Hemeroteca
 
 Notícies, entrevistes i altres referències sobre mi publicades per mitjans de comunicació i organitzacions.

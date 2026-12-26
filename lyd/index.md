@@ -1,5 +1,6 @@
 <!--
 language: en
+description: "Lýd is a blueprint for liquid organizations built on five values and three concepts: nexus, flow and delegation."
 lyd_chapter: overview
 -->
 # Lýd - Blueprint for liquid organizations

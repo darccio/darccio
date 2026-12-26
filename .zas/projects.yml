@@ -14,10 +14,10 @@ projects:
           summary: Merge Go structs and maps, choose options, and migrate to dario.cat/mergo.
         - source: docs/options.md
           title: Merge options
-          summary: Choose overwrite, empty-value, slice, pointer, type-check, and transformer behavior.
+          summary: Configure how Mergo handles overwrites, empty values, slices, pointers, type checks and transformers.
         - source: docs/transformers.md
           title: Transformer cookbook
-          summary: Merge time.Time with explicit overwrite rules and propagate transformer errors.
+          summary: Use Mergo transformers to merge time.Time values, set overwrite rules and propagate errors.
         - source: docs/migration.md
           title: Migrate to dario.cat/mergo
           summary: Move direct imports to the vanity module path or pin an indirect legacy dependency.

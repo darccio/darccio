@@ -1,3 +1,7 @@
+<!--
+description: "El meu butlletí en català i les quatre edicions de Rizoma publicades el 2021."
+-->
+
 # Rizoma
 
 Rizoma és el meu butlletí en català. Aquí hi trobaràs les quatre edicions que vaig publicar el 2021. També el pots llegir a [Substack](https://rizoma.dario.cat/).

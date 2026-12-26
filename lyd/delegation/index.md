@@ -1,5 +1,6 @@
 <!--
 language: en
+description: "How voluntary and transitive delegation works in Lýd, including opposition and voting rules."
 lyd_chapter: delegation
 -->
 # Delegation

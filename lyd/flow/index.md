@@ -1,5 +1,6 @@
 <!--
 language: en
+description: "How Lýd organizes conversations, tasks and projects as flows, and how people choose their level of participation."
 lyd_chapter: flow
 -->
 # Flow
