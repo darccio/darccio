@@ -136,7 +136,7 @@ func localeDeploymentFixture(t *testing.T) string {
 	put(t, deploy, "posts/ca/index.html", basicLanguagePageFixture("ca", map[string]string{"ca": "/posts/ca/", "en": "/en/"}))
 	put(t, deploy, "mergo/index.html", englishPageFixture("/en/projects/", map[string]string{"en": "/mergo/"}))
 	put(t, deploy, "cv/index.html", englishPageFixture("", map[string]string{"ca": "/", "en": "/cv/"}))
-	put(t, deploy, "es/posts/standalone/index.html", basicLanguagePageFixture("es", map[string]string{"ca": "/", "en": "/en/", "es": "/es/posts/standalone/"}))
+	put(t, deploy, "es/posts/standalone/index.html", `<html lang="es"><head><meta property="og:type" content="article"></head><body><header><a class="site-logo" href="/">Dario Castañé</a></header></body></html>`)
 	put(t, deploy, "cocoon/index.html", `<meta name="go-import" content="dario.cat/cocoon git https://github.com/darccio/cocoon">`)
 	targets := map[string]string{"ca": "/posts/example/", "en": "/en/posts/translated-example/", "es": "/es/posts/ejemplo/"}
 	var sitemap strings.Builder
@@ -159,6 +159,21 @@ func localeDeploymentFixture(t *testing.T) string {
 	return deploy
 }
 
+func TestArticleLanguagePairs(t *testing.T) {
+	for _, pair := range []map[string]string{
+		{"ca": "/posts/original/", "es": "/es/posts/traduccion/"},
+		{"en": "/en/posts/original/", "es": "/es/posts/traduccion/"},
+	} {
+		doc, err := parseHTML([]byte(basicLanguagePageFixture("es", pair)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := validateSiteLanguageNavigation(doc, pair["es"], "es"); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 func TestLocaleNavigationChecksDeployedCounterparts(t *testing.T) {
 	if err := validateEnglishNavigation(localeDeploymentFixture(t)); err != nil {
 		t.Fatal(err)
@@ -172,7 +187,8 @@ func TestLocaleNavigationChecksDeployedCounterparts(t *testing.T) {
 		{"omitted Spanish translation", "en/posts/translated-example/index.html", `<a href="/es/posts/ejemplo/" lang="es" hreflang="es" aria-label="ES · Castellano">ES</a>`, "", "omitted or invented"},
 		{"invented Spanish translation", "en/about/index.html", `</nav></header>`, `<a href="/es/posts/standalone/" lang="es" hreflang="es" aria-label="ES · Castellano">ES</a></nav></header>`, "omitted or invented"},
 		{"English language lost", "en/about/index.html", `<html lang="en">`, `<html lang="ca">`, "lost its English language"},
-		{"Spanish self lost", "es/posts/standalone/index.html", `href="/es/posts/standalone/"`, `href="/es/posts/"`, "current es language link"},
+		{"article fallback", "es/posts/standalone/index.html", `</header>`, `<nav class="site-language-nav"><a href="/">CA</a></nav></header>`, "must not offer a language switch"},
+		{"Spanish self lost", "es/posts/ejemplo/index.html", `href="/es/posts/ejemplo/"`, `href="/es/posts/"`, "current es language link"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			deploy := localeDeploymentFixture(t)

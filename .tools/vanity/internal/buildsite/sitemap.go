@@ -52,6 +52,7 @@ func (link sitemapAlternate) MarshalXML(encoder *xml.Encoder, start xml.StartEle
 
 type sitemapPage struct {
 	file, canonical, language string
+	article                   bool
 }
 
 // Zas collects normal rendered pages before the assembler restores raw vanity
@@ -262,7 +263,7 @@ func collectSitemapPages(deploy string, base *url.URL) (map[string]*sitemapPage,
 		if err != nil {
 			return err
 		}
-		canonical, language, err := sitemapHTMLMetadata(body)
+		canonical, language, article, err := pageMetadata(body)
 		if err != nil {
 			return fmt.Errorf("%s: %w", rel, err)
 		}
@@ -281,7 +282,7 @@ func collectSitemapPages(deploy string, base *url.URL) (map[string]*sitemapPage,
 		if references[u.String()] != nil {
 			return fmt.Errorf("duplicate canonical URL %s", canonical)
 		}
-		page := &sitemapPage{file: rel, canonical: u.String(), language: language}
+		page := &sitemapPage{file: rel, canonical: u.String(), language: language, article: article}
 		pages[rel], references[u.String()], references[native.String()] = page, page, page
 		return nil
 	})
@@ -292,6 +293,11 @@ func collectSitemapPages(deploy string, base *url.URL) (map[string]*sitemapPage,
 }
 
 func sitemapHTMLMetadata(body []byte) (canonical, language string, err error) {
+	canonical, language, _, err = pageMetadata(body)
+	return
+}
+
+func pageMetadata(body []byte) (canonical, language string, article bool, err error) {
 	z := html.NewTokenizer(bytes.NewReader(body))
 	inHead, rawText := true, ""
 	count := 0
@@ -299,7 +305,7 @@ func sitemapHTMLMetadata(body []byte) (canonical, language string, err error) {
 		kind := z.Next()
 		if kind == html.ErrorToken {
 			if z.Err() != io.EOF {
-				return "", "", z.Err()
+				return "", "", false, z.Err()
 			}
 			break
 		}
@@ -335,11 +341,14 @@ func sitemapHTMLMetadata(body []byte) (canonical, language string, err error) {
 		default:
 			inHead = false
 		}
+		if inHead && token.Data == "meta" && attrs["property"] == "og:type" && attrs["content"] == "article" {
+			article = true
+		}
 		if token.Data == "link" {
 			for _, rel := range strings.Fields(attrs["rel"]) {
 				if strings.EqualFold(rel, "canonical") {
 					if !inHead {
-						return "", "", fmt.Errorf("canonical link outside head")
+						return "", "", false, fmt.Errorf("canonical link outside head")
 					}
 					canonical = attrs["href"]
 					count++
@@ -348,9 +357,9 @@ func sitemapHTMLMetadata(body []byte) (canonical, language string, err error) {
 		}
 	}
 	if count != 1 || canonical == "" {
-		return "", "", fmt.Errorf("expected exactly one nonempty canonical link, got %d", count)
+		return "", "", false, fmt.Errorf("expected exactly one nonempty canonical link, got %d", count)
 	}
-	return canonical, language, nil
+	return canonical, language, article, nil
 }
 
 // Reject an unexpected native XML shape instead of silently discarding fields

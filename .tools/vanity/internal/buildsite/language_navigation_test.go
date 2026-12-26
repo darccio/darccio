@@ -44,6 +44,13 @@ func languageFixture(t *testing.T) (string, string) {
 
 func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 	root, deploy := languageFixture(t)
+	for _, path := range []string{"es/posts/standalone/", "en/posts/pair/", "es/posts/pair/", "rizoma/001/"} {
+		language := strings.Split(path, "/")[0]
+		if language == "rizoma" {
+			language = "ca"
+		}
+		put(t, deploy, path+"index.html", `<html lang="`+language+`"><head><meta property="og:type" content="article"><link rel="canonical" href="https://dario.cat/`+path+`"></head><body><header>`+languageMenuFixture+`</header></body></html>`)
+	}
 	raw, _ := os.ReadFile(filepath.Join(deploy, "xdr/index.html"))
 	put(t, deploy, "404.html", `<html lang="ca"><head><link rel="canonical" href="https://dario.cat/404.html"></head><body><main>404</main></body></html>`)
 	const guide = `<html lang="en"><head><link rel="canonical" href="https://dario.cat/mergo/options/"></head><body><header>Mergo</header></body></html>`
@@ -52,6 +59,11 @@ func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 	documented := func(file string) bool { return file == "mergo/options/index.html" }
 	if err := finalizeLanguageNavigation(root, deploy, documented); err != nil {
 		t.Fatal(err)
+	}
+	for _, file := range []string{"es/posts/standalone/index.html", "rizoma/001/index.html"} {
+		if body, err := os.ReadFile(filepath.Join(deploy, file)); err != nil || bytes.Contains(body, []byte("site-language-nav")) {
+			t.Fatalf("%s: unexpected article switch: %s (%v)", file, body, err)
+		}
 	}
 	if body, err := os.ReadFile(filepath.Join(deploy, "lyd/index.html")); err != nil || !bytes.Contains(body, []byte(`<header></header><main>Blueprint</main>`)) {
 		t.Fatalf("English-only blueprint should omit the language switch: %s (%v)", body, err)
@@ -66,7 +78,7 @@ func TestLanguageNavigationLinksToPublishedCounterparts(t *testing.T) {
 		{"en/guide/index.html", "en", "/", "/en/guide/", "/es/guide/"},
 		{"posts/ca/index.html", "ca", "/posts/ca/", "/en/", ""},
 		{"cv/index.html", "en", "/", "/cv/", ""},
-		{"es/posts/standalone/index.html", "es", "/", "/en/", "/es/posts/standalone/"},
+		{"es/posts/pair/index.html", "es", "", "/en/posts/pair/", "/es/posts/pair/"},
 		{"contact.html", "ca", "/contact.html", "/en/", ""},
 	} {
 		t.Run(test.file, func(t *testing.T) {
