@@ -12,28 +12,28 @@ language: en
 
 <h1 class="p-name">Delete Facebook #2</h1>
 
-> **Progress made:** deletion of logins.
+> **Progress made:** Removing Facebook logins.
 
-The first easy step to end my dependence on Facebook is to delete all my websites and third-party applications logins. As I said in my previous post, I have 123 logins. And what have I found among those?
+The first easy step towards breaking my dependence on Facebook is to stop using it to log in to third-party websites and apps. As I mentioned in my previous post, I have 123 of these logins. So what did I find?
 
-For starters, reviewing [the list](https://www.facebook.com/settings?tab=applications), most of them are websites that I know and use, so I had to go one by one, checking if they have the option to identify myself without Facebook or any other social network. Or if I no longer use them or do not interest me anymore, to delete the accounts and applications.
+For starters, most of the sites on [the list](https://www.facebook.com/settings?tab=applications) are ones I know and use. I had to go through them one by one to see if I could sign in without Facebook or any other social network. For sites I no longer used or cared about, I had to delete the accounts and apps instead.
 
-Before going through the different cases that I have found, in this post I want to highlight one in particular: Cosmopolitan-like tests websites. I imagine that many of us have fallen at some point in this, to laugh with someone on Facebook, like those of [QuizzStar](http://quizzstar.com/). To do so, you have to identify yourself with our Facebook account. What information do these websites usually collect?
+Before I get into the different cases, I want to highlight one in particular: websites offering Cosmopolitan-style quizzes. I imagine many of us have taken a [QuizzStar](https://web.archive.org/web/20180409074414/http://es.quizzstar.com/) quiz just to share a laugh with someone on Facebook. To take one, you have to sign in with your Facebook account. What information do these websites usually collect?
 
-<p><img src="/static/images/quizzstar_permissions.png" alt="Permissions for QuizzStar" width="471" height="478" decoding="async"></p>
+<p><img src="/static/images/quizzstar_permissions.png" alt="QuizzStar requests access to the public profile, friends list, timeline posts, photos and email address." width="471" height="478" decoding="async"></p>
 
-I've looked at others, like [vonvon](https://vonvon.me/), and the permissions are identical or worse. This is a good example of the misuse we do (yes, us) of our own data, giving them away in exchange for a frivolous and funny result. Can anyone justify that the digital version of a teen magazine test needs all this? Most likely, the tests are a hook to obtain and sell personal data.
+I’ve looked at others, like [vonvon](https://vonvon.me/), and the permissions they ask for are the same or worse. This is a good example of how we (yes, we) misuse our own data, giving it away for a silly quiz result. Can anyone explain why an online version of a teen magazine quiz needs all this? Most likely, the quizzes are bait to collect and sell personal data.
 
-Once we understand the seriousness of the matter, the question we immediately ask ourselves is “How can I get them to delete my data?”. The answer is not simple as to delete the entry from the list but [to contact each web and application manually](https://www.facebook.com/help/149151751822041) and ask them to be removed by giving a user identifier from the same permission screen. This is insane!
+Once you realise how serious this is, the obvious question is “How can I get them to delete my data?” Removing an entry from the list isn’t enough. You have to [contact each website or app developer individually](https://www.facebook.com/help/149151751822041) and ask them to delete your data, quoting a user ID from the same permissions screen. This is insane!
 
-*Interlude: while writing this post, Facebook has given me this reminder about the new European regulation on data protection. :facepalm:*
+*Interlude: as I was writing this post, Facebook treated me to this reminder about the new European data protection rules. 🤦*
 
 <p><img src="/static/images/facebook_gdpr.png" alt="Prepare for the General Data Protection Regulation" width="496" height="152" loading="lazy" decoding="async"></p>
 
-I want to give you an example. I have an application called [Instant Win](https://apps.facebook.com/instantlywin/?ref=br_rs). Following what is stated in the Facebook Help Center, I do:
+Here’s an example. I have an app called [Instant Win](https://apps.facebook.com/instantlywin/?ref=br_rs). I follow the instructions in the Facebook Help Center:
 
 1. I search for the application: [Instant Win](http://apps.facebook.com/instantlywin/?ref=br_rs).
-2. On the page (blank) I look for a small link at the end of the right column that says “Report/Contact”.
+2. On the otherwise blank page, I look for a small “Report/Contact” link at the bottom of the right-hand column.
 3. I follow the wizard, indicating that I want to send a message to the developer (last option).
 4. I follow the link on the next screen to send a message (sic).
 5. It takes me to the [Woobox help center](http://help.woobox.com/), apparently the developer of the application.
@@ -52,4 +52,4 @@ I want to give you an example. I have an application called [Instant Win](https:
 > Thanks,
 > Dario
 
-Now I have to wait. I want to believe that I have found a bad example and with others it will be different. If not, this will show the little interest that Facebook (and some websites) have in the protection of our data.
+Now I wait. I’d like to believe I picked a bad example and the others will be different. But if this keeps happening, it’ll show just how little Facebook and some of these websites care about protecting our data.
