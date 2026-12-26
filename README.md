@@ -126,8 +126,9 @@ under `posts`, `en/posts`, `es/posts` or `rizoma`; the combined and matching
 language archives refresh automatically, newest first (URL order breaks ties).
 Keep `article: true` and an explicit RFC 3339 `date` on those sources. The guarded
 build checks the generated lists against the independent article inventory.
-The two off-site citations remain curated in the shared partial, retaining
-their known years without invented publication timestamps. Turning off page
+The shared partial adds two off-site citations to the combined archive and
+their respective language archives. El Salto has a verified publication date
+(17 July 2020); Núvol retains year-only precision (2015). Turning off page
 listings requires restoring the previous archive sources as well.
 
 Search at `/search/`, `/en/search/` and `/es/search/` uses an ordinary GET form

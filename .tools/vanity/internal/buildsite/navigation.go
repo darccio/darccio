@@ -18,8 +18,8 @@ import (
 	"golang.org/x/net/html"
 )
 
-// finalizeNavigation changes only staged HTML navigation. Canonical head data,
-// feeds, Markdown and agent contexts retain their production identifiers.
+// Finalize links and reading aids in the same checked HTML inventory.
+// Leave canonical head data, feeds, Markdown and agent contexts intact.
 func finalizeNavigation(deploy string, documented func(string) bool) error {
 	info, err := os.Lstat(deploy)
 	if err != nil {
@@ -76,6 +76,14 @@ func finalizeNavigation(deploy string, documented func(string) bool) error {
 		normalized, err := navigationHTML(body)
 		if err != nil {
 			return fmt.Errorf("navigation %s: %w", relative, err)
+		}
+		name := filepath.ToSlash(relative)
+		if !strings.HasPrefix(strings.ToLower(name), "cv/") {
+			technical := name == "README.html" || (documented != nil && documented(name))
+			normalized, err = readingHTML(normalized, technical)
+			if err != nil {
+				return fmt.Errorf("reading aids %s: %w", relative, err)
+			}
 		}
 		if !bytes.Equal(body, normalized) {
 			changes = append(changes, markdownDiscoveryChange{page: page, body: normalized})
