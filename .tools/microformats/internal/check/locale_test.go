@@ -51,6 +51,28 @@ func englishPageFixture(section string, targets map[string]string) string {
 	return input
 }
 
+func TestLydRetainsProjectContextAndSeparateLicense(t *testing.T) {
+	const path = "/lyd/flow/"
+	const license = `<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>`
+	page := englishPageFixture("/en/projects/", map[string]string{"en": path})
+	page = strings.Replace(page, "</footer>", license+"</footer>", 1)
+	doc, _ := parsed(t, page, homeURL+"lyd/flow/")
+	if err := validateLocaleNavigation(doc, path); err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []string{
+		strings.Replace(page, license, "", 1),
+		strings.Replace(page, "/by/", "/by-sa/", 1),
+		strings.Replace(page, "CC BY 4.0", "CC BY-SA 4.0", 1),
+		strings.Replace(page, `aria-current="location"`, `aria-current="page"`, 1),
+	} {
+		doc, _ := parsed(t, bad, homeURL+"lyd/flow/")
+		if err := validateLocaleNavigation(doc, path); err == nil {
+			t.Fatal("incorrect Lýd context or licence accepted")
+		}
+	}
+}
+
 func TestEnglishNavigationRetainsTheLocale(t *testing.T) {
 	for _, test := range []struct {
 		path, section string

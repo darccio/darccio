@@ -243,11 +243,11 @@ func validateSiteLanguageNavigation(doc *html.Node, pagePath, language string) (
 }
 
 func isGuidePath(path string) bool {
-	return strings.HasPrefix(path, "/mergo/") || strings.HasPrefix(path, "/darna/") || strings.HasPrefix(path, "/zas/")
+	return strings.HasPrefix(path, "/mergo/") || strings.HasPrefix(path, "/darna/") || strings.HasPrefix(path, "/zas/") || strings.HasPrefix(path, "/lyd/")
 }
 
 func englishOnlyDocumentation(path string) bool {
-	return isGuidePath(path) || path == "/README.html" || strings.HasPrefix(path, "/lyd/")
+	return isGuidePath(path) || path == "/README.html"
 }
 
 func validateLocaleNavigation(doc *html.Node, pagePath string) error {
@@ -326,6 +326,14 @@ func validateLocaleNavigation(doc *html.Node, pagePath string) error {
 	footer, err := uniqueNode(doc, func(n *html.Node) bool { return isTag(n, "footer") && isTag(n.Parent, "body") }, "site footer")
 	if err != nil {
 		return err
+	}
+	if strings.HasPrefix(pagePath, "/lyd/") {
+		licenses := find(footer, func(n *html.Node) bool {
+			return isTag(n, "a") && strings.HasPrefix(attribute(n, "href"), "https://creativecommons.org/licenses/")
+		})
+		if len(licenses) != 1 || attribute(licenses[0], "href") != "https://creativecommons.org/licenses/by/4.0/" || normalized(textContent(licenses[0])) != "CC BY 4.0" {
+			return fmt.Errorf("Lýd footer must retain the separate CC BY 4.0 licence")
+		}
 	}
 	footerLinks := find(footer, func(n *html.Node) bool { return isTag(n, "a") })
 	for i, want := range []struct{ path, label string }{{"/en/feeds/", "Feeds"}, {"/en/slashes/", "All pages"}, {"/en/colophon/", "About this site"}} {

@@ -1,5 +1,6 @@
 <!--
 language: en
+lyd_chapter: readme
 -->
 # Lýd - Blueprint for liquid organizations
 

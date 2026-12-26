@@ -11,7 +11,7 @@ updated: 2026-10-11T15:33:14+02:00
 <a class="u-url" href="https://dario.cat/en/projects/" hidden>Projects</a>
 <a class="p-author h-card" href="https://dario.cat/" hidden><span class="p-name">Dario Castañé</span></a>
 
-Free software I maintain or have contributed to. Go API documentation lives on pkg.go.dev; the [Mergo](#mergo), [Zas](#zas) and [darna](#darna) guides are published here from their repositories.
+Here you'll find free software I maintain or have contributed to, and [Lýd](#lyd), a blueprint for organising groups. Go API documentation lives on pkg.go.dev; the [Mergo](#mergo), [Zas](#zas) and [darna](#darna) guides are published here from their repositories.
 
 <section class="h-item">
 
@@ -66,6 +66,16 @@ Free software I maintain or have contributed to. Go API documentation lives on p
 <p class="p-summary">A pseudo-anonymous voting system for assemblies. It is a project of the Coopanio organisation.</p>
 
 - <a class="u-url" href="https://github.com/coopanio/asembleo">Code and documentation</a>.
+
+</section>
+
+<section class="h-item">
+
+<h2 id="lyd" class="p-name">Lýd</h2>
+
+<p class="p-summary">An open blueprint for organising horizontal groups through shared networks, flows and voluntary delegation.</p>
+
+- <a class="u-url" href="/lyd/">Explore the Lýd blueprint</a>.
 
 </section>
 

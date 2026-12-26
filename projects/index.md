@@ -10,7 +10,7 @@ updated: 2026-10-11T15:33:14+02:00
 <a class="u-url" href="https://dario.cat/projects/" hidden>Projectes</a>
 <a class="p-author h-card" href="https://dario.cat/" hidden><span class="p-name">Dario Castañé</span></a>
 
-Programari lliure que mantinc o en què he participat. La documentació de les API de Go és a pkg.go.dev; les guies de [Mergo](#mergo), [Zas](#zas) i [darna](#darna) es publiquen aquí des dels seus repositoris.
+Aquí trobaràs projectes de programari lliure que mantinc o en què he participat, i [Lýd](#lyd), un model d'organització. La documentació de les API de Go és a pkg.go.dev; les guies de [Mergo](#mergo), [Zas](#zas) i [darna](#darna) es publiquen aquí des dels seus repositoris.
 
 <section class="h-item">
 
@@ -65,6 +65,16 @@ Programari lliure que mantinc o en què he participat. La documentació de les A
 <p class="p-summary">Sistema de votació pseudoanònima per a assemblees. És un projecte de l'organització Coopanio.</p>
 
 - <a class="u-url" href="https://github.com/coopanio/asembleo">Codi i documentació</a>.
+
+</section>
+
+<section class="h-item">
+
+<h2 id="lyd" class="p-name">Lýd</h2>
+
+<p class="p-summary">Un model obert per organitzar col·lectius horitzontals mitjançant grups, fluxos i delegació voluntària.</p>
+
+- <a class="u-url" href="/lyd/" hreflang="en">El model de Lýd en anglès</a>.
 
 </section>
 
