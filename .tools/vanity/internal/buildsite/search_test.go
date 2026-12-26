@@ -65,6 +65,9 @@ func TestSiteSearchBuildsReviewedPublicCatalogueWithoutBodies(t *testing.T) {
 			if !bytes.Contains(body, []byte(`Go &lt;maps&gt; &amp; &#34;quotes&#34; [en]`)) || !bytes.Contains(body, []byte(`href="/a/"`)) || !bytes.Contains(body, []byte(`name="q" value="" data-search-query`)) {
 				t.Errorf("%s %s did not preserve escaped metadata/local navigation/form", language, extension)
 			}
+			if bytes.Count(body, []byte(`</span></a><span class="lang-tag"`)) != len(index) {
+				t.Errorf("%s %s: missing language context inside result links", language, extension)
+			}
 			candidates, err := siteSearchCandidates(body)
 			if err != nil || !reflect.DeepEqual(candidates, index) {
 				t.Fatalf("final %s %s catalogue = %+v, err %v", language, extension, candidates, err)

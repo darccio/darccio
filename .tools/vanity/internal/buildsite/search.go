@@ -384,7 +384,7 @@ func siteSearchResults(index []siteSearchEntry, language string) string {
 			"es": {"ca": "en catalán", "en": "en inglés", "es": "en castellano"},
 		}[language][entry.Language]
 		escape := stdhtml.EscapeString
-		fmt.Fprintf(&out, `<li class="search-result" lang="%s" data-search-url="%s" data-search-language="%s"><h2><a class="search-result__title" href="%s">%s</a><span class="lang-tag" aria-hidden="true">%s</span><span class="visually-hidden" lang="%s"> (%s)</span></h2><p class="search-result__summary">%s</p></li>`+"\n", entry.Language, escape(entry.URL), entry.Language, escape(entry.URL), escape(entry.Title), entry.Language, language, caption, escape(entry.Summary))
+		fmt.Fprintf(&out, `<li class="search-result" lang="%s" data-search-url="%s" data-search-language="%s"><h2><a class="search-result__title" href="%s">%s<span class="visually-hidden" lang="%s"> (%s)</span></a><span class="lang-tag" aria-hidden="true">%s</span></h2><p class="search-result__summary">%s</p></li>`+"\n", entry.Language, escape(entry.URL), entry.Language, escape(entry.URL), escape(entry.Title), language, caption, entry.Language, escape(entry.Summary))
 	}
 	out.WriteString("</ul>")
 	return out.String()
@@ -423,6 +423,10 @@ func siteSearchText(node *html.Node) string {
 	var text strings.Builder
 	var walk func(*html.Node)
 	walk = func(node *html.Node) {
+		// The localized link suffix is not part of the indexed title.
+		if node.Type == html.ElementNode && navigationClass(siteSearchAttributes(node)["class"], "visually-hidden") {
+			return
+		}
 		if node.Type == html.TextNode {
 			text.WriteString(node.Data)
 		}

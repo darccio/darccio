@@ -87,16 +87,16 @@ test("empty and whitespace queries browse the full catalogue; an empty public ca
 });
 
 test("locale affects results and no-result messages without filtering other languages", async () => {
-  for (const [path, result, none, label] of [
-    ["/search/", "2 resultats", "No s’han trobat resultats", "en anglès"],
-    ["/en/search/", "2 results", "No results found", "in English"],
-    ["/es/search/", "2 resultados", "No se han encontrado resultados", "en inglés"],
+  for (const [path, lang, result, none, label] of [
+    ["/search/", "ca", "2 resultats", "No s’han trobat resultats", "en anglès"],
+    ["/en/search/", "en", "2 results", "No results found", "in English"],
+    ["/es/search/", "es", "2 resultados", "No se han encontrado resultados", "en inglés"],
   ]) {
     const found = await fixture().fetch(path + "?q=mergo");
     const html = await found.text();
     assert.equal(resultURLs(html).length, 2);
     assert.ok(html.includes(result));
-    assert.ok(html.includes(label));
+    assert.ok(html.includes(`Mergo<span class="visually-hidden" lang="${lang}"> (${label})</span></a>`));
     const empty = await fixture().fetch(path + "?q=does-not-exist");
     assert.equal(empty.status, 200);
     const noResults = await empty.text();

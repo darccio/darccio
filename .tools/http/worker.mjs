@@ -266,7 +266,7 @@ function searchResults(index, query) {
 }
 
 function searchRows(results, copy, language) {
-  return results.map((entry) => `<li class="search-result" lang="${entry.language}" data-search-url="${escapeHTML(entry.url)}" data-search-language="${entry.language}"><h2><a class="search-result__title" href="${escapeHTML(entry.url)}">${escapeHTML(entry.title)}</a><span class="lang-tag" aria-hidden="true">${entry.language}</span><span class="visually-hidden" lang="${language}"> (${copy.languages[entry.language]})</span></h2>${entry.summary ? `<p class="search-result__summary">${escapeHTML(entry.summary)}</p>` : ""}</li>`).join("\n");
+  return results.map((entry) => `<li class="search-result" lang="${entry.language}" data-search-url="${escapeHTML(entry.url)}" data-search-language="${entry.language}"><h2><a class="search-result__title" href="${escapeHTML(entry.url)}">${escapeHTML(entry.title)}<span class="visually-hidden" lang="${language}"> (${copy.languages[entry.language]})</span></a><span class="lang-tag" aria-hidden="true">${entry.language}</span></h2>${entry.summary ? `<p class="search-result__summary">${escapeHTML(entry.summary)}</p>` : ""}</li>`).join("\n");
 }
 
 // Only the generated language menu carries the query. Canonical, alternate,
