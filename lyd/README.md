@@ -6,12 +6,12 @@ lyd_chapter: readme
 
 > lýð- _/ˈliːð-/_ from Icelandic, "people" (or related with). lýður: public, popular; lýðræði: democracy.
 
-Welcome to [Lýd](/lyd), an open concept about human communication and organization. It is alive and feed with real experience.
+Welcome to [Lýd](/lyd/), an open blueprint for how people communicate and organize. It's a living document shaped by real-world experience.
 
-This project is open to anyone willing to contribute. Feel free to fork and pull request any idea, improvement, etc.
+Anyone can contribute. Feel free to fork the project and send a pull request with your ideas or improvements.
 
-Your current organization is probably using something similar. Test what you are not using and report back. Contribute with your own experience.
+Your organization probably already does some of this. Try the parts you don't use yet and let me know how they work for you.
 
-Licensed under [Creative Commons Attribution 4.0 BY](http://creativecommons.org/licenses/by/4.0/).
+Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-**Warning:** This repository is not intended to host source code nor texts for a brainy book. It will host a best-effort attempt to explain in simplest terms how to organize a grassroots organization and its requirements.
+**Warning:** Don't expect source code or a brainy book here. This is my best attempt to explain, in the simplest terms I can, how to organize a grassroots group and what it needs.

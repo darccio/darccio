@@ -4,92 +4,91 @@ lyd_chapter: nexus
 -->
 # Nexus
 
-> Groups based on shared characteristics. A workgroup, territorial unit, knowledge subject, etc.
+> Groups based on shared characteristics, such as a workgroup, a local chapter or a group interested in the same subject.
 
-Peer networks are not planned but we can help them to grow. What is the most important? Proximity.
+We don't plan peer networks, but we can help them grow. What matters most? Proximity.
 
-How do we achieve this without planning? In Lýd, groups based on shared characteristics of their members.
+How do we bring people together without planning the network? In Lýd, groups form around things their members have in common.
 
-What kind of characteristcs? Let's see:
+What kinds of characteristics? Here are a few:
 
-* Town (and any other territorial division).
+* Town (or any other geographical area)
 * Language
 * Profession
 * Interests
-* etc.
 
-Any members' information can be used as nexus, createad automatically.
+Any information about members can serve as the basis for creating a nexus automatically.
 
-Nexus aren't limited to characteristics. You can create *ex profeso* nexus that will be shared by members, for workgroups, committees, etc.
+Members can also create a nexus for a specific purpose, such as a workgroup or a committee.
 
-Nexus act as sets. You can join them by sharing a [flow](/lyd/flow) (they are joined only from this flow's point of view), intersect them to get specialized nexus (e.g. communication team for a city), etc.
+Nexus work like sets. You can join them by sharing a [flow](/lyd/flow/). In that case, the union applies only to that flow. You can also take the intersection of two nexus to form a more specialized one, such as a city's communications team.
 
-Nexus can set a mandatory flow type. For example, a Nexus for announcements can be made of simple messages.
+A nexus can require a particular type of flow. For example, an announcements nexus could allow only simple messages.
 
 ## Horizontality
 
-Nexus' horitzontaliy is handled through [delegation](/lyd/delegation), based in trust and non-blocking decision making.
+A nexus stays horizontal through [delegation](/lyd/delegation/), based on trust and non-blocking decision-making.
 
-All decisions are taken through direct participation among nexus' members, unless delegation is active.
+Unless delegation is active, members of the nexus make all decisions through direct participation.
 
-Delegation allows to take decisions in a non-blocking way. When a delegate casts a vote, it is notified to who delegated on her. This enables to cast an opposition vote (taking temporary away delegation).
+Delegation lets decisions move forward without making everyone wait. When a delegate votes, the members they represent are notified. Those members can cast an opposition vote, temporarily withdrawing their delegation for that decision.
 
-Decisions must have a priority. Priority sets time limit to cast opposition votes. Different priorities and time limits must be configurable by nexus, organization or federation.
+Every decision must have a priority. The priority sets the deadline for opposition votes. Priorities and time limits must be configurable at the level of the nexus, organization or federation.
 
 ## Transparency
 
-Nexus must be accessible to anyone unless legal issues exist in some groups. E.g. HHRR nexus in some countries must be only accessed by people under NDA agreements.
+Nexus must be accessible to everyone unless the law restricts access. In some countries, for example, only people who have signed a nondisclosure agreement may access a human resources nexus.
 
-Nexus can be open to anonymous users (Internet's public audience). Privacy concerns are addressed next.
+Nexus can be open to anonymous visitors on the Internet. Here's how to handle privacy in that case.
 
-Any member of a nexus can know how many delegations each member have.
+Any member of a nexus can see how many delegations each member holds.
 
 ## Privacy
 
-Members can choose how they want to be seen and what to share. This applies to their profile and presence in nexus.
+Members choose how they appear to others and what they share, both in their profiles and in the nexus they belong to.
 
-For instance, an user must be able to hide all their info even nickname, masking it.
+For instance, members must be able to hide all their information, including their nicknames.
 
-Masking nicknames should be mandatory (even mentions) when a nexus is accessed by anonymous users (public and read-only) unless participants agree on unmasking themselves (it can be on per user basis) or by configuration (overridden by users' choice).
+When anonymous visitors have read-only access to a nexus, nicknames should be masked, even in mentions. Participants can opt to show their own nicknames individually. The nexus can also set a default, but each member's choice takes precedence.
 
 Privacy options must be flexible enough to handle different legal requirements, including search engine indexing.
 
-A good default would be to allow anonymous read-only access with masked nicknames to nexus and no search engine indexing allowed for users' profiles.
+A good default would be to give anonymous visitors read-only access to nexus, mask nicknames and prevent search engines from indexing members' profiles.
 
 ## Accessibility
 
-In volunteer-based organizations is common to find different availability levels, based on members' free time.
+In volunteer organizations, people's availability varies with the time they have to spare.
 
-In any other kind of organization can be simply useful to allow members to adjust what they receive. Some members may want to keep on some nexus activities but not in its discussions.
+In any organization, it helps to let members choose what they receive. Some may want to keep up with the activities of a nexus without following its discussions.
 
-Each member needs a different pattern and way to participate and to get information. Participation must be allowed via web and e-mail (mailing list).
+People participate and keep up with information in different ways. Members must be able to participate both on the web and by email (via a mailing list).
 
-Members can fit in eight participation levels:
+There are eight levels of participation:
 
 * Passive:
-	* Periodical notifications. They don't have time but they want to know about general activity (mailings).
+	* They receive periodic updates about the organization's activities. They have little time but want to stay informed.
 * Passive-active (absent):
 	* They don't want any communication. None.
-	* On demand: they just browse social network profiles, blog or public website. They need an always available centralized information source.
+	* They check social media profiles, the blog or the public website when they want to. They need a central source of information that's always available.
 * Active-passive:
-	* They like to know about inside scoop but they have no time.
-	* They get notifications of new flows (discussions) in their nexus and general notifications as in Passive role.
+	* They want the inside scoop but have little time.
+	* They get notifications of new flows (discussions) in their nexus and the same general updates as passive members.
 * Collaborator (active I - "shifter"):
 	* They participate sometimes.
-	* They get notifications like in Active-passive role.
+	* They get the same notifications as active-passive members.
 	* They want to participate in some discussions.
 * Active II (beyond here be advanced users):
-	* They focus in one nexus.
+	* They focus on one nexus.
 	* They get all notifications from their nexus.
 * Active III:
 	* They belong to more than one nexus, with different degrees of involvement.
-	* They get from new flows notifications, digests to each flows' messages, depending on their activity and interest for a flow.
+	* Depending on their activity and interest in each flow, they may get anything from notifications of new flows to digests or individual messages.
 * Active IV:
-	* They belong to more than one nexus, with different degrees of involvement but all flows' messages.
+	* They belong to several nexus, with varying degrees of involvement, and receive every message in every flow.
 * Active V (god):
-	* They belong to all nexus, even semi-secret nexus due legal requirements.
-	* As previous one, they get all flows' messages.
-	* Usually a mailing list user.
+	* They belong to all nexus, even those kept semi-secret for legal reasons.
+	* Like active IV members, they receive every message in every flow.
+	* They usually participate by mailing list.
 
 Members can't leave a nexus based on shared characteristics but they can block it.
 
@@ -100,10 +99,10 @@ There are two levels of cooperation:
 * Across nexus.
 * Across organizations.
 
-Nexus being sets, they can be joined and split in order to bring together and coordinate multidisciplinary groups to achieve objectives.
+Because nexus work like sets, members can combine or split them to bring together people from different disciplines and coordinate their work.
 
-Nexus' relationships are not limited by organization, allowing to share and discuss in supranexus with almost equal features.
+Nexus can also connect across organizations. Members can share and discuss ideas in a supranexus with almost all the features of a nexus.
 
-Federation is handled through flow replication (systems send new messages) and limiting delegation to same-organization members. In this way, organizations' data doesn't mix between them in convoluted ways.
+Federation works by replicating flows (the systems send each other new messages) and restricting delegation to members of the same organization. This keeps the organizations' data separate.
 
-Privacy settings apply in federated liquid organizations. Members can mask themselves to other organizations' members in shared flows but, at the same time, they can be unmasked to their organizations.
+Privacy settings still apply in a federation. Members can mask their identities in shared flows for people in other organizations while remaining visible to members of their own.

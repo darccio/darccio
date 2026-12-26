@@ -4,40 +4,40 @@ lyd_chapter: delegation
 -->
 # Delegation
 
-> from liquid democracy, leadership based in trust and non-blocking decision making.
+> Leadership based on trust and non-blocking decision-making, drawn from liquid democracy.
 
 **[Trust](http://www.merriam-webster.com/dictionary/trust):** assured reliance on the character, ability, strength, or truth of someone or something.
 
-**Non-blocking:** using trust as shared base, members take decisions further with delegated votes on them, in public backlogs available to any member (even anonymous if desired).
+**Non-blocking:** members trust their delegates to move decisions forward with the votes entrusted to them. Decisions go into public logs that any member can consult, even anonymously if they wish.
 
 ## Horizontality and cooperation
 
-Any member can be delegate and can delegate on other member, always by nexus. Members can opt out from being delegates. Delegation is not mandatory and it must be renewed.
+Any member can serve as a delegate and can delegate to another member. Delegation works within each nexus. Members can opt out of being delegates. Delegating is voluntary, and delegations must be renewed.
 
-General delegation is possible but it only has effect in nexus where both (delegate and delegating) are members. Main reason behind this is you must follow a nexus activity to be able to take decisions and as a way to audit delegates.
+You can make a general delegation, but it only applies in nexus where both you and your delegate are members. You need to follow the activity of a nexus to make decisions and to check what your delegates are doing.
 
-Delegation is transitive. Final delegates (they don't delegate) have one vote with equal weight to their total delegations.
+Delegation is transitive. A final delegate (someone who doesn't delegate further) casts one vote weighted by the total number of delegations they hold.
 
-Based on decision's priority, it must be stated when voting is started, delegating have a previously configured time lapse to cast their opposition vote. Each oppostion vote subtract one unit of delegate's weight vote.
+When voting opens, the priority of the decision must be stated. It sets the time limit for members to oppose their delegate's choice. Each opposition vote reduces the weight of the delegate's vote by one.
 
-Casting an opposition vote doesn't permanently revoke delegation. An opposition vote works only for one voting.
+An opposition vote applies only to the decision at hand. It doesn't permanently revoke the delegation.
 
-In workgroups, based on total delegations, member with highest number will be lýder. This can be used as a way to determine who is the coordinator in a flexible way.
+In a workgroup, the member with the most delegations becomes the lýder. This gives the group a flexible way to choose its coordinator.
 
-New nexus created by union, intersection, etc. from other nexus can be done with an automatic delegation recalculation from other nexus to allow immediate coordination and action.
+When a new nexus is formed from existing ones, for example by union or intersection, delegations can be recalculated automatically from the original nexus. That way, members can coordinate and act immediately.
 
 ## Transparency
 
-Members know what their delegates vote. Based on voting's priority, they will be able to cast an opposition vote.
+Members know how their delegates vote. The priority of the decision determines the time available to cast an opposition vote.
 
-Number of delegations on a delegate will be always available. Current weight for a given voting will be detailed.
+The number of delegations each delegate holds is always available, along with the current weight of their vote on a given decision.
 
-Closing a voting won't happen before last delegate voting. A delegate can only vote before the minimum time lapse needed for its delegating. This will be published along the voting and handled automatically by the system.
+Voting won't close before the last delegate votes. A delegate can vote only while enough time remains for the members they represent to respond. The system publishes this deadline alongside the vote and enforces it automatically.
 
-Total votes (for, against, abstention) will be summarized and published in a public (for members or everybody) backlog outside the nexus. If a decision is not published in the backlog, it is void.
+The totals for votes in favor, votes against and abstentions must be published in a log outside the nexus, open either to all members or to everyone. A decision that doesn't appear in the log is void.
 
 ## Accessibility and privacy
 
-Delegates votes are only known by them and who delegate on them. Only summarized results will be published.
+Only delegates and the members who have delegated to them know how they voted. Only the totals are published.
 
-Any member can check delegates and decisions for a given nexus. This information must be accessible to any member, independently of bieng inside the nexus or not.
+Any member can check the list of delegates and decisions for a nexus, whether or not they belong to it.
