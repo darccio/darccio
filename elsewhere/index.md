@@ -11,7 +11,7 @@ Aquests són els meus perfils públics:
 <ul>
 <li><a href="https://github.com/darccio" rel="me">GitHub</a>: codi i projectes de programari lliure.</li>
 <li><a href="https://bsky.app/profile/dario.cat" rel="me">Bluesky</a>.</li>
-<li><a href="https://mastodont.cat/@dario" rel="me">Fediverse</a>, a mastodont.cat.</li>
+<li><a href="https://mastodont.cat/@dario" rel="me">Fediverse</a>: <!--email_off-->@dario@mastodont.cat<!--/email_off-->.</li>
 <li><a href="https://linkedin.com/in/darccio" rel="me">LinkedIn</a> i <a href="https://sifa.id/p/dario.cat" rel="me">Sifa.id</a>: perfils professionals.</li>
 <li><a href="https://rizoma.dario.cat/" rel="me">Rizoma</a>: el meu butlletí a Substack.</li>
 <li><a href="https://speakerdeck.com/dario" rel="me">Speaker Deck</a>: diapositives de les xerrades.</li>
