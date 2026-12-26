@@ -22,15 +22,17 @@ Amb una freqüència per determinar, en el millor dels casos cada dues setmanes,
 
 Aquest gràfic de [Miguel Ángel Reinoso](https://twitter.com/mianrey/status/1422980643558932485/photo/1) és motiu per l'optimisme; les defuncions per COVID-19 es redueixen a mesura que augmenta la vacunació i malgrat que els contagis han arribat a màxims crítics durant la cinquena onada:
 
-<p><img src="https://pbs.twimg.com/media/E79xWk-XMAAUYs7?format=jpg&amp;name=small" alt="" width="680" height="524" loading="lazy" decoding="async"></p>
+<p><img src="https://pbs.twimg.com/media/E79xWk-XMAAUYs7?format=jpg&amp;name=small" alt="Evolució dels contagis i les defuncions per COVID-19: durant la cinquena onada augmenten els contagis, mentre que les defuncions es mantenen per sota de les onades anteriors." width="680" height="524" loading="lazy" decoding="async"></p>
 
 ## Llibertat per compartir: recollida de signatures ✍️
 
-Des d'inicis d'any estic implicat en l'organització de la Iniciativa Ciutadana Europea [**Freedom to Share**](https://freesharing.eu/ca/).
+Des d'inicis d'any estic implicat en l'organització de la Iniciativa Ciutadana Europea **Freedom to Share**.
 
 En l'època daurada de l'streaming pot semblar irònic recollir signatures per garantir la llibertat de compartir cultura sense ànim de lucre, però té més sentit que mai. És una de les llibertats bàsiques, d'accedir a la producció cultural, i és necessària també per garantir que ningú monitora les nostres comunicacions.
 
-Signa-la [aquí](https://freesharing.eu/ca/) i, sobretot, comparteix-la!
+Signa-la i, sobretot, comparteix-la!
+
+*Nota: la recollida de signatures va finalitzar el juny de 2022. Pots consultar [la iniciativa al registre de la Comissió Europea](https://citizens-initiative.europa.eu/initiatives/details/2020/000004_en).*
 
 ## L'euro digital arribarà (potser) 💶
 
@@ -38,7 +40,7 @@ Tradueixo de [l'article del banc central estonià](https://www.eestipank.ee/en/p
 
 > Eesti Pank va treballar amb el Banc Central Europeu i els bancs centrals d’Espanya, Alemanya, Itàlia, Grècia, Irlanda, Letònia i els Països Baixos en l’experiment per avaluar una possible solució tècnica per a l’euro digital. L'experiment va examinar com una solució tècnica per a un euro digital, basada en la tecnologia blockchain que serveix de base per a l'estat electrònic estonià, podria funcionar en termes de nombre de pagaments i de titulars de diners i els seus costos energètics, i com les identitats digitals es podrien vincular i garantir la privadesa.
 >
-> El Consell de Govern del Banc Central Europeu encaara no ha pres cap decisió sobre la introducció d’un euro digital, però el 14 de juliol va decidir avançar en els preparatius necessaris per introduir-ne un. El Consell de Govern prendrà la decisió final sobre si introduir o no l'euro digital i en quina tecnologia s'hauria de basar en una data posterior.
+> El Consell de Govern del Banc Central Europeu encara no ha pres cap decisió sobre la introducció d’un euro digital, però el 14 de juliol va decidir avançar en els preparatius necessaris per introduir-ne un. El Consell de Govern prendrà la decisió final sobre si introduir o no l'euro digital i en quina tecnologia s'hauria de basar en una data posterior.
 
 Aquest desenvolupament s'haurà de seguir de prop!
 
@@ -46,7 +48,7 @@ Aquest desenvolupament s'haurà de seguir de prop!
 
 Els 8 homes més rics del món tenen més diners que la meitat del món. I ens diuen que no podem permetre'ns salvar el planeta.
 
-<p><img src="/static/images/rizoma-001-tax-the-rich.jpg" alt="Larry Ellison, Bill Gates, Carlos Slim, Jeff Bezos, Mark Zuckerberg, Amancio Ortega, Bernard Arnault i Warren Buffet" width="680" height="570" loading="lazy" decoding="async"></p>
+<p><img src="/static/images/rizoma-001-tax-the-rich.jpg" alt="Larry Ellison, Bill Gates, Carlos Slim, Jeff Bezos, Mark Zuckerberg, Amancio Ortega, Bernard Arnault i Warren Buffett" width="680" height="570" loading="lazy" decoding="async"></p>
 
 Via [@arcitecta](https://twitter.com/arcitecta/status/1419965479825911810/photo/1).
 

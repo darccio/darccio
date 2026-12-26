@@ -8,7 +8,7 @@ summary: "Traducció d'una carta de Matthew Pherigo sobre els canvis de privacit
 language: ca
 -->
 
-<h1 class="p-name">Perquè has de témer a Facebook</h1>
+<h1 class="p-name">Per què has de témer Facebook</h1>
 
 Hola amic,
 
@@ -18,7 +18,7 @@ Fa unes setmanes, Facebook va afegir la “Personalització Instantània”, per
 
 Estem davant d'un canvi que va més enllà dels anteriors en [el (ja) ampli historial d'accions abusives](https://www.eff.org/deeplinks/2010/04/facebook-timeline), inclús tenint en compte que molta gent va entrar a Facebook, només fa divuit mesos, amb la idea que Facebook proporcionava millor privacitat.
 
-En aquest any i mig, usuaris, negocis i corporacions massives han passat de l'amor a l'odi amb Facebook, arran dels constants canvis en els seus termes de servei i polítiques de privacitat (nota del traductor: les que ningú es mira), empentant a tothom en direcció a una total obertura de les teves dades innecessària i no desitjada. A mesura que sorgien nous detalls sobre [l'actitud traïdora i amoral](http://www.abc.es/20100309/medios-redes-web/mark-zuckerberg-acusado-hackear-201003091156.html) del CEO de Facebook, Mark Zuckerberg, a qui li ve com anell al dit la cita de Warren Buffett: “Cerca tres qualitats: integritat, intel·ligència i energia. Si no tenen la primera, les altres dues acabaran amb tu”, ha increment el malestar entre els usuaris.
+En aquest any i mig, usuaris, negocis i corporacions massives han passat de l'amor a l'odi amb Facebook, arran dels constants canvis en els seus termes de servei i polítiques de privacitat (nota del traductor: les que ningú es mira), empentant a tothom en direcció a una total obertura de les teves dades innecessària i no desitjada. A mesura que sorgien nous detalls sobre [l'actitud traïdora i amoral](http://www.abc.es/20100309/medios-redes-web/mark-zuckerberg-acusado-hackear-201003091156.html) del CEO de Facebook, Mark Zuckerberg, a qui li ve com anell al dit la cita de Warren Buffett: “Cerca tres qualitats: integritat, intel·ligència i energia. Si no tenen la primera, les altres dues acabaran amb tu”, ha incrementat el malestar entre els usuaris.
 
 No és que Facebook ignori la privacitat, li ha declarat una guerra oberta! Citant [l'excel·lent article de Gizmodo](https://gizmodo.com/5530178/top-ten-reasons-you-should-quit-facebook):
 
@@ -26,11 +26,11 @@ No és que Facebook ignori la privacitat, li ha declarat una guerra oberta! Cita
 
 > Ara per ara, la única manera fiable d'emprar Facebook és assumir que tot és públic, amb les corresponents restriccions que imposen a les persones que volen tenir una eina com Facebook en la seva vida, com ha estat anteriorment. No podem deixar les nostres vides digitals en mans de Facebook.
 
-Per tot el que he esmentat, et demano que estiguis amb mi, camí del 31 de Maig, [dia de la fi de Facebook](https://gizmodo.com/5530178/top-ten-reasons-you-should-quit-facebook) per molts (ndt: en l'original, “Quitting Facebook Day”). T'animo a prendre la iniciativa. Sinó vols esborrar la teva compta, et recomano [aquesta guia (en anglès)](http://www.businessinsider.com/how-to-lock-down-your-facebook-profile-2010-5). A partir d'aquest punt, empra Facebook amb cura, prestant atenció als continus canvis de privacitat, què publiques o publiquen els teus amics sobre tu. A més, si simplement l'uses per comunicar-te, segueix [aquesta excel·lent guia (en anglès)](https://lifehacker.com/5538697/how-to-quit-facebook-without-actually-quitting-facebook?skyline=true&s=i) per tenir un perfil mínim sense necessitat de desaparèixer del mapa.
+Per tot el que he esmentat, et demano que estiguis amb mi, camí del 31 de maig, [dia de la fi de Facebook](https://web.archive.org/web/20100519141450/http://www.quitfacebookday.com:80/?) per molts (ndt: en l'original, “Quitting Facebook Day”). T'animo a prendre la iniciativa. Si no vols esborrar el teu compte, et recomano [aquesta guia (en anglès)](http://www.businessinsider.com/how-to-lock-down-your-facebook-profile-2010-5). A partir d'aquest punt, empra Facebook amb cura, prestant atenció als continus canvis de privacitat, què publiques o publiquen els teus amics sobre tu. A més, si simplement l'uses per comunicar-te, segueix [aquesta excel·lent guia (en anglès)](https://lifehacker.com/5538697/how-to-quit-facebook-without-actually-quitting-facebook?skyline=true&s=i) per tenir un perfil mínim sense necessitat de desaparèixer del mapa.
 
 Tot i que actualment no hi ha cap equivalent a Facebook, amb totes les seves característiques, hi ha més xarxes socials disponibles, com Twitter, Ning, etc. entre altres, que ofereixen excel·lents plataformes per mantenir el contacte amb els teus amics. I si vols un perfil social amb la potència de Facebook, probablement aviat hi haurà una alternativa. Un exemple el trobem en [Diaspora*](https://www.joindiaspora.com/), un projecte lliure per construir una xarxa social distribuïda, on tothom posseeix i controla el seu propi perfil (o com diuen a Diaspora*, una “llavor” o “seed”). Pots [donar aquí](https://www.kickstarter.com/projects/mbs348/diaspora-the-personally-controlled-do-it-all-distr).
 
-Gràcies pel teu temps. Sense importar que decideixis finalment el 31 de Maig, espero que t'hagi resultat instructiu i que et mantinguis al dia dels canvis de Facebook en privacitat i termes d'ús. A [Mashable](https://mashable.com/category/facebook/) podràs mantenir-te al dia, encara que també tens [Nación Red](http://www.nacionred.com/producto/facebook), per exemple.
+Gràcies pel teu temps. Sense importar què decideixis finalment el 31 de maig, espero que t'hagi resultat instructiu i que et mantinguis al dia dels canvis de Facebook en privacitat i termes d'ús. A [Mashable](https://mashable.com/category/facebook/) podràs mantenir-te al dia, encara que també tens [Nación Red](https://web.archive.org/web/20100411062513/http://www.nacionred.com:80/producto/facebook), per exemple.
 
 Salutacions,<br>
 [Matt (autor original)](https://twitter.com/mwpher)

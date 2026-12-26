@@ -12,7 +12,7 @@ language: ca
 
 Feu un experiment: aneu a una cafeteria de Barcelona i demaneu en català un cafè amb llet. Les probabilitats d'acabar amb un cafè amb gel són altes. El primer cop et sorprèn, el segon et molesta i al tercer has après a gaudir d'un cafè fresc. Però per molt inversemblant que ens sembli, això no deixa de ser anecdòtic.
 
-Arran de l'enquesta que afirmava que només [el 28 % dels joves de Barcelona tenen el català com llengua habitual](https://www.naciodigital.cat/noticia/223607/nomes-28-joves-barcelonins-parlen-catala-manera-habitual), ara escoltem veus que fan una diagnosi del mal estat de la nostra llengua, deixant-la pràcticament a l'UCI. Si bé comparteixo bona part d'aquesta, no penso que hem arribat a un punt de (probable) no retorn.
+Arran de l'enquesta que afirmava que només [el 28 % dels joves de Barcelona tenen el català com llengua habitual](https://web.archive.org/web/20210829131613/https://www.naciodigital.cat/noticia/223607/nomes-28-joves-barcelonins-parlen-catala-manera-habitual), ara escoltem veus que fan una diagnosi del mal estat de la nostra llengua, deixant-la pràcticament a l'UCI. Si bé comparteixo bona part d'aquesta, no penso que hem arribat a un punt de (probable) no retorn.
 
 Més enllà de les dades, que cal analitzar en profunditat, el que cal és acció. Però no només des de les institucions i ens públics, sinó també des del poble.
 
@@ -35,7 +35,7 @@ Avui no m'allargaré més, així que us deixo projectes interessants en català 
 
 ## CatalApp
 
-La Plataforma per la Llengua, amb la seva aplicació [CatalApp](https://www.plataforma-llengua.cat/campanyes/catalapp/), ens permet anar a bars i restaurants que són curosos amb els drets lingüístics.
+La Plataforma per la Llengua, amb la seva aplicació [CatalApp](https://web.archive.org/web/20210801063907/https://www.plataforma-llengua.cat/campanyes/catalapp/), ens permet anar a bars i restaurants que són curosos amb els drets lingüístics.
 
 ## MetaData.cat
 
@@ -43,7 +43,7 @@ El primer digital de tecnologia en català, que també té [el seu propi butllet
 
 ## Espetechcast
 
-Un [podcast de desenvolupament en català](https://anchor.fm/espetech-cast), una de les àrees on l'anglès engoleix completament a totes les llengües. Aquesta mena de format és imprescindible, juntament amb trobades com les que organitzem a [Igualada Tech & Drinks](https://www.meetup.com/es-ES/IGD-Tech-Drinks/) (final de la falca).
+Un [podcast de desenvolupament en català](https://anchor.fm/espetech-cast), una de les àrees on l'anglès engoleix completament a totes les llengües. Aquesta mena de format és imprescindible, juntament amb trobades com les que organitzem a [Igualada Tech & Drinks](https://web.archive.org/web/20211213183740/https://www.meetup.com/es/IGD-Tech-Drinks/) (final de la falca).
 
 ## Pokémon en valencià
 

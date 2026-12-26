@@ -34,6 +34,6 @@ Más información desde la asamblea:
 
 Twitter: #acampadasol - [@acampadasol](https://twitter.com/acampadasol)
 
-Blog: [tomalaplaza.net](https://madrid.tomalaplaza.net/)
+Blog: [tomalaplaza.net](https://web.archive.org/web/20110521071350/http://madrid.tomalaplaza.net:80/)
 
-*Vía <a href="https://madrid.tomalaplaza.net/manifiesto-2/">#AcampadaSol</a>.*
+*Vía <a href="https://web.archive.org/web/20110523223854/http://madrid.tomalaplaza.net:80/manifiesto-2/">#AcampadaSol</a>.*
