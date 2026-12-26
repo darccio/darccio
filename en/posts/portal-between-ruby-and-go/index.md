@@ -13,31 +13,32 @@ language: en
 
 Thinking about migrating some huge REST APIs from Ruby to Go, I researched how to replace the Ruby code progressively with Go code.
 
-I ended up with a possible FFI-based prototype. The solution is to have the Ruby code load a Go library and wrap the Go functions in Ruby classes and methods.
+I ended up with an FFI prototype. Ruby loads a Go shared library, and I wrap the exported functions in Ruby classes and methods.
+
+*Compatibility update, 26 December 2026: The example now exports a standalone Go function and resolves the library path relative to the Ruby script. This version was tested on Apple Silicon with Go 1.27.5, Ruby 2.6.10 and the ffi gem 1.17.2.*
 
 ## The Ruby side
 
-The Ruby side is pretty straightforward. We must load the Go library and import the Go functions in Ruby classes and methods.
+Save this as `portal.rb`. The struct layout must match the C definition below. I keep the memory pointer in an instance variable so the string stays alive as long as the Ruby object does.
 
-<pre class="highlight">
-require 'ffi'
+<pre class="code-scroll" tabindex="0" role="group" aria-label="Ruby: portal.rb"><code>require 'ffi'
 
 module Portal
   extend FFI::Library
 
-  ffi_lib './libexample.so'
+  ffi_lib File.expand_path('libexample.so', __dir__)
 
-  class Example < FFI::Struct
+  class Example &lt; FFI::Struct
     # This must be completely in sync with the C struct defined in Go code.
     layout :id, :int, :prefix, :pointer
-  
+
     def initialize(prefix, id)
-      self[:prefix] = FFI::MemoryPointer.from_string(prefix)
+      @prefix = FFI::MemoryPointer.from_string(prefix)
+      self[:prefix] = @prefix
       self[:id] = id
     end
 
-    # This feels convoluted, but it hides the fact that our function is loaded
-    # outside of the "struct mirror" class.
+    # Expose the library function as a Ruby method.
     def greet
       Portal.greet(self)
     end
@@ -47,17 +48,15 @@ module Portal
 end
 
 ex = Portal::Example.new('C', 137)
-ex.greet
-</pre>
+ex.greet</code></pre>
 
 ## The Go side
 
-The Go side is a bit more complex. We need to define a C-compatible struct and export the functions we want to use from Ruby.
+Save this as `example.go`. I define the struct in C so both sides agree on how to pass it by value.
 
-The cool thing is that we can define the functions with the struct as the receiver.
+The original example exported a method with a receiver. With Go 1.27.5, the generated C code failed to compile because `recv` was undeclared. Passing the struct as an ordinary argument to `greet` keeps the Ruby call the same.
 
-<pre class="highlight">
-package main
+<pre class="code-scroll" tabindex="0" role="group" aria-label="Go: example.go"><code>package main
 
 /*
 struct example {
@@ -68,28 +67,22 @@ struct example {
 import "C"
 import "fmt"
 
-// This declaration is just an alias to the C struct.
-type Example C.struct_example
-
 //export greet
-func (e Example) greet() {
+func greet(e C.struct_example) {
 	fmt.Printf("Hello from %s-%d\n", C.GoString(e.Prefix), e.ID)
 }
 
-func main() {}
-</pre>
+func main() {}</code></pre>
 
 ## The build
 
-The build is also straightforward. We need to:
+You’ll need Go with cgo enabled, a C compiler, Ruby and the `ffi` gem (`gem install ffi`). From the directory containing both files:
 
-1. Compile the Go code to a shared library. This command will generate the CGO bindings.
+1. Compile the Go code into a shared library. Go also generates a C header.
 2. Run the Ruby code.
 
-<pre class="highlight">
-go build -buildmode=c-shared -o libexample.so example.go
-ruby portal.rb
-</pre>
+<pre class="code-scroll" tabindex="0" role="group" aria-label="Build the library and run the Ruby script"><code>go build -buildmode=c-shared -o libexample.so example.go
+ruby portal.rb</code></pre>
 
 ## The result
 
@@ -101,13 +94,13 @@ Hello from C-137
 
 ## The benefits
 
-The main benefit of this approach is that we can progressively migrate the Ruby code to Go. We can start by replacing part by part, until we are ready to switch to a pure Go service.
+The main benefit is that we can migrate from Ruby to Go one piece at a time, until we’re ready to switch to a pure Go service.
 
-It's not only possible to replace existing Ruby code. Now we can reuse RSpec/Minitest specs to test the new Go code. Instead of going for a full rewrite with no tests, we can start by testing the new code with the existing ones.
+We can also reuse our RSpec or Minitest tests. Instead of rewriting everything at once, we can check each new Go implementation against the same tests as the Ruby code it replaces.
 
 ## The (possible) drawbacks
 
-Performance-wise this approach is not ideal. We are adding a layer of indirection. This probably adds some overhead to the calls. This is something we need to measure if applied to high-traffic services.
+Crossing the language boundary adds overhead to each call. I’d measure that cost before using this approach in a high-traffic service.
 
 <picture>
   <source type="image/webp" srcset="/static/images/gopher-portal-512.webp 512w, /static/images/gopher-portal.webp 1024w" sizes="(max-width: 25rem) calc(100vw - 2.5rem), min(90vw, 42rem)">
