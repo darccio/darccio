@@ -163,6 +163,20 @@ printf '<meta name="go-import" content="example.org/unknown git https://example.
 	}
 }
 
+func TestPreserveContactMarkdown(t *testing.T) {
+	deploy := t.TempDir()
+	put(t, deploy, "contact/index.md", "# Contacte\n")
+	if err := preserveContactMarkdown(deploy); err != nil {
+		t.Fatal(err)
+	}
+	if data, err := os.ReadFile(filepath.Join(deploy, "contact.md")); err != nil || string(data) != "# Contacte\n" {
+		t.Fatalf("legacy Markdown: %q, %v", data, err)
+	}
+	if err := preserveContactMarkdown(deploy); err == nil {
+		t.Fatal("overwrote an existing alias")
+	}
+}
+
 func TestCopyRejectsSourceSymlinks(t *testing.T) {
 	root := sourceTree(t)
 	secret := filepath.Join(t.TempDir(), "secret.txt")

@@ -355,6 +355,12 @@ export function createWorker(routes, searchIndex = []) {
   return {
     async fetch(request, env) {
       const url = new URL(request.url);
+      if ((request.method === "GET" || request.method === "HEAD") &&
+          (url.pathname === "/contact" || url.pathname === "/contact.html") &&
+          Object.hasOwn(routes, "/contact/")) {
+        url.pathname = "/contact/";
+        return finish(Response.redirect(url.href, 308), request);
+      }
       const searchPage = !url.searchParams.has("go-get") && Object.hasOwn(routes, url.pathname) &&
         Object.hasOwn(SEARCH_LANGUAGES, url.pathname) && Array.isArray(searchIndex);
       if (searchPage && request.method !== "GET" && request.method !== "HEAD") {

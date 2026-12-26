@@ -133,6 +133,9 @@ func Build(ctx context.Context, options Options) error {
 	if err := finalizeHTTPWorker(root, stage, deploy, docs.Twins); err != nil {
 		return fmt.Errorf("assembled HTTP adapter rejected: %w", err)
 	}
+	if err := preserveContactMarkdown(deploy); err != nil {
+		return fmt.Errorf("legacy contact Markdown: %w", err)
+	}
 	if err := auditOutput(deploy); err != nil {
 		return err
 	}
@@ -223,6 +226,24 @@ func copySources(ctx context.Context, root, stage string) error {
 		}
 	}
 	return nil
+}
+
+// Direct Markdown requests bypass the Worker. Keep the old URL available
+// without publishing a second HTML page or indexing a second contact entry.
+func preserveContactMarkdown(deploy string) error {
+	source := filepath.Join(deploy, "contact", "index.md")
+	if _, err := os.Lstat(source); os.IsNotExist(err) {
+		return nil
+	} else if err != nil {
+		return err
+	}
+	alias := filepath.Join(deploy, "contact.md")
+	if _, err := os.Lstat(alias); err == nil {
+		return fmt.Errorf("refusing to overwrite %s", alias)
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+	return copyFile(source, alias)
 }
 
 func copyFile(source, dest string) error {

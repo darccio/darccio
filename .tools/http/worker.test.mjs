@@ -43,6 +43,23 @@ function staticResponse(request, body, type = "text/html; charset=utf-8", extra 
   });
 }
 
+test("historical contact links redirect to the full contact page on the same host", async () => {
+  const worker = createWorker({ ...routes, "/contact/": routes["/about/"] });
+  const { env, requests } = assets(() => assert.fail("unexpected asset lookup"));
+  for (const path of ["/contact", "/contact.html"]) {
+    for (const method of ["GET", "HEAD"]) {
+      const request = new Request("https://preview.example" + path + "?ref=a%20b", {
+        method, headers: { Accept: "text/markdown" },
+      });
+      const response = await worker.fetch(request, env);
+      assert.equal(response.status, 308);
+      assert.equal(response.headers.get("Location"), "https://preview.example/contact/?ref=a%20b");
+      assert.equal(response.body, null);
+    }
+  }
+  assert.equal(requests.length, 0);
+});
+
 function ordinaryAssets() {
   return assets((request) => {
     const url = new URL(request.url);
