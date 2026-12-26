@@ -2,7 +2,7 @@
 entry: true
 nav: posts
 description: "RSS dels articles de Dario Castañé, el butlletí Rizoma i les versions de Mergo i Zas."
-updated: 2026-10-11T15:33:14+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <h1 class="p-name">Subscripcions</h1>

@@ -1,7 +1,7 @@
 <!--
 nav: projects
 description: "Mergo, Zas, darna i altres projectes de programari lliure de Dario Castañé."
-updated: 2026-10-11T15:33:14+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <section class="h-feed" lang="ca">

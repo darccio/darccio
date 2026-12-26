@@ -3,7 +3,7 @@ entry: true
 nav: ""
 language: en
 description: "Dario Castañé’s public profiles: code, social networks, newsletter and presentations."
-updated: 2026-10-11T22:53:31+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <h1 class="p-name">Elsewhere</h1>

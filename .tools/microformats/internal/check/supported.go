@@ -33,20 +33,31 @@ func validateSupportedLocale(root, deploy, prefix string) error {
 	if prefix == "en/" {
 		language = "en"
 	}
-	for _, slug := range []string{"now", "ai", "colophon", "feeds", "contact", "hello", "elsewhere", "languages", "sponsor", "uses", "defaults", "blogroll"} {
+	reviews := make(map[string]string)
+	for _, slug := range []string{"now", "ai", "colophon", "feeds", "contact", "hello", "elsewhere", "languages", "sponsor", "uses", "defaults", "blogroll", "about", "projects"} {
 		page := prefix + slug + "/"
 		pageURL := homeURL + page
-		config, expected, err := publicSource(root, page+"index.md")
+		file := page + "index.md"
+		config, markdown, err := publicSourceParts(root, file)
 		if err != nil {
 			return err
-		}
-		if config["entry"] != true {
-			return fmt.Errorf("%s: supported dated slash page must retain entry metadata", slug)
 		}
 		data := zas.ZasData{Page: config, Path: "/" + page + "index.html", Site: zas.ZasSiteData{BaseURL: strings.TrimSuffix(homeURL, "/")}}
 		updated, err := data.Updated()
 		if err != nil || updated.IsZero() {
 			return fmt.Errorf("%s: missing explicit source updated timestamp", slug)
+		}
+		reviews[pageURL] = updated.Format(time.DateOnly)
+		// These two dated directory entries have their own page formats.
+		if slug == "about" || slug == "projects" {
+			continue
+		}
+		if config["entry"] != true {
+			return fmt.Errorf("%s: supported dated slash page must retain entry metadata", slug)
+		}
+		expected, err := renderPublicSource(root, file, markdown)
+		if err != nil {
+			return err
 		}
 		doc, parsed, err := readPage(deploy, page+"index.html", pageURL)
 		if err != nil {
@@ -69,6 +80,11 @@ func validateSupportedLocale(root, deploy, prefix string) error {
 		if err != nil {
 			return err
 		}
+		if spec.slug == "slashes" {
+			if err := validateDirectoryDates(output, reviews); err != nil {
+				return fmt.Errorf("%s: %w", page, err)
+			}
+		}
 		if err := validateSupportedChildren(spec.slug, spec.childType, pageURL, expected, doc, source, output); err != nil {
 			return fmt.Errorf("%s: %w", spec.slug, err)
 		}
@@ -76,26 +92,56 @@ func validateSupportedLocale(root, deploy, prefix string) error {
 	return nil
 }
 
-func publicSource(root, file string) (map[interface{}]interface{}, *html.Node, error) {
+// Use the explicit public inventory above, never paths derived from directory links.
+func validateDirectoryDates(directory *microformats.Data, reviews map[string]string) error {
+	entries := itemsOfType(directory.Items, "h-entry")
+	for page, date := range reviews {
+		var entry *microformats.Microformat
+		for _, candidate := range entries {
+			if contains(propertyStrings(candidate, "url"), page) {
+				entry = candidate
+				break
+			}
+		}
+		if entry == nil {
+			return fmt.Errorf("missing dated entry for %s", page)
+		}
+		if err := property(entry, "updated", date); err != nil {
+			return fmt.Errorf("%s: %w", page, err)
+		}
+	}
+	return nil
+}
+
+func publicSourceParts(root, file string) (map[interface{}]interface{}, []byte, error) {
 	input, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(file)))
 	if err != nil {
 		return nil, nil, err
 	}
-	config, markdown, err := sourceConfig(input)
+	return sourceConfig(input)
+}
+
+func publicSource(root, file string) (map[interface{}]interface{}, *html.Node, error) {
+	config, markdown, err := publicSourceParts(root, file)
 	if err != nil {
 		return nil, nil, err
 	}
+	doc, err := renderPublicSource(root, file, markdown)
+	return config, doc, err
+}
+
+func renderPublicSource(root, file string, markdown []byte) (*html.Node, error) {
 	if bytes.Contains(markdown, []byte("{{")) {
-		return nil, nil, fmt.Errorf("%s: unsupported template action in validation source", file)
+		return nil, fmt.Errorf("%s: unsupported template action in validation source", file)
 	}
 	var body bytes.Buffer
 	converter := goldmark.New(goldmark.WithExtensions(extension.GFM, extension.Footnote), goldmark.WithRendererOptions(goldhtml.WithUnsafe()))
 	if err := converter.Convert(markdown, &body); err != nil {
-		return nil, nil, err
+		return nil, err
 	}
 	doc, err := parseHTML(body.Bytes())
 	if err != nil {
-		return nil, nil, err
+		return nil, err
 	}
 	for _, embed := range find(doc, func(n *html.Node) bool { return isTag(n, "embed") }) {
 		// Contact has one literal, public HTML fragment. No scripts or templates
@@ -112,19 +158,19 @@ func publicSource(root, file string) (map[interface{}]interface{}, *html.Node, e
 			}
 		}
 		if partial == "" || attribute(embed, "type") != "text/html" {
-			return nil, nil, fmt.Errorf("%s: unsupported public embed", file)
+			return nil, fmt.Errorf("%s: unsupported public embed", file)
 		}
 		input, err := os.ReadFile(filepath.Join(root, ".zas", "partials", partial))
 		if err != nil {
-			return nil, nil, err
+			return nil, err
 		}
 		fragment, err := parseHTML(input)
 		if err != nil {
-			return nil, nil, err
+			return nil, err
 		}
 		body, err := uniqueNode(fragment, func(n *html.Node) bool { return isTag(n, "body") }, "embedded HTML body")
 		if err != nil {
-			return nil, nil, err
+			return nil, err
 		}
 		for child := body.FirstChild; child != nil; {
 			next := child.NextSibling
@@ -134,7 +180,7 @@ func publicSource(root, file string) (map[interface{}]interface{}, *html.Node, e
 		}
 		embed.Parent.RemoveChild(embed)
 	}
-	return config, doc, nil
+	return doc, nil
 }
 
 func validateSlashEntry(doc *html.Node, data *microformats.Data, expected *html.Node, canonical string, updated time.Time, language string) error {

@@ -1,7 +1,7 @@
 <!--
 entry: true
 description: "Els perfils públics de Dario Castañé: codi, xarxes, butlletí i presentacions."
-updated: 2026-10-11T22:53:31+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <h1 class="p-name">En altres llocs</h1>

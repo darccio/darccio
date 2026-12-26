@@ -1,7 +1,7 @@
 <!--
 entry: true
 description: "Actualitat de Dario Castañé: corb.ax, Cocoon i la posada al dia del web."
-updated: 2026-10-11T15:33:14+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <h1 class="p-name">Ara</h1>

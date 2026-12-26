@@ -5,7 +5,7 @@ language: en
 description: "Dario Castañé: free software, technology, politics and community."
 image: /static/avatar.webp
 vcard: /static/dario-castane.vcf
-updated: 2026-10-12T22:24:08+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <div class="h-card vcard">

@@ -1,7 +1,7 @@
 <!--
 entry: true
 description: "Idiomes de dario.cat: web personal en català i anglès, documentació en anglès i articles en català, castellà i anglès."
-updated: 2026-10-11T22:53:31+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <h1 class="p-name">Idiomes</h1>

@@ -5,6 +5,21 @@ import (
 	"testing"
 )
 
+func TestDirectoryReviewDates(t *testing.T) {
+	for _, prefix := range []string{"", "en/"} {
+		page := homeURL + prefix + "colophon/"
+		_, directory := parsed(t, `<ul class="h-feed"><li class="h-entry"><a class="u-url" href="`+page+`">Colophon</a><time class="dt-updated" datetime="2026-10-15">15</time></li></ul>`, homeURL+prefix+"slashes/")
+		if err := validateDirectoryDates(directory, map[string]string{page: "2026-10-15"}); err != nil {
+			t.Fatal(err)
+		}
+		for _, reviews := range []map[string]string{{page: "2026-10-12"}, {homeURL + prefix + "now/": "2026-10-11"}} {
+			if err := validateDirectoryDates(directory, reviews); err == nil {
+				t.Fatal("accepted stale or missing review date")
+			}
+		}
+	}
+}
+
 func TestEnglishSlashEntryKeepsEnglishLanguageAndCanonicalIdentity(t *testing.T) {
 	post := examplePost()
 	canonical := homeURL + "en/now/"

@@ -2,7 +2,7 @@
 nav: projects
 language: en
 description: "Mergo, Zas, darna and other free software projects by Dario Castañé."
-updated: 2026-10-11T15:33:14+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <section class="h-feed" lang="en">

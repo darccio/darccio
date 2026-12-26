@@ -3,7 +3,7 @@ entry: true
 nav: posts
 language: en
 description: "RSS feeds for Dario Castañé's articles, the Rizoma newsletter and Mergo and Zas releases."
-updated: 2026-10-11T15:33:14+02:00
+updated: 2026-12-26T19:40:50+01:00
 -->
 
 <h1 class="p-name">Feeds</h1>
