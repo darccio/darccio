@@ -92,7 +92,7 @@ func validateArchive(archiveURL, language string, posts []Post, doc *htmlNode, d
 	cites := itemsOfType(feed.Children, "h-cite")
 	expectedCites := make(map[string]struct{ title, language string })
 	for pageURL, external := range externalArticles {
-		if language == "" || language == "ca" && external.language == "ca" {
+		if language == "" || language == external.language {
 			expectedCites[pageURL] = external
 		}
 	}

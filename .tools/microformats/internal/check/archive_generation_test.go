@@ -208,7 +208,7 @@ func TestGeneratedArchivesFollowPublicationLifecycle(t *testing.T) {
 	assertArchiveFullBuildMatchesIncremental(t, root)
 }
 
-func TestGeneratedArchivesKeepYearOnlyCitationsWithoutLocalPosts(t *testing.T) {
+func TestGeneratedArchivesKeepCitationsWithoutLocalPosts(t *testing.T) {
 	root := archiveGenerationFixture(t)
 	t.Chdir(root)
 	buildArchiveFixture(t, zas.NewGenerator(false, true, true))
@@ -237,7 +237,7 @@ func assertGeneratedArchives(t *testing.T, root string, articles []archiveFixtur
 				if err := validateArchive(archiveURL, archive.language, posts, doc, data); err != nil {
 					t.Fatal(err)
 				}
-				assertArchiveChronology(t, doc)
+				assertArchiveChronology(t, doc, archive.language)
 				// The mf2 parser expands URL attributes in place. Check original
 				// navigation markup with a fresh DOM, before that normalization.
 				raw, err := parseHTML(input)
@@ -261,8 +261,8 @@ func assertGeneratedArchives(t *testing.T, root string, articles []archiveFixtur
 }
 
 // A year-only external citation has no invented publication timestamp: rows
-// must respect its year, while dated local rows compare complete instants.
-func assertArchiveChronology(t *testing.T, doc *htmlNode) {
+// must respect its year, while dated rows compare complete instants.
+func assertArchiveChronology(t *testing.T, doc *htmlNode, language string) {
 	t.Helper()
 	lastYear := int(^uint(0) >> 1)
 	var lastDate time.Time
@@ -277,7 +277,7 @@ func assertArchiveChronology(t *testing.T, doc *htmlNode) {
 			t.Fatalf("archive years must descend, got %q after %d", textContent(rail), lastYear)
 		}
 		lastYear = year
-		if hasClass(row, "h-cite") {
+		if hasClass(row, "h-cite") && attribute(row, "lang") == "ca" {
 			if times := find(row, func(node *htmlNode) bool { return isTag(node, "time") || hasClass(node, "dt-published") }); len(times) != 0 {
 				t.Fatal("year-only citation gained an unsupported publication date")
 			}
@@ -286,6 +286,18 @@ func assertArchiveChronology(t *testing.T, doc *htmlNode) {
 		stamp, err := uniqueNode(row, func(node *htmlNode) bool { return hasClass(node, "dt-published") }, "publication time")
 		if err != nil {
 			t.Fatal(err)
+		}
+		if hasClass(row, "h-cite") {
+			if attribute(stamp, "datetime") != "2020-07-17T10:49:00+02:00" || textContent(stamp) != "17/07/2020" {
+				t.Fatal("El Salto citation must show the original publication date")
+			}
+			label := "article extern a El Salto."
+			if language == "es" {
+				label = "Artículo externo en El Salto."
+			}
+			if !strings.Contains(textContent(stamp.Parent), label) {
+				t.Fatalf("missing citation label %q", label)
+			}
 		}
 		date, err := time.Parse(time.RFC3339, attribute(stamp, "datetime"))
 		if err != nil {

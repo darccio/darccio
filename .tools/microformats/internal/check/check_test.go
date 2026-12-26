@@ -203,18 +203,19 @@ func TestArchiveFixtureAndSemanticRegressions(t *testing.T) {
 }
 
 func TestLanguageArchivesUseTheirOwnSpokenLanguage(t *testing.T) {
-	var lines []string
-	for _, line := range strings.Split(fixture(t, "archive.html"), "\n") {
-		if !strings.Contains(line, `class="h-cite"`) {
-			lines = append(lines, line)
-		}
-	}
 	for _, tc := range []struct{ language, label string }{{"en", "in English"}, {"es", "en español"}} {
 		t.Run(tc.language, func(t *testing.T) {
 			post := examplePost()
 			post.Language = tc.language
 			post.URL = homeURL + tc.language + "/posts/example/"
 			archiveURL := homeURL + tc.language + "/posts/"
+			var lines []string
+			for _, line := range strings.Split(fixture(t, "archive.html"), "\n") {
+				if strings.Contains(line, `class="h-cite"`) && !strings.Contains(line, `class="h-cite" lang="`+tc.language+`"`) {
+					continue
+				}
+				lines = append(lines, line)
+			}
 			input := strings.Join(lines, "\n")
 			input = strings.ReplaceAll(input, `lang="ca"`, `lang="`+tc.language+`"`)
 			input = strings.Replace(input, `class="h-entry" lang="en"`, `class="h-entry" lang="`+tc.language+`"`, 1)
@@ -222,6 +223,7 @@ func TestLanguageArchivesUseTheirOwnSpokenLanguage(t *testing.T) {
 			input = strings.Replace(input, `href="https://dario.cat/en/posts/example/"`, `href="`+post.URL+`"`, 1)
 			input = strings.Replace(input, `aria-hidden="true">en</span>`, `aria-hidden="true">`+tc.language+`</span>`, 1)
 			input = strings.Replace(input, `(en anglès)`, `(`+tc.label+`)`, 1)
+			input = strings.Replace(input, `(en castellà)`, `(`+tc.label+`)`, 1)
 			doc, data := parsed(t, input, archiveURL)
 			if err := validateArchive(archiveURL, tc.language, []Post{post}, doc, data); err != nil {
 				t.Fatal(err)
@@ -229,7 +231,7 @@ func TestLanguageArchivesUseTheirOwnSpokenLanguage(t *testing.T) {
 			withCitation := strings.Replace(input, "</ul>", `<li class="h-cite"><a class="p-name u-url" href="https://www.nuvol.com/pantalles/per-al-lusions-22931">Per al·lusions</a></li></ul>`, 1)
 			doc, data = parsed(t, withCitation, archiveURL)
 			if err := validateArchive(archiveURL, tc.language, []Post{post}, doc, data); err == nil {
-				t.Fatal("existing English/Spanish archive accepted an external citation")
+				t.Fatal("archive accepted a foreign-language citation")
 			}
 		})
 	}
