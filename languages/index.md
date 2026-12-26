@@ -6,11 +6,12 @@ updated: 2026-10-11T22:53:31+02:00
 
 <h1 class="p-name">Idiomes</h1>
 
-El català és la llengua principal d'aquest web i de les pàgines personals. També hi ha una [versió en anglès](/en/) de les pàgines personals, amb el seu [arxiu d'articles en anglès](/en/posts/). També publico articles en castellà. La documentació dels [projectes de programari lliure](/projects/) és principalment en anglès.
+El català és la llengua principal d'aquest web i de les pàgines personals. També hi ha una [versió en anglès](/en/) de les pàgines personals, amb el seu [arxiu d'articles en anglès](/en/posts/). A més, publico articles en castellà. La documentació dels [projectes de programari lliure](/projects/) és principalment en anglès.
 
 Els articles es poden trobar a:
 
 - [L'arxiu general](/posts/), amb les tres llengües i una etiqueta a cada entrada.
+- [Articles en català](/posts/ca/).
 - <a href="/en/posts/" lang="en">Articles in English</a>.
 - <a href="/es/posts/" lang="es">Artículos en castellano</a>.
 

@@ -6,9 +6,9 @@ updated: 2026-10-11T15:33:14+02:00
 
 <h1 class="p-name">Ara</h1>
 
-Ara treballo en [corb.ax](https://corb.ax) i [Cocoon](/cocoon).
+Ara treballo en [corb.ax](https://corb.ax) i [Cocoon](https://github.com/darccio/cocoon).
 
-També estic posant al dia aquest web i [Zas](https://github.com/darccio/zas), el generador que faig servir. La feina inclou dates explícites als articles, publicació de Markdown, subscripcions RSS i una navegació que faci més fàcil trobar els escrits i els projectes.
+També estic revisant aquest web de dalt a baix: recuperant referències, corregint articles i millorant-ne l'accessibilitat. De passada, continuo millorant [Zas](https://github.com/darccio/zas), el generador amb què el publico.
 
 La [pàgina dels projectes](/projects/) porta al codi i a la documentació. Els articles continuen a [l'arxiu](/posts/), i les noves edicions de [Rizoma](https://rizoma.dario.cat/) són al butlletí.
 
