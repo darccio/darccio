@@ -197,6 +197,7 @@ const SEARCH_COPY = {
     duplicate: "Envia una sola cerca. Revisa la primera consulta i torna-ho a provar.",
     tooLong: "La cerca és massa llarga. Revisa els primers 160 caràcters i torna-ho a provar.",
     unsupported: "Hem tret els caràcters no admesos. Revisa la cerca i torna-ho a provar.",
+    retry: "Prova amb menys paraules o amb un terme més general.",
     browse: "Explora tot el catàleg",
     languages: { ca: "en català", en: "en anglès", es: "en castellà" },
   },
@@ -208,6 +209,7 @@ const SEARCH_COPY = {
     duplicate: "Submit one search at a time. Review the first query and try again.",
     tooLong: "Your search is too long. Review the first 160 characters and try again.",
     unsupported: "Unsupported characters were removed. Review your search and try again.",
+    retry: "Try fewer words or a broader search term.",
     browse: "Browse the full catalogue",
     languages: { ca: "in Catalan", en: "in English", es: "in Spanish" },
   },
@@ -219,6 +221,7 @@ const SEARCH_COPY = {
     duplicate: "Envía una sola búsqueda. Revisa la primera consulta y vuelve a intentarlo.",
     tooLong: "La búsqueda es demasiado larga. Revisa los primeros 160 caracteres y vuelve a intentarlo.",
     unsupported: "Hemos quitado los caracteres no admitidos. Revisa la búsqueda y vuelve a intentarlo.",
+    retry: "Prueba con menos palabras o con un término más general.",
     browse: "Explora todo el catálogo",
     languages: { ca: "en catalán", en: "en inglés", es: "en castellano" },
   },
@@ -264,6 +267,15 @@ function searchResults(index, query) {
 
 function searchRows(results, copy, language) {
   return results.map((entry) => `<li class="search-result" lang="${entry.language}" data-search-url="${escapeHTML(entry.url)}" data-search-language="${entry.language}"><h2><a class="search-result__title" href="${escapeHTML(entry.url)}">${escapeHTML(entry.title)}</a><span class="lang-tag" aria-hidden="true">${entry.language}</span><span class="visually-hidden" lang="${language}"> (${copy.languages[entry.language]})</span></h2>${entry.summary ? `<p class="search-result__summary">${escapeHTML(entry.summary)}</p>` : ""}</li>`).join("\n");
+}
+
+// Only the generated language menu carries the query. Canonical, alternate,
+// footer and recovery links must still point to the unfiltered catalogue.
+function searchLanguageLinks(html, query) {
+  const params = new URLSearchParams({ q: query });
+  return html.replace(/<nav class="site-language-nav"[^>]*>[\s\S]*?<\/nav>/, (menu) =>
+    menu.replace(/<a href="([^"]+)"/g, (link, path) =>
+      Object.hasOwn(SEARCH_LANGUAGES, path) ? `<a href="${path}?${params}"` : link));
 }
 
 function replaceRegion(html, name, replacement) {
@@ -330,12 +342,14 @@ async function search(request, env, routes, index, language) {
   const query = editable.trim();
   const results = error ? [] : searchResults(index, query);
   const status = error || (query ? (results.length ? copy.found(results.length, query) : copy.none(query)) : copy.all(results.length));
-  html = replaceRegion(html, "RESULTS", error
+  const noMatches = !error && query !== "" && results.length === 0;
+  if (!error && query) html = searchLanguageLinks(html, query);
+  html = replaceRegion(html, "RESULTS", error || noMatches
     ? `<p><a href="${url.pathname}">${copy.browse}</a></p>`
     : `<ul class="search-results">${searchRows(results, copy, language)}</ul>`);
   if (html !== null) html = replaceRegion(html, "STATUS", error
     ? `<p class="search-status" id="search-error" role="alert"><strong>${escapeHTML(error)}</strong></p>`
-    : `<p class="search-status" role="status">${escapeHTML(status)}</p>`);
+    : `<p class="search-status" role="status">${escapeHTML(status)}${noMatches ? " " + copy.retry : ""}</p>`);
   const input = 'name="q" value="" data-search-query';
   if (html === null || html.indexOf(input) < 0 || html.indexOf(input) !== html.lastIndexOf(input)) {
     return searchResponse("Search is unavailable.\n", request, 502, "text/plain", original);
@@ -344,9 +358,9 @@ async function search(request, env, routes, index, language) {
   html = html.replace(input, () => `name="q" value="${escapeHTML(query)}" ${invalid}data-search-query`);
   if (error) return searchResponse(html, request, 400, "text/html", original);
   if (qualities.markdown > qualities.html) {
-    const markdown = `# ${copy.title}\n\n${escapeMarkdown(status)}\n\n` + results.map((entry) =>
+    const body = noMatches ? `${copy.retry}\n\n[${copy.browse}](${url.pathname})\n` : results.map((entry) =>
       `## [${escapeMarkdown(entry.title)}](<${entry.url}>) (${copy.languages[entry.language]})\n\n${escapeMarkdown(entry.summary)}\n`).join("\n");
-    return searchResponse(markdown, request, 200, "text/markdown", original);
+    return searchResponse(`# ${copy.title}\n\n${escapeMarkdown(status)}\n\n${body}`, request, 200, "text/markdown", original);
   }
   return searchResponse(html, request, 200, "text/html", original);
 }

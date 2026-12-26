@@ -220,6 +220,45 @@ test("dynamic requests strip query strings and validators before fetching a comp
   assert.doesNotMatch(body, /tracking=discard/);
 });
 
+test("only valid q follows search language switches, never other links or parameters", async () => {
+  const paths = ["/search/", "/en/search/", "/es/search/"];
+  const links = paths.map((path, i) => `<a href="${path}" hreflang="${["ca", "en", "es"][i]}">Switch</a>`).join("");
+  const menu = `<nav class="site-language-nav" aria-label="Language">${links}</nav>`;
+  const htmlFor = () => shell().replace("<main>", menu + '<a href="/search/">Reset</a><main>');
+  const query = '  Lýd & Go + #1 "👩‍💻"  ';
+  for (const q of [query, "Mergo"]) {
+    const html = await (await fixture({ htmlFor }).fetch("/search/?extra=drop&q=" + encodeURIComponent(q))).text();
+    const params = new URLSearchParams({ q: q.trim() });
+    for (const path of paths) assert.ok(html.includes(`href="${path}?${params}" hreflang=`));
+    assert.ok(html.includes('<a href="/search/">Reset</a>'));
+    assert.ok(html.includes('rel="canonical" href="https://dario.cat/search/"'));
+    assert.doesNotMatch(html, /extra=drop/);
+  }
+  for (const value of ["", "+", "a&q=b", "a%00b", "x".repeat(161)]) {
+    const html = await (await fixture({ htmlFor }).fetch("/search/?q=" + value, { Accept: "text/html" })).text();
+    assert.ok(html.includes(menu));
+  }
+});
+
+test("no matches offer localized guidance and a clean catalogue link in HTML and Markdown", async () => {
+  for (const [path, retry, browse] of [
+    ["/search/", "Prova amb menys paraules", "Explora tot el catàleg"],
+    ["/en/search/", "Try fewer words", "Browse the full catalogue"],
+    ["/es/search/", "Prueba con menos palabras", "Explora todo el catálogo"],
+  ]) {
+    for (const accept of ["text/html", "text/markdown"]) {
+      const response = await fixture().fetch(path + "?q=zzqxx", { Accept: accept });
+      assert.equal(response.status, 200);
+      const body = await response.text();
+      assert.ok(body.includes(retry));
+      assert.ok(body.includes(accept === "text/html" ? `<a href="${path}">${browse}</a>` : `[${browse}](${path})`));
+      assert.doesNotMatch(body, /aria-invalid|<ul/);
+    }
+    const catalogue = await (await fixture().fetch(path + "?q=")).text();
+    assert.ok(!catalogue.includes(retry));
+  }
+});
+
 test("HTML results retain the clean canonical search URL", async () => {
   const response = await fixture().fetch("/en/search/?q=mergo&from=one");
   assert.match(await response.text(), /<link rel="canonical" href="https:\/\/dario.cat\/en\/search\/">/);
