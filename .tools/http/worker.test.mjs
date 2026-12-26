@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { acceptQualities, createWorker } from "./worker.mjs";
 
@@ -42,6 +43,25 @@ function staticResponse(request, body, type = "text/html; charset=utf-8", extra 
     },
   });
 }
+
+test("the two extensionless licences are served as readable UTF-8 text", async () => {
+  const rules = await readFile(new URL("../../_headers", import.meta.url), "utf8");
+  const worker = createWorker(routes);
+  for (const path of ["/LICENSE", "/LICENSE-CODE"]) {
+    const rule = rules.split(/\r?\n\r?\n/).find((block) => block.split(/\r?\n/)[0] === path);
+    assert.ok(rule, `missing Pages rule for ${path}`);
+    const type = rule.match(/^\s+Content-Type: (.+)$/im)?.[1];
+    assert.equal(type, "text/plain; charset=utf-8");
+    const { env } = assets((request) => staticResponse(request, "Llicència", type));
+    for (const method of ["GET", "HEAD"]) {
+      const response = await worker.fetch(new Request("https://preview.example" + path, { method }), env);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("Content-Type"), type);
+      assert.equal(response.headers.get("Content-Disposition"), null);
+      assert.equal(await response.text(), method === "HEAD" ? "" : "Llicència");
+    }
+  }
+});
 
 test("historical contact links redirect to the full contact page on the same host", async () => {
   const worker = createWorker({ ...routes, "/contact/": routes["/about/"] });
