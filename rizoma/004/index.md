@@ -38,7 +38,14 @@ Química, investigadora i divulgadora científica, s'ha passat per El Sentido de
 
 ## Xarxes socials o tele brossa al nostre gust?
 
-<p><img src="https://i.imgur.com/qa4PwXY.png" alt="Enquesta: «Començo a plantejar-me si amb les xarxes socials no hem democratitzat la producció de mitjans de comunicació, perquè tothom pot emetre i opinar, sinó la televisió brossa amb el nostre gust particular. Què en penses?» Sí: 50 %; No: 8,3 %; Dóna'm mandanga i calla: 25 %; NS/NC: 16,7 %." width="593" height="477" loading="lazy" decoding="async"></p>
+Començo a plantejar-me si amb les xarxes socials no hem democratitzat la producció de mitjans de comunicació, perquè tothom pot emetre i opinar, sinó la televisió brossa amb el nostre gust particular.
+
+Què en penses?
+
+- Sí: 50 %
+- No: 8,3 %
+- Dóna'm mandanga i calla: 25 %
+- NS/NC: 16,7 %
 
 Crec que les xarxes socials van néixer amb una concepció del consum d'informació més pròpia del menjar brossa. Seguint la idea del "slow food", potser també hem d'optar per les "slow networks". Els butlletins com aquest poden ser una manera de canviar-ho.
 

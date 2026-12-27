@@ -254,3 +254,14 @@ at `2026-12-27T13:10:37Z` and stored unchanged as
 `77f94b36888ed3088d777545afd378ee97daa713f5631b7ea7d346593aba1995`).
 It replaces the availability note with a descriptive alternative. The issue's
 original publication date, path and syndication identities are unchanged.
+
+## Rizoma media review (T33 · ART-024 and ART-025)
+
+- [#002](../rizoma/002/index.md): replaced the Imgur rendering of the three
+  arrows with the public-domain [Commons version](https://commons.wikimedia.org/wiki/File:Drei_Pfeile.svg)
+  by Wojsław Brożyna. This is a substitute, not an assertion of identical
+  provenance. The 960 × 961 PNG preview was flattened on white for contrast
+  in both themes and stored as `static/images/rizoma-002-tres-fletxes.png`.
+- [#004](../rizoma/004/index.md): transcribed the author's Twitter poll from
+  the original screenshot as text and a list. Preserve the wording and four
+  percentages; neither vote counts nor voter identities were inferred.

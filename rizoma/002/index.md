@@ -85,7 +85,10 @@ Hem de decréixer, però això no vol dir perdre condicions materials. Haurem de
 
 Lligat amb tot l'anterior, cada cop m'agrada més [aquest símbol](https://ca.wikipedia.org/wiki/Drei_Pfeile) com icona del que penso, resignificant-lo com la lluita contra el capitalisme, el feixisme i la fallida climàtica. Crec que recuperar-lo és portar al segle XXI uns valors necessaris per salvar el planeta i garantir el nostre futur i el de les següents generacions.
 
-<p><img src="https://i.imgur.com/i4HKQy2.png" alt="Símbol de les tres fletxes: tres fletxes negres paral·leles orientades cap avall i a l’esquerra, dins d’un cercle." width="768" height="768" loading="lazy" decoding="async"></p>
+<figure>
+<img src="/static/images/rizoma-002-tres-fletxes.png" alt="Símbol de les tres fletxes: tres fletxes negres paral·leles orientades cap avall i a l’esquerra, dins d’un cercle." width="960" height="961" loading="lazy" decoding="async">
+<figcaption>Les tres fletxes. Versió de Wojsław Brożyna, de domini públic, via <a href="https://commons.wikimedia.org/wiki/File:Drei_Pfeile.svg">Wikimedia Commons</a>.</figcaption>
+</figure>
 
 Ho fem per nosaltres. Ho fem pels qui vindran.
 
