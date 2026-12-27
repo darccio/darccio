@@ -47,7 +47,8 @@
     },
     {
       "path": "/es/posts/introduccion-organizaciones-liquidas/",
-      "publishedAt": "2013-07-02T10:00:39+02:00"
+      "publishedAt": "2013-07-01T23:50:32+02:00",
+      "correctPublishedAt": true
     },
     {
       "path": "/es/posts/pequena-reflexion/",
@@ -55,7 +56,8 @@
     },
     {
       "path": "/es/posts/tejiendo-el-cambio/",
-      "publishedAt": "2013-10-18T22:28:00-04:00"
+      "publishedAt": "2013-10-18T18:28:00-04:00",
+      "correctPublishedAt": true
     },
     {
       "path": "/es/posts/un-nuevo-camino/",

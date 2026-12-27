@@ -112,7 +112,7 @@ the Spanish HTML response has SHA-256
 The article bodies are omitted from this evidence record; source links,
 identifying fields and response hashes document the findings.
 
-## Owner-adopted Spanish timestamp, 2026-10-12
+## Owner-adopted Spanish timestamp, 2026-10-12 (superseded by ART-062)
 
 When asked for the remaining Spanish clock time and timezone, the owner
 explicitly instructs: **"Assume the same timestamp"**, referring to the recovered
@@ -236,9 +236,35 @@ HTML before parsing; the capture links include the original source URLs.
 | [es/posts/manifiesto-acampada-sol](../es/posts/manifiesto-acampada-sol/index.md) | `2011-05-19T18:19:00-04:00` | [`2011-05-19T20:19:00+02:00`](charset=UTF-8) | 2026-12-27T11:38:43Z | `ee682875df6e23ea2f2b8cdcb8a0000dab2e77f0055d35075b4de0d46dbe0db1` |
 
 The original blog evidence does not establish how the older offsets entered
-the site. Do not apply a blanket timezone shift. The separate date reviews
-for the Spanish liquid-organizations article and Tejiendo el cambio remain
-open; neither configured instant changes here.
+the site. Do not apply a blanket timezone shift. The two dates left open
+during the Blogger review were resolved separately below.
+
+## Spanish RSS corrections, 2026-12-27 (T33 · ART-062 and ART-063)
+
+The owner approved these two corrections to previously syndicated articles.
+Keep the existing Standard.site keys and historical backfill receipts. Retire
+each one-off `correctPublishedAt` flag only after verifying the published record.
+
+- **Introducción a las organizaciones líquidas.** All three ThinkShip feeds
+  date Spanish post 829 to `2013-07-01T21:50:32Z` (`2013-07-01T23:50:32+02:00`).
+  The original prose and initial `date_created` agree on July 1 but do not
+  establish a clock. The HTML displays July 2 for reasons still unknown.
+  Restore the original creation day and use the Spanish RSS instant instead
+  of the assumed `2013-07-02T10:00:39+02:00`, which belongs to the English
+  translation (post 848). The English dates are unchanged.
+- **Tejiendo el cambio.** Both Tumblr feeds date post 64423177905 to
+  `2013-10-18T18:28:00-04:00`, equivalent to `2013-10-18T22:28:00Z`.
+  Replace `2013-10-18T22:28:00-04:00` in both date fields. The earlier
+  value in the inventory above represents an instant four hours later.
+  The cause of the discrepancy is unknown.
+
+| Archived feed | Retrieved (UTC) | Response SHA-256 |
+| --- | --- | --- |
+| [ThinkShip 20130709224708](https://web.archive.org/web/20130709224708id_/http://thinkship.cc/feed/) | 2026-12-27T11:37:50Z | `e8735f4bb9a1d0171303bc72b8fb266d33f4ece696f88f0c81c9e2adf396a93c` |
+| [ThinkShip 20131104044706](https://web.archive.org/web/20131104044706id_/http://thinkship.cc/feed/) | 2026-12-27T10:37:08Z | `94d50efe1e723d866b0deebf0b08c5ce37eccb6d3333a6c655aedb8fce71d4c2` |
+| [ThinkShip 20141225154942](https://web.archive.org/web/20141225154942id_/http://thinkship.cc/feed/) | 2026-12-27T10:38:07Z | `8d853169923c0ecc9754e6ab0f1a6ea50f38a945b27c98af31bc185b0f794c15` |
+| [Tumblr 20140106073134](https://web.archive.org/web/20140106073134id_/http://dario.im/rss) | 2026-12-27T11:58:12Z | `3c455418f62820844cb8e9a2390680e167980730beb068ce6195a14094333cff` |
+| [Tumblr 20140518090451](https://web.archive.org/web/20140518090451id_/http://dario.im/rss) | 2026-12-27T11:58:12Z | `d4a9832b4a2852cbac33b37b03591a33f47f86cef56ebdb138588434b99bd5d6` |
 
 ## Rizoma #001 photograph, 2026-12-27 (T33 · ART-022)
 

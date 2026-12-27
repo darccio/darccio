@@ -1,8 +1,9 @@
 <!--
 tags: [ "politics" ]
-date_created: "2013-10-18T22:28:00-04:00"
+date_created: "2013-10-18T18:28:00-04:00"
 article: true
-date: "2013-10-18T22:28:00-04:00"
+date: "2013-10-18T18:28:00-04:00"
+date_source: "Original Tumblr RSS, post 64423177905 (ART-063)."
 date_precision: instant
 summary: "Una propuesta para conectar presencialmente a personas que buscan un cambio social y construir confianza sin imponer una única vía de acción política."
 language: es
