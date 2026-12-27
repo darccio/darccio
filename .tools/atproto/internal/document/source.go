@@ -213,8 +213,6 @@ func loadSources(root string) (map[string]source, error) {
 				s.Reason = "publication timestamp precision unresolved"
 			case s.date.IsZero():
 				s.Reason = "publication timestamp unresolved"
-			case s.date.Before(time.Date(2013, 1, 1, 0, 0, 0, 0, time.UTC)):
-				s.Reason = "before reviewed archive cutoff (2013)"
 			}
 			if s.Reason != "" {
 				s.Eligible = false

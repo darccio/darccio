@@ -11,7 +11,7 @@ The [original approved record preview](../.tools/atproto/review/backfill-preview
 
 Future allowlist changes require review before merge: the existing workflow automatically applies the merged selection after a successful current-main production deploy, then opens a separate PR with publicly verified document URIs. Relays and indexers can retain public copies; reverting the allowlist does not remove already published records.
 
-The source inventory contains 34 local articles: 26 approved publications, seven articles before the 2013 cutoff and one draft. The published selection contains 11 Catalan, eight Spanish and seven English documents; maintained language versions remain separate documents under one publication. Eligibility alone still grants no approval for future additions.
+The original T30 inventory contained 34 local articles: 26 approved publications, seven articles before the initial 2013 cutoff and one draft. The published selection contains 11 Catalan, eight Spanish and seven English documents; maintained language versions remain separate documents under one publication. Eligibility alone still grants no approval for future additions.
 
 ## Approved publishing scope
 
@@ -56,7 +56,9 @@ These 26 articles are sorted newest first and match the approved allowlist and v
 
 ## Excluded sources
 
-The three formerly partial-date articles are now eligible following the T04 source recovery and owner instructions above. Seven pre-2013 articles remain outside the existing reviewed cutoff. The existing Delete Facebook #3 URL remains available but its draft flag prevents syndication.
+This table records the original T30 exclusions. On 27 December 2026 the owner retired the year cutoff (T33, ART-012). The seven historical articles can now be reviewed individually. This does not add them to the allowlist.
+
+The three formerly partial-date articles are now eligible following the T04 source recovery and owner instructions above. The existing Delete Facebook #3 URL remains available but its draft flag prevents syndication.
 
 | Article | Known publication timestamp | Source | Exclusion |
 | --- | --- | --- | --- |

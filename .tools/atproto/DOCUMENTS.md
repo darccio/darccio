@@ -53,8 +53,10 @@ reviewed exact publication instant. For example, the shape is:
 This example is not an approval. Review the actual source and publication
 provenance before editing the allowlist. `date_created` alone is not proof of a
 publication instant. Missing timezone or day-only precision remains unresolved;
-the tool never supplies an invented clock time or offset. Articles before 2013,
-drafts, private pages, and pages with `publish:false`, `feed:false` or
+the tool never supplies an invented clock time or offset. The initial 2013
+backfill boundary is not an eligibility rule. Older articles require the same
+individual path and timestamp review as new ones. Drafts, private pages, and
+pages with `publish:false`, `feed:false` or
 `atproto:false` cannot be approved. Delete Facebook #3 retains its existing site
 URL and remains excluded.
 

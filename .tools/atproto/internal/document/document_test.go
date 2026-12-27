@@ -511,14 +511,41 @@ func TestCandidateDiscoveryNeverApprovesAndSkipsPrivateDirectories(t *testing.T)
 	if len(plan.Documents) != 0 || len(plan.Candidates) != 2 || len(f.events) != 0 {
 		t.Fatal("candidate discovery accessed private sources or network")
 	}
+	found := false
 	for _, candidate := range plan.Candidates {
-		if candidate.Path == "/posts/old/" && candidate.Eligible {
-			t.Fatal("pre-2013 candidate marked eligible")
+		if candidate.Path == "/posts/old/" {
+			found = true
+			if !candidate.Eligible || candidate.PublishedAt != "2010-01-02T00:00:00Z" {
+				t.Fatalf("historical candidate lost eligibility or original date: %+v", candidate)
+			}
 		}
+	}
+	if !found {
+		t.Fatal("missing historical candidate")
 	}
 	options.Apply = true
 	if _, err := Run(context.Background(), f, options); err == nil {
 		t.Fatal("candidate discovery could be applied")
+	}
+}
+
+func TestHistoricalArticleRequiresExactApproval(t *testing.T) {
+	options := fixture(t)
+	const path = "/posts/old/"
+	const date = "2011-07-31T23:16:00+02:00"
+	articleFixture(t, options.Root, path, date, "Old article", "")
+	f := fake()
+	if docs := run(t, f, options).Documents; len(docs) != 1 || docs[0].Path != "/posts/example/" {
+		t.Fatal("unapproved historical article changed the plan")
+	}
+	approve(t, options.Root, Approval{Path: path, PublishedAt: initialDate})
+	if _, err := Run(context.Background(), f, options); err == nil {
+		t.Fatal("accepted a different publication date")
+	}
+	approve(t, options.Root, Approval{Path: path, PublishedAt: date})
+	docs := run(t, f, options).Documents
+	if len(docs) != 1 || docs[0].Path != path || docs[0].Record["publishedAt"] != date || len(f.events) != 0 {
+		t.Fatal("historical dry-run did not preserve the approved instant offline")
 	}
 }
 
