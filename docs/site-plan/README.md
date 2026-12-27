@@ -4,7 +4,7 @@ publish: false
 
 # Site implementation plan
 
-**1 in progress · 4 queued · 33 delivered.** Reconciled through production revision `e545880`. The [task index](#task-index) retains the original T00–T32 milestones and their acceptance and rollback instructions. Historical review notes are not current status.
+**34 delivered · 4 queued · 0 in progress.** Reconciled through production revision `4f1d710`. The [task index](#task-index) retains delivered milestones and their acceptance and rollback instructions. Historical review notes are not current status.
 
 [Decisions](DECISIONS.md) records D1–D17. [Audit facts](../HANDOFF-FACTS.md) contains timestamped live and repository evidence. [Progress](PROGRESS.md) records actual commits, PRs and remaining work; a completed review does not mean an implemented task.
 
@@ -12,8 +12,7 @@ publish: false
 
 | Task | Status | Next step |
 | --- | --- | --- |
-| [T36 · Page-by-page UI review](tasks/T36.md) | In progress | Reconcile the route register with deployed fixes. Check footnotes, backlinks and rendering artifacts; record exclusions. |
-| [T37 · Hosting independence](tasks/T37.md) | Queued | Inventory production HTTP, search and deployment behavior before comparing hosts. DNS changes are separate. |
+| [T37 · Hosting independence](tasks/T37.md) | Queued | Next: inventory production HTTP, search, automated-reader access and deployment behavior before comparing hosts. DNS changes are separate. |
 | [T33 · Historical articles](tasks/T33.md) | Queued | Inventory original URLs, archives, rights and provenance before importing anything. |
 | [T34 · Social posts and threads](tasks/T34.md) | Queued after T33 | Reuse the recovery process for Facebook, Twitter and Bluesky. Keep raw exports private. |
 | [T35 · Hemeroteca](tasks/T35.md) | Queued independently | Expand `/references/` with verified coverage, interviews and profiles about Dario. |
@@ -81,7 +80,7 @@ flowchart LR
 ## Task index
 
 <details>
-<summary>Delivered milestones T00–T32 · dependencies and evidence</summary>
+<summary>Delivered milestones T00–T32 and T36 · dependencies and evidence</summary>
 
 | Task | Work | Repository | Depends on | Current status |
 | --- | --- | --- | --- | --- |
@@ -118,6 +117,7 @@ flowchart LR
 | [T30](tasks/T30.md) | Backfill approved posts | site | T29, T27, T28 | Complete; PR #24 approvals, PR #25 production links, reader samples and zero-write rerun verified |
 | [T31](tasks/T31.md) | Verify agreement across publishing formats | site | T11, T15, T19, T27 | Mandatory offline consistency gate deployed and passing |
 | [T32](tasks/T32.md) | Document and release the finished features | site+zas | T05, T11, T21, T29, T02, T31 | Docs and v0.0.9 release delivered; v0.0.10 subsequently adopted in #40 |
+| [T36](tasks/T36.md) | Review and polish the website item by item | site + Mergo docs | T02, T09, T16, T17, T24, T31 | Delivered at `4f1d710`; eight rounds, 52 decisions, [production audit](PROGRESS.md#t36-production-acceptance) 19/20 |
 
 </details>
 

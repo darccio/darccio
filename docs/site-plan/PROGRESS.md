@@ -4,16 +4,22 @@ publish: false
 
 # Site implementation progress
 
-## Current delivery record through `e545880`
+## Current delivery record through `4f1d710`
 
-See the [roadmap](README.md#open-work) for active tasks and maintenance. T00–T32 have shipped. T36 remains open; T33, T34, T35 and T37 are queued. The dated notes below describe their own revisions, not today's backlog.
+See the [roadmap](README.md#open-work) for maintenance and the four queued tasks: T37, T33, T34 and T35. T00–T32 and T36 have shipped. The historical notes below describe their own revisions, not today's backlog.
 
 - **T06, T09, T23:** Bilingual defaults shipped in `cb6afe2` (#36). Zas v0.0.10 was adopted in `6b17a20` (#40), followed by generated archives in `202146e` (#42). Multilingual GET search and experimental WebMCP forms merged in `8d50fd1` (#43). Ordinary search does not require JavaScript.
 - **T36 · `8d50fd1..15195bc`:** Product and design guidance, navigation, documentation, archives, project links, recent writing and contact changes shipped. Production checks included 13 routes and no-JavaScript installation instructions.
 - **T36 · `15195bc..23e9018`:** Multilingual 404 recovery, language and navigation corrections, font stability and responsive media addressed ten audit findings. The follow-up audit covered 98 pages in light and dark modes and identified three additional issues.
 - **T36 · `23e9018..e545880`:** Search validation and localized recovery (`76c5729`), article semantics (`2deff82`) and Spanish navigation wrapping (`e545880`) passed targeted production checks on [deployment 6f408aaa](https://6f408aaa.da-rio-hn.pages.dev/). All seven Go imports passed. The draft remained out of RSS. This was not a new full audit score.
 
-The T36 audits excluded CV material. Detailed Impeccable reports remain local and ignored. The route and finding register, footnote review and outstanding verification limits are tracked in [T36](tasks/T36.md). No hosting migration has started.
+## T36 production acceptance
+
+**27 December 2026 · Delivered.** After eight review rounds and 52 owner decisions, the [isolated preview](https://aa4261c8.da-rio-hn.pages.dev/) and [production deployment](https://ea2b8316.da-rio-hn.pages.dev/) both served `4f1d710`. The public changelog confirmed the [26-commit release](https://github.com/darccio/darccio/compare/d241c97...4f1d710). [Mergo #349](https://github.com/darccio/mergo/pull/349) corrected the installation and migration guides; [site #49](https://github.com/darccio/darccio/pull/49) adopted the immutable revision before the final release.
+
+- The guarded build and full suite passed, including 43 HTTP tests and 26 verified Standard.site documents. All 55 RSS identities, links and dates stayed unchanged. Seven Go imports passed live.
+- The production audit scored **19/20**: accessibility 3/4; performance, theming, responsive design and implementation integrity 4/4 each. No blocking or major findings. The pre-existing Cloudflare 1010 response for some automated requests is a [T37 investigation](tasks/T37.md#evidence-and-inventory-first), not a T36 regression. No migration or policy change has started.
+- See [T36 acceptance](tasks/T36.md#production-acceptance) for scope and limits. The private evidence directory is `.impeccable/audit/t36-c3038db/`: `acceptance-9462985/register.md` covers UX-001–049, `final-fixes/` and `mergo-349/` cover UX-050–052, and `production-4f1d710/report.md` records live verification. These files are local, ignored and not published.
 
 ## Historical notes and receipts
 
