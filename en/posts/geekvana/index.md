@@ -1,8 +1,9 @@
 <!--
 tags: [ "digital clutter", "minimalism" ]
-date_created: "2009-11-04T22:18:00-05:00"
+date_created: "2009-11-04T23:18:00+01:00"
 article: true
-date: "2009-11-04T22:18:00-05:00"
+date: "2009-11-04T23:18:00+01:00"
+date_source: "Original blog.dario.im publication timestamp (ART-015)."
 date_precision: instant
 summary: "A personal list of habits for reducing digital clutter and improving focus, from simplifying and using reminders to avoiding multitasking."
 language: en

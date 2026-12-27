@@ -1,8 +1,9 @@
 <!--
 tags: [ "15M" ]
-date_created: "2011-05-19T18:19:00-04:00"
+date_created: "2011-05-19T20:19:00+02:00"
 article: true
-date: "2011-05-19T18:19:00-04:00"
+date: "2011-05-19T20:19:00+02:00"
+date_source: "Original blog.dario.im publication timestamp (ART-015)."
 date_precision: instant
 summary: "El manifiesto de Acampada Sol presenta un movimiento independiente de partidos que reclama un cambio social pacífico centrado en la dignidad y la solidaridad."
 language: es

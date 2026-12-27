@@ -1,8 +1,9 @@
 <!--
 tags: [ "facebook", "social networks" ]
-date_created: "2010-05-19T22:01:00-04:00"
+date_created: "2010-05-20T23:28:00+02:00"
 article: true
-date: "2010-05-19T22:01:00-04:00"
+date: "2010-05-20T23:28:00+02:00"
+date_source: "Original blog.dario.im publication timestamp (ART-015)."
 date_precision: instant
 summary: "Traducció d'una carta de Matthew Pherigo sobre els canvis de privacitat de Facebook de 2010 i les opcions per limitar-hi l'exposició de dades personals."
 language: ca

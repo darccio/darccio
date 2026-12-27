@@ -6,7 +6,7 @@ publish: false
 
 This private record documents the source evidence used for the 34 local article comments in T04: 33 public article candidates and the already-live draft at `/posts/delete-facebook-3/`. The initial evidence is each article's existing leading-comment `date_created` value, captured before the metadata edit; dated follow-ups below record additional primary evidence and owner confirmations. No date is derived from Git, archive year headings, report examples, image files, build times or inferred location.
 
-**Current status, 2026-10-12:** Ruby/Go's offset is owner-confirmed and the
+**T04 status, 2026-10-12:** Ruby/Go's offset is owner-confirmed and the
 English liquid-organizations timestamp is recovered from the original RSS.
 The owner explicitly instructs using the English translation's timestamp for
 the Spanish post; its clock time is an adopted assumption, not recovered
@@ -209,3 +209,33 @@ The translation preserves the six article paragraphs and adds a short source
 credit. It has no image or canonical override; the normal site canonical is
 `https://dario.cat/posts/democracia-en-venda/`. The Standard.site reviewed
 allowlist is unchanged.
+
+## Blogger publication dates, 2026-12-27 (T33 · ART-015)
+
+The owner approved restoring the original publication instants of these seven
+posts. Each saved Blogger page links to its own permalink and provides a
+machine-readable timestamp in the post's published element. The dates apply to
+Dario's publication of each post, not the creation of incorporated third-party
+works. The two Facebook translations were published separately. Archive capture
+and retrieval dates are not publication dates.
+
+Both `date_created` and `date` use the Blogger value. The initial inventory
+above and the T30 backfill review retain the prior values. Keep canonical URLs
+and feed GUIDs unchanged. These sources are not in the Standard.site allowlist.
+Raw HTML remains outside the repository. Digests below cover the retrieved
+HTML before parsing; the capture links include the original source URLs.
+
+| Local source | Previous timestamp | Blogger timestamp | Retrieved (UTC) | Archived HTML SHA-256 |
+| --- | --- | --- | --- | --- |
+| [en/posts/deciwave](../en/posts/deciwave/index.md) | `2009-10-29T21:57:00-04:00` | [`2009-10-29T22:57:00+01:00`](charset=UTF-8) | 2026-12-27T11:38:32Z | `d745d4ff406d85743fdb8df730e53ea8d5c9d77b62ea822c5243fd2d7b6140a0` |
+| [en/posts/geekvana](../en/posts/geekvana/index.md) | `2009-11-04T22:18:00-05:00` | [`2009-11-04T23:18:00+01:00`](charset=UTF-8) | 2026-12-27T11:38:32Z | `ccbc5143d560e67df1e68161df113ac9b9735629a479cb120db3e567b8a4d25f` |
+| [es/posts/diez-cosas-no-deberias-hacer-en-facebook](../es/posts/diez-cosas-no-deberias-hacer-en-facebook/index.md) | `2009-11-23T19:34:00-05:00` | [`2009-11-23T20:34:00+01:00`](charset=UTF-8) | 2026-12-27T11:38:32Z | `a4231eda03bdf02dd654ed52ac665885192f8405d69134f776b99f415951173f` |
+| [es/posts/porque-deberias-temer-facebook](../es/posts/porque-deberias-temer-facebook/index.md) | `2010-05-19T22:01:00-04:00` | [`2010-05-20T00:01:00+02:00`](charset=UTF-8) | 2026-12-27T11:38:32Z | `d9fe11c4aab3d4b8be657521db4cad604d02c6b199160dd9c44ea9f355ad0875` |
+| [posts/perque-temer-facebook](../posts/perque-temer-facebook/index.md) | `2010-05-19T22:01:00-04:00` | [`2010-05-20T23:28:00+02:00`](charset=UTF-8) | 2026-12-27T11:38:32Z | `43678dce4d1835723b940cf6b3af62e5450055b787b10b875aae125ff501b779` |
+| [es/posts/manifiesto-red-neutral](../es/posts/manifiesto-red-neutral/index.md) | `2010-11-30T17:47:00-05:00` | [`2010-11-30T18:47:00+01:00`](charset=UTF-8) | 2026-12-27T11:38:43Z | `ccedf6183517521b12e173a0a50af59f92fc19eec4d392adc3fe2462e7e1c816` |
+| [es/posts/manifiesto-acampada-sol](../es/posts/manifiesto-acampada-sol/index.md) | `2011-05-19T18:19:00-04:00` | [`2011-05-19T20:19:00+02:00`](charset=UTF-8) | 2026-12-27T11:38:43Z | `ee682875df6e23ea2f2b8cdcb8a0000dab2e77f0055d35075b4de0d46dbe0db1` |
+
+The original blog evidence does not establish how the older offsets entered
+the site. Do not apply a blanket timezone shift. The separate date reviews
+for the Spanish liquid-organizations article and Tejiendo el cambio remain
+open; neither configured instant changes here.

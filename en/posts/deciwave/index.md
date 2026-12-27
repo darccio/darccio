@@ -1,8 +1,9 @@
 <!--
 tags: [ "social networks", "google wave" ]
-date_created: "2009-10-29T21:57:00-04:00"
+date_created: "2009-10-29T22:57:00+01:00"
 article: true
-date: "2009-10-29T21:57:00-04:00"
+date: "2009-10-29T22:57:00+01:00"
+date_source: "Original blog.dario.im publication timestamp (ART-015)."
 date_precision: instant
 summary: "Introducing Deciwave, a Google Wave robot that embeds music players from GoEar, Jamendo and The Sixty One using shared links."
 language: en
