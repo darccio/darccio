@@ -4,9 +4,16 @@ publish: false
 
 # Site implementation progress
 
-## Current delivery record through `4f1d710`
+## Current work
 
-See the [roadmap](README.md#open-work) for maintenance and the four queued tasks: T37, T33, T34 and T35. T00–T32 and T36 have shipped. The historical notes below describe their own revisions, not today's backlog.
+T00–T32 and T36 have shipped. The [roadmap](README.md#open-work) prioritizes T33, then T35, T34 and T37. [T38](tasks/T38.md) is a separate, unscheduled preservation task.
+
+- **T33 · local review:** Discovery and source review are in progress. Local checkpoints cover historical Standard.site eligibility (`f871e3f`), seven original timestamps (`62ee292`) and the restored Rizoma photograph (`f434f67`). The retired-host redirect preparation (`bc63759`) is inactive; the owner declined activation. No new historical articles or external approvals have been published.
+- **T38 · planning only:** Inventory and private preservation precede any decision to redistribute software or link it from the site.
+
+## Production delivery through `3311718`
+
+T36 was formally closed in `3311718` following production acceptance at `4f1d710`. The historical notes below describe their own revisions, not today's backlog.
 
 - **T06, T09, T23:** Bilingual defaults shipped in `cb6afe2` (#36). Zas v0.0.10 was adopted in `6b17a20` (#40), followed by generated archives in `202146e` (#42). Multilingual GET search and experimental WebMCP forms merged in `8d50fd1` (#43). Ordinary search does not require JavaScript.
 - **T36 · `8d50fd1..15195bc`:** Product and design guidance, navigation, documentation, archives, project links, recent writing and contact changes shipped. Production checks included 13 routes and no-JavaScript installation instructions.

@@ -4,7 +4,7 @@ publish: false
 
 # Site implementation plan
 
-**34 delivered · 4 queued · 0 in progress.** Reconciled through production revision `4f1d710`. The [task index](#task-index) retains delivered milestones and their acceptance and rollback instructions. Historical review notes are not current status.
+**34 delivered · 4 queued · 1 in progress.** T33 is in local review. Production delivery is recorded through `3311718`. The [task index](#task-index) retains delivered milestones and their acceptance and rollback instructions. Historical review notes are not current status.
 
 [Decisions](DECISIONS.md) records D1–D17. [Audit facts](../HANDOFF-FACTS.md) contains timestamped live and repository evidence. [Progress](PROGRESS.md) records actual commits, PRs and remaining work; a completed review does not mean an implemented task.
 
@@ -12,10 +12,11 @@ publish: false
 
 | Task | Status | Next step |
 | --- | --- | --- |
-| [T37 · Hosting independence](tasks/T37.md) | Queued | Next: inventory production HTTP, search, automated-reader access and deployment behavior before comparing hosts. DNS changes are separate. |
-| [T33 · Historical articles](tasks/T33.md) | Queued | Inventory original URLs, archives, rights and provenance before importing anything. |
-| [T34 · Social posts and threads](tasks/T34.md) | Queued after T33 | Reuse the recovery process for Facebook, Twitter and Bluesky. Keep raw exports private. |
-| [T35 · Hemeroteca](tasks/T35.md) | Queued independently | Expand `/references/` with verified coverage, interviews and profiles about Dario. |
+| [T33 · Historical articles](tasks/T33.md) | In progress | Reconcile the private inventory, rights and original dates before reviewing local imports. |
+| [T35 · Hemeroteca](tasks/T35.md) | Queued | Expand `/references/` with verified coverage, interviews and profiles about Dario. |
+| [T34 · Social posts and threads](tasks/T34.md) | Queued | Reuse the recovery process for selected public contributions. Keep raw exports private. |
+| [T37 · Hosting independence](tasks/T37.md) | Queued | After content recovery, inventory production HTTP, search, automated-reader access and deployment behavior. DNS changes are separate. |
+| [T38 · Historical software preservation](tasks/T38.md) | Queued, unscheduled | Verify historical projects, licences and archive integrity separately from article recovery. |
 
 ## Recurring maintenance
 
