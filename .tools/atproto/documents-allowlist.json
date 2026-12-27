@@ -75,7 +75,8 @@
     },
     {
       "path": "/posts/manifest-assemblees-constituents-contrapoder/",
-      "publishedAt": "2014-11-26T08:08:46+01:00"
+      "publishedAt": "2014-11-26T09:08:46+01:00",
+      "correctPublishedAt": true
     },
     {
       "path": "/posts/pseudo-estat/",

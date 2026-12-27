@@ -265,3 +265,19 @@ original publication date, path and syndication identities are unchanged.
 - [#004](../rizoma/004/index.md): transcribed the author's Twitter poll from
   the original screenshot as text and a list. Preserve the wording and four
   percentages; neither vote counts nor voter identities were inferred.
+
+## Manifest publication correction (T33 · ART-029)
+
+The [original article](https://web.archive.org/web/20141214001743id_/https://medium.com/@im_dario/manifest-per-les-assemblees-constituents-com-contrapoder-1b1837e9fa2b)
+and archived author profiles from 2014 and 2019 agree on Medium's
+`firstPublishedAt`: `1416989326081` ms, or `2014-11-26T08:08:46.081Z`.
+The original article capture retrieved 2026-12-27T14:09:20Z has SHA-256
+`22dbd73ef8748818a873f0bc574c966d321e108812ea00a2443f56d72eccfcb1`.
+
+The Hugo import (`b6b425d`) and original backfill used
+`2014-11-26T08:08:46+01:00`. The owner approved
+`2014-11-26T09:08:46+01:00` at site precision. Preserve the original
+backfill receipts, canonical URL, RSS GUID and mapped Standard.site key
+`3ccrqthnaw2dl`. The correction flag applies only to this path. After an
+authorized publication and verified readback, remove the flag in a separate
+review. No other historical timestamps are corrected by inference.

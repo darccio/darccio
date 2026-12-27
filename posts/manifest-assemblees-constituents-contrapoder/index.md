@@ -1,8 +1,9 @@
 <!--
 tags: [ "politics", "catalonia" ]
-date_created: "2014-11-26T08:08:46+01:00"
+date_created: "2014-11-26T09:08:46+01:00"
 article: true
-date: "2014-11-26T08:08:46+01:00"
+date: "2014-11-26T09:08:46+01:00"
+date_source: "Medium firstPublishedAt, to whole seconds (ART-029)."
 date_precision: instant
 summary: "Manifest que proposa assemblees constituents obertes i participatives com a contrapoder popular per construir un nou Estat des de baix."
 language: ca
