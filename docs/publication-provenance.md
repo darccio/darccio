@@ -239,3 +239,18 @@ The original blog evidence does not establish how the older offsets entered
 the site. Do not apply a blanket timezone shift. The separate date reviews
 for the Spanish liquid-organizations article and Tejiendo el cambio remain
 open; neither configured instant changes here.
+
+## Rizoma #001 photograph, 2026-12-27 (T33 · ART-022)
+
+Dario confirmed he took the photograph of Cobi. The original Twitter image
+returned 404, but the [Substack edition](https://rizoma.dario.cat/p/rizoma-001)
+and its RSS feed preserved the photograph under the same closing section
+with the alt text “Estàtua de Cobi”. The [archived site edition](https://web.archive.org/web/20231205120824id_/https://dario.cat/rizoma/001/)
+confirms its placement, not the original Twitter bytes.
+
+The [recovered JPEG](https://substack-post-media.s3.amazonaws.com/public/images/129f98fe-33ee-4124-b6a5-1f9a7c7b5a79_680x321.jpeg) was retrieved
+at `2026-12-27T13:10:37Z` and stored unchanged as
+`static/images/rizoma-001-cobi.jpg` (680 × 321, SHA-256
+`77f94b36888ed3088d777545afd378ee97daa713f5631b7ea7d346593aba1995`).
+It replaces the availability note with a descriptive alternative. The issue's
+original publication date, path and syndication identities are unchanged.

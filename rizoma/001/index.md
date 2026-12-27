@@ -56,7 +56,7 @@ Via [@arcitecta](https://twitter.com/arcitecta/status/1419965479825911810/photo/
 
 Com avui és la cloenda dels Jocs Olímpics de Tòquio, et comparteixo una petita joia de Barcelona: la [plaça de Cobi](https://www.google.com/maps/place/Pla%C3%A7a+de+Cobi/@41.3892314,2.1987396,15z/data=!4m2!3m1!1s0x0:0x6ab315258ea69fda?sa=X&ved=2ahUKEwiug47w35_yAhV8REEAHXdIAGkQ_BIwE3oECEIQBQ). Un record de les nostres Olimpíades del 92.
 
-*La fotografia de l’estàtua de Cobi ja no està disponible.*
+<p><img src="/static/images/rizoma-001-cobi.jpg" alt="Escultura de Cobi al mig de l’estany de la plaça de Cobi, a Barcelona." width="680" height="321" loading="lazy" decoding="async"></p>
 
 Si t'ha agradat i acabes de descobrir Rizoma, subscriu-t'hi [aquí](https://rizoma.dario.cat).
 
